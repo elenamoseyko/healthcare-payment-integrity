@@ -455,5 +455,14 @@ function benchmark() {
  <p class="sub">CMS synthetic Medicare payments were collapsed to one record per claim. The study uses 2015–16 as a price reference, 2017–20 for training, 2021 for validation and 2022 for testing. Histories use earlier processing weeks only. Duplicate and repeat copies stay with their source partition.</p>
  <p class="sub">The simulator assigns roughly ${pct(cms.rate)} of records a payment issue. Original CMS claims have no verified fraud outcome. Precision is the share of reviews with an injected issue. Recall is the share of injected issues found. All cases here use artificial identifiers. This report cannot validate savings or authorize a payment decision.</p>`;
 }
+// Only accept the public portfolio's supported capacities and chart measures.
+function loadPreview() {
+  const params = new URLSearchParams(window.location.search);
+  const chosen = caps.indexOf(Number(params.get("reviews")));
+  if (chosen >= 0) $("capacity").value = chosen;
+  const mode = params.get("measure");
+  if (["hits", "captured_cents"].includes(mode)) $("measure").value = mode;
+}
 benchmark();
+loadPreview();
 update();

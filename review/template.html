@@ -8,7 +8,12 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
     />
-    <title>Payment Integrity | Elena Moseyko</title>
+    <title>Healthcare Fraud &amp; Payment Integrity AI | Elena Moseyko</title>
+    <meta
+      name="description"
+      content="Compare three ways to rank synthetic Medicare claims for review. Change weekly capacity, inspect flagged claims and see the tradeoff between issues found and dollars identified."
+    />
+    <meta name="theme-color" content="#f8f4f0" />
     <style>
       /* STYLE */
     </style>
@@ -16,27 +21,42 @@
   <body>
     <header>
       <div class="wrap bar">
-        <div class="brand">
-          <i>E<span>M</span></i> Elena Moseyko
+        <a
+          class="brand"
+          href="https://elenamoseyko.github.io/#payment-integrity"
+          aria-label="Elena Moseyko, back to Applied AI Lab"
+        >
+          <i aria-hidden="true">em<span>.</span></i> Elena Moseyko
+        </a>
+        <div class="bar-links">
+          <a href="https://elenamoseyko.github.io/#payment-integrity"
+            >Applied AI Lab</a
+          >
+          <a href="https://github.com/elenamoseyko/healthcare-payment-integrity"
+            >View code</a
+          >
         </div>
-        <div class="flag">Private review <b>·</b> Synthetic claims</div>
       </div>
     </header>
     <main class="wrap">
       <noscript
-        >This offline report needs JavaScript to show the interactive results.
-        The same figures are in the repository README.</noscript
+        >Enable JavaScript for the simulation or
+        <a
+          href="https://github.com/elenamoseyko/healthcare-payment-integrity#what-i-would-do"
+          >read the results on GitHub</a
+        >.</noscript
       >
       <div class="intro">
         <div>
           <div class="eyebrow">
-            Healthcare analytics &nbsp; / &nbsp; Applied AI Lab
+            Fraud detection &nbsp; / &nbsp; Synthetic Medicare claims
           </div>
           <h1>Payment integrity</h1>
         </div>
         <p>
-          Which claims should reviewers investigate first? Compare how many
-          issues each method finds and how much excess payment it identifies.
+          Which claims should reviewers investigate first? Set a weekly limit
+          and see whether finding more issues also uncovers more in excess
+          payments.
         </p>
       </div>
       <nav aria-label="Review sections">
@@ -94,7 +114,7 @@
           <article class="panel">
             <div class="row">
               <div>
-                <div class="eyebrow">2022 test year</div>
+                <div class="eyebrow">2022 simulation</div>
                 <h2>Review capacity</h2>
               </div>
               <label class="small"
@@ -119,7 +139,7 @@
             <div id="schemes"></div>
             <p class="tiny">
               The last group simulates services that never occurred. Their
-              claims contain no added billing clues.
+              claims look like ordinary bills.
             </p>
           </article>
         </div>
@@ -176,7 +196,13 @@
       <footer>
         Elena Moseyko &nbsp; / &nbsp; Healthcare Fraud &amp; Payment Integrity
         AI
-        <span>Offline analysis · Human review only · No payment actions</span>
+        <span
+          ><a
+            href="https://github.com/elenamoseyko/healthcare-payment-integrity/blob/main/docs/methods.md"
+            >Data and methods</a
+          >
+          · Simulation only · No payment actions</span
+        >
       </footer>
     </main>
     <script type="application/json" id="data">

@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Healthcare Fraud &amp; Payment Integrity AI | Elena Moseyko</title>
+    <meta
+      name="description"
+      content="Compare three ways to rank synthetic Medicare claims for review. Change weekly capacity, inspect flagged claims and see the tradeoff between issues found and dollars identified."
+    />
+    <meta name="theme-color" content="#f8f4f0" />
+    <style>
+      :root {
+  --plum: #493449;
+  --ink: #2d2630;
+  --muted: #675f67;
+  --line: #e1d9da;
+  --paper: #f8f4f0;
+  --tint: #f2ebef;
+  --jade: #14796c;
+  --gold: #aa681f;
+  --white: #fffefd;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  width: min(92%, 1170px);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.intro,
+.row,
+.actions,
+.brand,
+.legend,
+footer,
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bar {
+  height: 72px;
+}
+.brand {
+  font-size: 17px;
+  font-weight: bold;
+  gap: 11px;
+  letter-spacing: -0.03em;
+}
+.brand i {
+  font:
+    italic 20px/36px Georgia,
+    serif;
+  letter-spacing: -0.09em;
+  background: var(--plum);
+  color: white;
+  width: 38px;
+  text-align: center;
+  border-radius: 4px;
+}
+.brand i span {
+  color: #ebcd9f;
+}
+.eyebrow {
+  font:
+    bold 11px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--plum);
+}
+a {
+  color: var(--plum);
+  text-underline-offset: 0.22em;
+}
+a:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 4px;
+}
+.bar a {
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.bar-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  .bar-links {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 0;
+  }
+}
+@media (max-width: 385px) {
+  header .bar {
+    height: auto;
+  }
+  .bar-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.intro {
+  padding: 32px 0 25px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 30px/1.14 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  color: var(--plum);
+}
+h1 {
+  font-size: clamp(38px, 4.8vw, 61px);
+  margin-top: 4px;
+}
+h2 {
+  font-size: clamp(25px, 2.4vw, 31px);
+}
+h3 {
+  font-size: 23px;
+}
+.intro p {
+  max-width: 435px;
+  font-size: 16px;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid #cfc3c8;
+}
+button,
+input,
+select {
+  font: inherit;
+  accent-color: var(--plum);
+  cursor: pointer;
+}
+button,
+select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--plum);
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+button:hover,
+select:hover {
+  background: var(--tint);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 3px;
+}
+nav button {
+  font-weight: 600;
+  color: var(--muted);
+  padding: 10px 0 13px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  border-radius: 0;
+}
+nav button[aria-pressed="true"] {
+  color: var(--plum);
+  border-bottom-color: var(--plum);
+}
+.solid {
+  background: var(--plum);
+  color: white;
+  border-color: var(--plum);
+}
+.solid:hover {
+  background: #644b63;
+}
+.quiet {
+  background: transparent;
+  color: var(--plum);
+}
+.actions {
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.controls,
+.summary,
+.columns,
+.stack,
+.metrics {
+  display: grid;
+  gap: 18px;
+}
+.controls {
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 4%;
+  align-items: center;
+  margin: 24px 0;
+}
+label,
+.tiny,
+.small,
+.pager {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+output {
+  float: right;
+  color: var(--plum);
+  font-weight: bold;
+}
+input[type="range"],
+select {
+  width: 100%;
+  margin: 5px 0 0;
+  display: block;
+}
+select {
+  font-size: 13px;
+  padding: 9px 7px;
+}
+.summary {
+  background: var(--plum);
+  border-radius: 12px;
+  padding: 22px 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  color: white;
+}
+.summary div {
+  padding: 0 22px;
+  border-left: 1px solid #ffffff30;
+}
+.summary div:first-child {
+  border: 0;
+}
+.summary b,
+.summary span,
+.summary small {
+  display: block;
+}
+.summary b {
+  font:
+    normal clamp(26px, 3vw, 39px)/1.18 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 5px 0 3px;
+}
+.summary span,
+.summary small {
+  color: #f5e9e6;
+  font-size: 13px;
+}
+.summary span {
+  color: #efd4af;
+}
+.columns {
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+}
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2.25vw, 28px);
+  border-radius: 12px;
+  margin-top: 18px;
+  min-width: 0;
+}
+.panel .eyebrow {
+  color: #79605f;
+  margin-bottom: 6px;
+}
+.tiny {
+  line-height: 1.5;
+  font-size: 12.5px;
+}
+.legend {
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 13px 0 5px;
+}
+.legend span,
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  background: var(--color);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+#chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 245px;
+  margin: 5px 0;
+}
+#chart [data-cap] {
+  cursor: pointer;
+  fill: none;
+  pointer-events: all;
+}
+#chart [data-cap]:hover {
+  fill: #4934490c;
+}
+#schemes {
+  margin: 21px 0;
+}
+.segment {
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.segment b {
+  font-size: 13px;
+}
+.track {
+  height: 8px;
+  border-radius: 6px;
+  background: #eee8e7;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  background: var(--color);
+  height: 100%;
+  border-radius: 6px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: right;
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+td:first-child {
+  font-weight: bold;
+}
+td button {
+  font-size: 14px;
+  padding: 3px 0;
+  border: none;
+  background: none;
+}
+tr.chosen {
+  background: #f3edf1;
+}
+tr.chosen td:first-child {
+  box-shadow: inset 3px 0 var(--plum);
+}
+tr[data-method] {
+  cursor: pointer;
+}
+tr[data-method]:hover {
+  background: var(--paper);
+}
+.sub,
+.callout {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 900px;
+  margin: 12px 0 16px;
+}
+.callout {
+  max-width: none;
+  margin: 20px 0 12px;
+  padding: 15px 18px;
+  border-left: 3px solid #ba976c;
+  background: #faf5ee;
+  color: var(--ink);
+}
+.stack {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+#detail {
+  background: #f8f5f5;
+  padding: 20px;
+  border-radius: 9px;
+}
+#list button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32px 1fr 1fr 1fr;
+  text-align: left;
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 8px;
+  gap: 6px;
+  font-size: 13px;
+}
+#list :is(button:hover, button[aria-pressed="true"]) {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--plum);
+}
+#list span:last-child {
+  text-align: right;
+}
+#list span {
+  font-weight: normal;
+}
+.pager {
+  margin-top: 15px;
+  display: flex;
+}
+.metrics {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.metrics div {
+  padding: 9px;
+  background: var(--white);
+  border-radius: 4px;
+}
+.metrics b {
+  font-size: 16px;
+  display: block;
+}
+#detail p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+#detail .tiny {
+  font-size: 12px;
+}
+#decision {
+  margin-top: 12px;
+}
+#decision b {
+  color: var(--jade);
+}
+footer {
+  padding: 26px 0 36px;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 950px) {
+  .columns,
+  .stack {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .intro p {
+    max-width: 625px;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+  }
+  .summary div {
+    padding: 0 12px;
+  }
+  .summary span,
+  .summary small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .wrap {
+    width: 92%;
+  }
+  .bar {
+    height: 62px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .brand i {
+    width: 32px;
+    font-size: 18px;
+    line-height: 32px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 9px 0;
+  }
+  .intro {
+    padding: 24px 0 18px;
+    gap: 10px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .controls,
+  .summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+  }
+  .summary {
+    padding: 18px 6px;
+  }
+  .summary div:nth-child(3) {
+    border: 0;
+  }
+  .summary div {
+    padding: 0 9px;
+  }
+  .summary b {
+    font-size: 24px;
+  }
+  .summary span,
+  .summary small {
+    font-size: 11px;
+  }
+  .controls .actions {
+    gap: 5px;
+  }
+  .controls button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  label {
+    font-size: 12px;
+  }
+  .row,
+  footer {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .small {
+    width: 100%;
+  }
+  .legend {
+    gap: 9px;
+  }
+  .legend span {
+    font-size: 12px;
+  }
+  #list button {
+    font-size: 12px;
+    padding: 12px 4px;
+    grid-template-columns: 24px 1fr 1fr 1fr;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .actions label {
+    flex: 1;
+    min-width: 118px;
+  }
+  #detail {
+    padding: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .summary b {
+    font-size: 22px;
+  }
+  .intro h1 {
+    font-size: 36px;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.brand,
+.actions button {
+  white-space: nowrap;
+}
+.brand i,
+.dot {
+  flex-shrink: 0;
+}
+@media (min-width: 960px) {
+  .intro > div,
+  .row > div:first-child {
+    flex: 1;
+  }
+  .controls .actions {
+    flex-wrap: nowrap;
+  }
+  .intro h1 {
+    white-space: nowrap;
+  }
+}
+@media print {
+  nav,
+  .actions button,
+  .controls input,
+  #trace,
+  #openCases {
+    display: none;
+  }
+  .intro {
+    padding: 12px 0;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+  .summary,
+  .track,
+  .dot {
+    print-color-adjust: exact;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  .panel .row > h2 {
+    flex: 1;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a
+          class="brand"
+          href="https://elenamoseyko.github.io/#payment-integrity"
+          aria-label="Elena Moseyko, back to Applied AI Lab"
+        >
+          <i aria-hidden="true">em<span>.</span></i> Elena Moseyko
+        </a>
+        <div class="bar-links">
+          <a href="https://elenamoseyko.github.io/#payment-integrity"
+            >Applied AI Lab</a
+          >
+          <a href="https://github.com/elenamoseyko/healthcare-payment-integrity"
+            >View code</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >Enable JavaScript for the simulation or
+        <a
+          href="https://github.com/elenamoseyko/healthcare-payment-integrity#what-i-would-do"
+          >read the results on GitHub</a
+        >.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow">
+            Fraud detection &nbsp; / &nbsp; Synthetic Medicare claims
+          </div>
+          <h1>Payment integrity</h1>
+        </div>
+        <p>
+          Which claims should reviewers investigate first? Set a weekly limit
+          and see whether finding more issues also uncovers more in excess
+          payments.
+        </p>
+      </div>
+      <nav aria-label="Review sections">
+        <button aria-pressed="true" data-page="simulation">
+          Claims simulation
+        </button>
+        <button aria-pressed="false" data-page="cases">Claim review</button>
+        <button aria-pressed="false" data-page="provider">
+          Provider benchmark
+        </button>
+        <button aria-pressed="false" data-page="validation">Validation</button>
+      </nav>
+      <section id="simulation">
+        <div class="controls">
+          <label
+            >Reviews per week <output id="capLabel" for="capacity"></output>
+            <input
+              id="capacity"
+              type="range"
+              min="0"
+              max="10"
+              step="1"
+              value="4"
+            />
+          </label>
+          <label
+            >Cost per review <output id="costLabel" for="cost"></output>
+            <input
+              id="cost"
+              type="range"
+              min="0"
+              max="500"
+              step="5"
+              value="85"
+            />
+          </label>
+          <label
+            >Recovery assumption <output id="rateLabel" for="recovery"></output>
+            <input
+              id="recovery"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value="35"
+            />
+          </label>
+          <div class="actions">
+            <button class="quiet" id="reset">Reset</button>
+            <button class="solid" id="export">Export CSV ↓</button>
+          </div>
+        </div>
+        <div id="summary" class="summary" aria-live="polite"></div>
+        <div class="columns">
+          <article class="panel">
+            <div class="row">
+              <div>
+                <div class="eyebrow">2022 simulation</div>
+                <h2>Review capacity</h2>
+              </div>
+              <label class="small"
+                >Measure<select id="measure">
+                  <option value="hits">Issues found</option>
+                  <option value="precision">Precision</option>
+                  <option value="captured_cents">Excess identified</option>
+                  <option value="net">Estimated net value</option>
+                </select></label
+              >
+            </div>
+            <div id="legend" class="legend"></div>
+            <div id="chart"></div>
+            <p class="tiny">
+              Weekly review slots · 52 processing weeks. Choose a point to
+              change capacity.
+            </p>
+          </article>
+          <article class="panel">
+            <div class="eyebrow" id="methodLabel"></div>
+            <h2>Issues found by type</h2>
+            <div id="schemes"></div>
+            <p class="tiny">
+              The last group simulates services that never occurred. Their
+              claims look like ordinary bills.
+            </p>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="row">
+            <h2>Compare investigation queues</h2>
+            <button class="quiet" id="openCases">Inspect claims →</button>
+          </div>
+          <p class="sub" id="population"></p>
+          <div id="comparison" class="scroll"></div>
+          <p id="implication" class="callout"></p>
+          <p class="tiny">
+            Estimated net value = identified excess × assumed recovery rate −
+            review costs. The model assumes perfect verification. Fixed
+            implementation costs, appeals and timing are excluded. All amounts
+            are simulated.
+          </p>
+        </article>
+      </section>
+      <section id="cases" hidden>
+        <article class="panel">
+          <div class="row">
+            <div>
+              <div class="eyebrow">Retrospective exercise</div>
+              <h2>Investigation queue</h2>
+            </div>
+            <div class="actions">
+              <label>Processing week<select id="week"></select></label
+              ><label>Ranking method<select id="rankMethod"></select></label>
+            </div>
+          </div>
+          <p class="sub" id="caseContext"></p>
+          <div class="stack">
+            <div>
+              <div id="list"></div>
+              <div class="pager">
+                <button class="quiet" id="prev">← Previous</button
+                ><span id="progress"></span
+                ><button class="quiet" id="next">Next →</button>
+              </div>
+            </div>
+            <div id="detail"></div>
+          </div>
+        </article>
+      </section>
+      <section id="provider" hidden>
+        <article class="panel" id="providerStudy"></article>
+      </section>
+      <section id="validation" hidden>
+        <article class="panel" id="forward"></article>
+        <article class="panel" id="replicates"></article>
+        <article class="panel" id="design"></article>
+      </section>
+      <footer>
+        Elena Moseyko &nbsp; / &nbsp; Healthcare Fraud &amp; Payment Integrity
+        AI
+        <span
+          ><a
+            href="https://github.com/elenamoseyko/healthcare-payment-integrity/blob/main/docs/methods.md"
+            >Data and methods</a
+          >
+          · Simulation only · No payment actions</span
+        >
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      {"cms":{"seed":842,"rate":0.021,"sha256":{"beneficiary.zip":"e2bb1f5558af3f1e4d7c9d89efae223c8fb9a8a266d748c4973c96b866214b57","carrier.zip":"4e41fc54f41c344ee9d24f87d1620ddddb527f1995bdaa18483e84e253722e01","dme.csv":"9e9ecbb8fb46e3d7135c9862d918cc24757056b4f8dc5326b3b106ce9635e42c","inpatient.csv":"4085f4ee4519c9dcee8c124d127f9feb7062053a103a94f72d7a576a4b3031e6","outpatient.zip":"0fa59462eaecd20dd083df1570a196c6a9dcc131035de928fe994f47c917ef56"},"audit":{"enrolled_people":10000,"enrollment_by_year":{"2015":5975,"2016":6288,"2017":6613,"2018":7002,"2019":7446,"2020":7837,"2021":8246,"2022":8671,"2023":9179,"2024":9660,"2025":10000},"files":{"carrier":{"lines":1121004,"claims":90705,"paid":86955,"multi_start":0,"paid_cents":12715814215},"inpatient":{"lines":58066,"claims":20867,"paid":20867,"multi_start":0,"paid_cents":14104661408},"outpatient":{"lines":575092,"claims":402653,"paid":402653,"multi_start":0,"paid_cents":73087156185},"dme":{"lines":103828,"claims":37782,"paid":18977,"multi_start":24,"paid_cents":19949014}},"unmatched_service_years":0,"people_with_paid_claims":8708},"reference":89549,"train":{"claims":249863,"positives":5247},"excluded_partial_2023":15651,"features":["paid_usd","peer_multiple","lines","service_days","processing_lag","matched_before","history_count","days_since_match","provider_volume","file_carrier","file_dme","file_inpatient","file_outpatient"],"validation":{"claims":92072,"weeks":53,"positives":1934,"by_scheme":{"duplicate":483,"repeat":484,"inflated":677,"unobservable":290},"excess_cents":311606843,"methods":{"rules":{"ap":0.303847,"budgets":{"5":{"reviews":265,"hits":248,"false_positives":17,"precision":0.935849,"recall":0.128232,"captured_cents":38284008,"excess_share":0.12286,"by_scheme":{"duplicate":248,"repeat":0,"inflated":0,"unobservable":0}},"10":{"reviews":530,"hits":433,"false_positives":97,"precision":0.816981,"recall":0.223888,"captured_cents":72574663,"excess_share":0.232905,"by_scheme":{"duplicate":424,"repeat":4,"inflated":5,"unobservable":0}},"15":{"reviews":795,"hits":507,"false_positives":288,"precision":0.637736,"recall":0.262151,"captured_cents":87409234,"excess_share":0.280511,"by_scheme":{"duplicate":475,"repeat":8,"inflated":24,"unobservable":0}},"20":{"reviews":1060,"hits":546,"false_positives":514,"precision":0.515094,"recall":0.282316,"captured_cents":98173291,"excess_share":0.315055,"by_scheme":{"duplicate":483,"repeat":13,"inflated":50,"unobservable":0}},"25":{"reviews":1325,"hits":564,"false_positives":761,"precision":0.42566,"recall":0.291624,"captured_cents":110947116,"excess_share":0.356048,"by_scheme":{"duplicate":483,"repeat":15,"inflated":66,"unobservable":0}},"30":{"reviews":1590,"hits":580,"false_positives":1010,"precision":0.36478,"recall":0.299897,"captured_cents":120018861,"excess_share":0.385161,"by_scheme":{"duplicate":483,"repeat":16,"inflated":81,"unobservable":0}},"40":{"reviews":2120,"hits":622,"false_positives":1498,"precision":0.293396,"recall":0.321613,"captured_cents":129936596,"excess_share":0.416989,"by_scheme":{"duplicate":483,"repeat":16,"inflated":121,"unobservable":2}},"50":{"reviews":2650,"hits":669,"false_positives":1981,"precision":0.252453,"recall":0.345915,"captured_cents":141304928,"excess_share":0.453472,"by_scheme":{"duplicate":483,"repeat":17,"inflated":166,"unobservable":3}},"60":{"reviews":3180,"hits":707,"false_positives":2473,"precision":0.222327,"recall":0.365564,"captured_cents":153837818,"excess_share":0.493692,"by_scheme":{"duplicate":483,"repeat":19,"inflated":202,"unobservable":3}},"75":{"reviews":3975,"hits":748,"false_positives":3227,"precision":0.188176,"recall":0.386763,"captured_cents":175174616,"excess_share":0.562165,"by_scheme":{"duplicate":483,"repeat":24,"inflated":236,"unobservable":5}},"100":{"reviews":5300,"hits":771,"false_positives":4529,"precision":0.145472,"recall":0.398656,"captured_cents":178429354,"excess_share":0.572611,"by_scheme":{"duplicate":483,"repeat":29,"inflated":248,"unobservable":11}}}},"xgboost":{"ap":0.521793,"budgets":{"5":{"reviews":265,"hits":263,"false_positives":2,"precision":0.992453,"recall":0.135988,"captured_cents":37350771,"excess_share":0.119865,"by_scheme":{"duplicate":248,"repeat":0,"inflated":15,"unobservable":0}},"10":{"reviews":530,"hits":510,"false_positives":20,"precision":0.962264,"recall":0.263702,"captured_cents":81825257,"excess_share":0.262591,"by_scheme":{"duplicate":424,"repeat":0,"inflated":86,"unobservable":0}},"15":{"reviews":795,"hits":713,"false_positives":82,"precision":0.896855,"recall":0.368666,"captured_cents":121071254,"excess_share":0.388538,"by_scheme":{"duplicate":475,"repeat":1,"inflated":237,"unobservable":0}},"20":{"reviews":1060,"hits":833,"false_positives":227,"precision":0.785849,"recall":0.430714,"captured_cents":153153671,"excess_share":0.491496,"by_scheme":{"duplicate":483,"repeat":11,"inflated":339,"unobservable":0}},"25":{"reviews":1325,"hits":887,"false_positives":438,"precision":0.669434,"recall":0.458635,"captured_cents":166569436,"excess_share":0.53455,"by_scheme":{"duplicate":483,"repeat":14,"inflated":389,"unobservable":1}},"30":{"reviews":1590,"hits":919,"false_positives":671,"precision":0.577987,"recall":0.475181,"captured_cents":172693319,"excess_share":0.554203,"by_scheme":{"duplicate":483,"repeat":22,"inflated":413,"unobservable":1}},"40":{"reviews":2120,"hits":948,"false_positives":1172,"precision":0.44717,"recall":0.490176,"captured_cents":176525788,"excess_share":0.566502,"by_scheme":{"duplicate":483,"repeat":37,"inflated":426,"unobservable":2}},"50":{"reviews":2650,"hits":977,"false_positives":1673,"precision":0.368679,"recall":0.505171,"captured_cents":182820995,"excess_share":0.586704,"by_scheme":{"duplicate":483,"repeat":50,"inflated":440,"unobservable":4}},"60":{"reviews":3180,"hits":1008,"false_positives":2172,"precision":0.316981,"recall":0.5212,"captured_cents":188372950,"excess_share":0.604521,"by_scheme":{"duplicate":483,"repeat":65,"inflated":453,"unobservable":7}},"75":{"reviews":3975,"hits":1044,"false_positives":2931,"precision":0.262642,"recall":0.539814,"captured_cents":196048065,"excess_share":0.629152,"by_scheme":{"duplicate":483,"repeat":83,"inflated":469,"unobservable":9}},"100":{"reviews":5300,"hits":1096,"false_positives":4204,"precision":0.206792,"recall":0.566701,"captured_cents":199397431,"excess_share":0.639901,"by_scheme":{"duplicate":483,"repeat":112,"inflated":489,"unobservable":12}}}},"isolation":{"ap":0.078837,"budgets":{"5":{"reviews":265,"hits":52,"false_positives":213,"precision":0.196226,"recall":0.026887,"captured_cents":39363405,"excess_share":0.126324,"by_scheme":{"duplicate":49,"repeat":0,"inflated":3,"unobservable":0}},"10":{"reviews":530,"hits":104,"false_positives":426,"precision":0.196226,"recall":0.053775,"captured_cents":58717595,"excess_share":0.188435,"by_scheme":{"duplicate":96,"repeat":1,"inflated":7,"unobservable":0}},"15":{"reviews":795,"hits":171,"false_positives":624,"precision":0.215094,"recall":0.088418,"captured_cents":75225623,"excess_share":0.241412,"by_scheme":{"duplicate":156,"repeat":3,"inflated":12,"unobservable":0}},"20":{"reviews":1060,"hits":230,"false_positives":830,"precision":0.216981,"recall":0.118925,"captured_cents":84123849,"excess_share":0.269968,"by_scheme":{"duplicate":212,"repeat":4,"inflated":13,"unobservable":1}},"25":{"reviews":1325,"hits":270,"false_positives":1055,"precision":0.203774,"recall":0.139607,"captured_cents":92414061,"excess_share":0.296573,"by_scheme":{"duplicate":243,"repeat":5,"inflated":20,"unobservable":2}},"30":{"reviews":1590,"hits":316,"false_positives":1274,"precision":0.198742,"recall":0.163392,"captured_cents":112945185,"excess_share":0.362461,"by_scheme":{"duplicate":284,"repeat":6,"inflated":24,"unobservable":2}},"40":{"reviews":2120,"hits":382,"false_positives":1738,"precision":0.180189,"recall":0.197518,"captured_cents":119193874,"excess_share":0.382514,"by_scheme":{"duplicate":342,"repeat":9,"inflated":29,"unobservable":2}},"50":{"reviews":2650,"hits":450,"false_positives":2200,"precision":0.169811,"recall":0.232678,"captured_cents":132542782,"excess_share":0.425353,"by_scheme":{"duplicate":393,"repeat":14,"inflated":38,"unobservable":5}},"60":{"reviews":3180,"hits":479,"false_positives":2701,"precision":0.150629,"recall":0.247673,"captured_cents":137808156,"excess_share":0.44225,"by_scheme":{"duplicate":413,"repeat":15,"inflated":45,"unobservable":6}},"75":{"reviews":3975,"hits":528,"false_positives":3447,"precision":0.13283,"recall":0.273009,"captured_cents":146826520,"excess_share":0.471192,"by_scheme":{"duplicate":433,"repeat":25,"inflated":61,"unobservable":9}},"100":{"reviews":5300,"hits":582,"false_positives":4718,"precision":0.109811,"recall":0.300931,"captured_cents":149801807,"excess_share":0.48074,"by_scheme":{"duplicate":459,"repeat":37,"inflated":75,"unobservable":11}}}}},"paired":{"mean_extra_hits_per_week":6.094,"percentile95":[5.453,6.755]}},"test":{"claims":86820,"weeks":52,"positives":1823,"by_scheme":{"duplicate":456,"repeat":456,"inflated":638,"unobservable":273},"excess_cents":359577707,"methods":{"rules":{"ap":0.301451,"budgets":{"5":{"reviews":260,"hits":248,"false_positives":12,"precision":0.953846,"recall":0.136039,"captured_cents":41312635,"excess_share":0.114892,"by_scheme":{"duplicate":246,"repeat":0,"inflated":2,"unobservable":0}},"10":{"reviews":520,"hits":420,"false_positives":100,"precision":0.807692,"recall":0.230389,"captured_cents":70468418,"excess_share":0.195975,"by_scheme":{"duplicate":411,"repeat":1,"inflated":8,"unobservable":0}},"15":{"reviews":780,"hits":482,"false_positives":298,"precision":0.617949,"recall":0.264399,"captured_cents":95546559,"excess_share":0.265719,"by_scheme":{"duplicate":446,"repeat":7,"inflated":29,"unobservable":0}},"20":{"reviews":1040,"hits":509,"false_positives":531,"precision":0.489423,"recall":0.27921,"captured_cents":136994417,"excess_share":0.380987,"by_scheme":{"duplicate":455,"repeat":10,"inflated":44,"unobservable":0}},"25":{"reviews":1300,"hits":526,"false_positives":774,"precision":0.404615,"recall":0.288535,"captured_cents":147947306,"excess_share":0.411447,"by_scheme":{"duplicate":456,"repeat":12,"inflated":58,"unobservable":0}},"30":{"reviews":1560,"hits":546,"false_positives":1014,"precision":0.35,"recall":0.299506,"captured_cents":153373018,"excess_share":0.426537,"by_scheme":{"duplicate":456,"repeat":13,"inflated":77,"unobservable":0}},"40":{"reviews":2080,"hits":580,"false_positives":1500,"precision":0.278846,"recall":0.318157,"captured_cents":169085817,"excess_share":0.470234,"by_scheme":{"duplicate":456,"repeat":13,"inflated":110,"unobservable":1}},"50":{"reviews":2600,"hits":610,"false_positives":1990,"precision":0.234615,"recall":0.334613,"captured_cents":184518711,"excess_share":0.513154,"by_scheme":{"duplicate":456,"repeat":15,"inflated":137,"unobservable":2}},"60":{"reviews":3120,"hits":649,"false_positives":2471,"precision":0.208013,"recall":0.356007,"captured_cents":203128416,"excess_share":0.564908,"by_scheme":{"duplicate":456,"repeat":19,"inflated":171,"unobservable":3}},"75":{"reviews":3900,"hits":701,"false_positives":3199,"precision":0.179744,"recall":0.384531,"captured_cents":215327128,"excess_share":0.598833,"by_scheme":{"duplicate":456,"repeat":26,"inflated":214,"unobservable":5}},"100":{"reviews":5200,"hits":733,"false_positives":4467,"precision":0.140962,"recall":0.402084,"captured_cents":219747539,"excess_share":0.611127,"by_scheme":{"duplicate":456,"repeat":35,"inflated":234,"unobservable":8}}}},"xgboost":{"ap":0.535336,"budgets":{"5":{"reviews":260,"hits":260,"false_positives":0,"precision":1.0,"recall":0.142622,"captured_cents":39041521,"excess_share":0.108576,"by_scheme":{"duplicate":246,"repeat":0,"inflated":14,"unobservable":0}},"10":{"reviews":520,"hits":507,"false_positives":13,"precision":0.975,"recall":0.278113,"captured_cents":84704748,"excess_share":0.235567,"by_scheme":{"duplicate":411,"repeat":0,"inflated":96,"unobservable":0}},"15":{"reviews":780,"hits":690,"false_positives":90,"precision":0.884615,"recall":0.378497,"captured_cents":119945946,"excess_share":0.333574,"by_scheme":{"duplicate":446,"repeat":4,"inflated":240,"unobservable":0}},"20":{"reviews":1040,"hits":784,"false_positives":256,"precision":0.753846,"recall":0.43006,"captured_cents":134958679,"excess_share":0.375325,"by_scheme":{"duplicate":455,"repeat":7,"inflated":322,"unobservable":0}},"25":{"reviews":1300,"hits":835,"false_positives":465,"precision":0.642308,"recall":0.458036,"captured_cents":147594436,"excess_share":0.410466,"by_scheme":{"duplicate":456,"repeat":19,"inflated":358,"unobservable":2}},"30":{"reviews":1560,"hits":869,"false_positives":691,"precision":0.557051,"recall":0.476687,"captured_cents":159699478,"excess_share":0.444131,"by_scheme":{"duplicate":456,"repeat":31,"inflated":379,"unobservable":3}},"40":{"reviews":2080,"hits":943,"false_positives":1137,"precision":0.453365,"recall":0.517279,"captured_cents":194854569,"excess_share":0.541898,"by_scheme":{"duplicate":456,"repeat":67,"inflated":416,"unobservable":4}},"50":{"reviews":2600,"hits":993,"false_positives":1607,"precision":0.381923,"recall":0.544707,"captured_cents":202051319,"excess_share":0.561913,"by_scheme":{"duplicate":456,"repeat":94,"inflated":438,"unobservable":5}},"60":{"reviews":3120,"hits":1024,"false_positives":2096,"precision":0.328205,"recall":0.561711,"captured_cents":207621922,"excess_share":0.577405,"by_scheme":{"duplicate":456,"repeat":112,"inflated":451,"unobservable":5}},"75":{"reviews":3900,"hits":1053,"false_positives":2847,"precision":0.27,"recall":0.577619,"captured_cents":211281245,"excess_share":0.587582,"by_scheme":{"duplicate":456,"repeat":135,"inflated":455,"unobservable":7}},"100":{"reviews":5200,"hits":1107,"false_positives":4093,"precision":0.212885,"recall":0.607241,"captured_cents":252904363,"excess_share":0.703337,"by_scheme":{"duplicate":456,"repeat":170,"inflated":470,"unobservable":11}}}},"isolation":{"ap":0.080395,"budgets":{"5":{"reviews":260,"hits":38,"false_positives":222,"precision":0.146154,"recall":0.020845,"captured_cents":42125326,"excess_share":0.117152,"by_scheme":{"duplicate":31,"repeat":0,"inflated":7,"unobservable":0}},"10":{"reviews":520,"hits":112,"false_positives":408,"precision":0.215385,"recall":0.061437,"captured_cents":98473729,"excess_share":0.273859,"by_scheme":{"duplicate":96,"repeat":0,"inflated":16,"unobservable":0}},"15":{"reviews":780,"hits":172,"false_positives":608,"precision":0.220513,"recall":0.09435,"captured_cents":115154449,"excess_share":0.320249,"by_scheme":{"duplicate":151,"repeat":1,"inflated":19,"unobservable":1}},"20":{"reviews":1040,"hits":225,"false_positives":815,"precision":0.216346,"recall":0.123423,"captured_cents":124598836,"excess_share":0.346514,"by_scheme":{"duplicate":194,"repeat":4,"inflated":24,"unobservable":3}},"25":{"reviews":1300,"hits":267,"false_positives":1033,"precision":0.205385,"recall":0.146462,"captured_cents":135078174,"excess_share":0.375658,"by_scheme":{"duplicate":232,"repeat":5,"inflated":26,"unobservable":4}},"30":{"reviews":1560,"hits":311,"false_positives":1249,"precision":0.199359,"recall":0.170598,"captured_cents":140106499,"excess_share":0.389642,"by_scheme":{"duplicate":268,"repeat":8,"inflated":31,"unobservable":4}},"40":{"reviews":2080,"hits":368,"false_positives":1712,"precision":0.176923,"recall":0.201865,"captured_cents":156943729,"excess_share":0.436467,"by_scheme":{"duplicate":314,"repeat":10,"inflated":40,"unobservable":4}},"50":{"reviews":2600,"hits":422,"false_positives":2178,"precision":0.162308,"recall":0.231487,"captured_cents":167002742,"excess_share":0.464441,"by_scheme":{"duplicate":355,"repeat":13,"inflated":50,"unobservable":4}},"60":{"reviews":3120,"hits":462,"false_positives":2658,"precision":0.148077,"recall":0.253428,"captured_cents":177708035,"excess_share":0.494213,"by_scheme":{"duplicate":385,"repeat":14,"inflated":57,"unobservable":6}},"75":{"reviews":3900,"hits":510,"false_positives":3390,"precision":0.130769,"recall":0.279759,"captured_cents":185876036,"excess_share":0.516929,"by_scheme":{"duplicate":412,"repeat":17,"inflated":74,"unobservable":7}},"100":{"reviews":5200,"hits":556,"false_positives":4644,"precision":0.106923,"recall":0.304992,"captured_cents":190555089,"excess_share":0.529941,"by_scheme":{"duplicate":430,"repeat":27,"inflated":91,"unobservable":8}}}}},"paired":{"mean_extra_hits_per_week":5.942,"percentile95":[5.346,6.538]}}},"provider":{"seed":842,"sha256":"44777f304bf8a93c3ef7ed2bfcb0a568950c30b85a24336f99abaaad8f646f87","audit":{"beneficiaries":138556,"inpatient":40474,"outpatient":517737,"claims":558211,"providers":5410,"flagged":506},"train":{"providers":3246,"flagged":304},"validation":{"providers":1082,"flagged":101,"methods":{"rules":{"ap":0.190136,"hits":24,"precision":0.24,"recall":0.237624},"xgboost":{"ap":0.563244,"hits":53,"precision":0.53,"recall":0.524752},"isolation":{"ap":0.445418,"hits":49,"precision":0.49,"recall":0.485149},"volume":{"ap":0.347826,"hits":34,"precision":0.34,"recall":0.336634}}},"test":{"providers":1082,"flagged":101,"methods":{"rules":{"ap":0.235073,"hits":32,"precision":0.32,"recall":0.316832},"xgboost":{"ap":0.667451,"hits":65,"precision":0.65,"recall":0.643564},"isolation":{"ap":0.449523,"hits":46,"precision":0.46,"recall":0.455446},"volume":{"ap":0.454689,"hits":46,"precision":0.46,"recall":0.455446}}}},"examples":{"seed":842,"rate":0.021,"largest_case":"C-411972","windows":[{"week":"2022-12-30","cases":[{"id":"C-000429","kind":"outpatient","paid":621605,"multiple":25.395,"lag":3,"prior":16,"days":21,"matched":0,"lines":1,"duration":1,"volume":43,"drivers":[["days_since_match",0.285],["paid_usd",0.233]],"ranks":[29,194,674],"outcome":"baseline","excess":0},{"id":"C-000776","kind":"outpatient","paid":107965,"multiple":1.102,"lag":3,"prior":228,"days":7,"matched":0,"lines":1,"duration":1,"volume":286,"drivers":[["days_since_match",0.42],["file_inpatient",0.016]],"ranks":[92,873,1513],"outcome":"baseline","excess":0},{"id":"C-001080","kind":"outpatient","paid":129976,"multiple":1.327,"lag":7,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":255,"drivers":[["history_count",0.521],["days_since_match",0.518]],"ranks":[93,161,1316],"outcome":"baseline","excess":0},{"id":"C-001361","kind":"outpatient","paid":69672,"multiple":0.711,"lag":3,"prior":230,"days":7,"matched":0,"lines":1,"duration":1,"volume":283,"drivers":[["days_since_match",0.408],["file_inpatient",0.016]],"ranks":[94,990,1422],"outcome":"baseline","excess":0},{"id":"C-001820","kind":"carrier","paid":97726,"multiple":3.645,"lag":7,"prior":0,"days":366,"matched":0,"lines":2,"duration":1,"volume":560,"drivers":[["peer_multiple",3.584],["file_inpatient",0.111]],"ranks":[95,30,145],"outcome":"inflated","excess":43124},{"id":"C-001982","kind":"outpatient","paid":85772,"multiple":0.876,"lag":6,"prior":312,"days":7,"matched":0,"lines":1,"duration":1,"volume":371,"drivers":[["days_since_match",0.405],["history_count",0.061]],"ranks":[96,756,1180],"outcome":"baseline","excess":0},{"id":"C-002940","kind":"outpatient","paid":146936,"multiple":1.5,"lag":3,"prior":298,"days":7,"matched":0,"lines":1,"duration":1,"volume":338,"drivers":[["days_since_match",0.304],["history_count",0.043]],"ranks":[97,280,1095],"outcome":"baseline","excess":0},{"id":"C-003127","kind":"outpatient","paid":22946,"multiple":0.937,"lag":2,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":25,"drivers":[["days_since_match",0.864],["paid_usd",0.753]],"ranks":[98,44,1369],"outcome":"baseline","excess":0},{"id":"C-003470","kind":"outpatient","paid":92263,"multiple":0.942,"lag":2,"prior":75,"days":7,"matched":0,"lines":1,"duration":1,"volume":127,"drivers":[["days_since_match",0.42],["file_inpatient",0.021]],"ranks":[99,619,1556],"outcome":"baseline","excess":0},{"id":"C-003602","kind":"outpatient","paid":108189,"multiple":1.105,"lag":1,"prior":43,"days":7,"matched":0,"lines":1,"duration":2,"volume":132,"drivers":[["days_since_match",0.432],["file_inpatient",0.019]],"ranks":[100,711,554],"outcome":"baseline","excess":0},{"id":"C-007208","kind":"outpatient","paid":1623167,"multiple":66.314,"lag":1,"prior":20,"days":21,"matched":0,"lines":1,"duration":1,"volume":35,"drivers":[["days_since_match",0.315],["file_inpatient",0.038]],"ranks":[30,258,252],"outcome":"baseline","excess":0},{"id":"C-008358","kind":"outpatient","paid":1026740,"multiple":41.947,"lag":7,"prior":20,"days":329,"matched":0,"lines":1,"duration":1,"volume":1179,"drivers":[["peer_multiple",0.711],["file_inpatient",0.036]],"ranks":[31,247,45],"outcome":"baseline","excess":0},{"id":"C-008425","kind":"carrier","paid":30699,"multiple":1.145,"lag":5,"prior":4,"days":14,"matched":0,"lines":3,"duration":1,"volume":2951,"drivers":[["days_since_match",1.023],["history_count",0.54]],"ranks":[104,49,61],"outcome":"baseline","excess":0},{"id":"C-009443","kind":"outpatient","paid":8202,"multiple":0.335,"lag":3,"prior":5,"days":21,"matched":0,"lines":1,"duration":1,"volume":34,"drivers":[["days_since_match",0.938],["paid_usd",0.555]],"ranks":[957,65,1318],"outcome":"repeat","excess":8202},{"id":"C-012136","kind":"dme","paid":735,"multiple":1.05,"lag":1,"prior":6,"days":366,"matched":0,"lines":6,"duration":1,"volume":9,"drivers":[["paid_usd",0.103],["history_count",0.062]],"ranks":[959,1632,85],"outcome":"baseline","excess":0},{"id":"C-012602","kind":"dme","paid":5724,"multiple":1.23,"lag":7,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":3,"drivers":[["paid_usd",0.292],["provider_volume",0.178]],"ranks":[962,1246,77],"outcome":"baseline","excess":0},{"id":"C-013411","kind":"carrier","paid":151389,"multiple":1.201,"lag":1,"prior":25,"days":63,"matched":0,"lines":22,"duration":1,"volume":563,"drivers":[["lines",0.166],["file_inpatient",0.022]],"ranks":[968,1595,81],"outcome":"baseline","excess":0},{"id":"C-017804","kind":"outpatient","paid":2108664,"multiple":86.149,"lag":5,"prior":17,"days":28,"matched":0,"lines":1,"duration":1,"volume":53,"drivers":[["peer_multiple",0.288],["file_inpatient",0.039]],"ranks":[32,314,92],"outcome":"baseline","excess":0},{"id":"C-018865","kind":"outpatient","paid":212405,"multiple":2.169,"lag":7,"prior":101,"days":7,"matched":0,"lines":1,"duration":1,"volume":1063,"drivers":[["peer_multiple",3.518],["paid_usd",0.813]],"ranks":[33,27,422],"outcome":"inflated","excess":114495},{"id":"C-023530","kind":"carrier","paid":21076,"multiple":0.786,"lag":5,"prior":4,"days":14,"matched":0,"lines":3,"duration":1,"volume":21,"drivers":[["days_since_match",1.053],["paid_usd",0.669]],"ranks":[132,37,331],"outcome":"baseline","excess":0},{"id":"C-025427","kind":"carrier","paid":171258,"multiple":1.378,"lag":8,"prior":1,"days":7,"matched":1,"lines":17,"duration":1,"volume":50,"drivers":[["matched_before",6.329],["processing_lag",1.362]],"ranks":[10,17,40],"outcome":"duplicate","excess":171258},{"id":"C-026909","kind":"outpatient","paid":1490229,"multiple":60.883,"lag":6,"prior":24,"days":28,"matched":0,"lines":1,"duration":1,"volume":105,"drivers":[["file_inpatient",0.04],["peer_multiple",0.031]],"ranks":[34,336,231],"outcome":"baseline","excess":0},{"id":"C-028123","kind":"outpatient","paid":169644,"multiple":1.732,"lag":5,"prior":106,"days":7,"matched":0,"lines":1,"duration":1,"volume":135,"drivers":[["peer_multiple",1.202],["days_since_match",0.262]],"ranks":[139,72,1515],"outcome":"baseline","excess":0},{"id":"C-035773","kind":"outpatient","paid":1100933,"multiple":44.978,"lag":4,"prior":17,"days":28,"matched":0,"lines":1,"duration":1,"volume":291,"drivers":[["peer_multiple",0.05],["file_inpatient",0.038]],"ranks":[35,299,416],"outcome":"baseline","excess":0},{"id":"C-038086","kind":"carrier","paid":30124,"multiple":1.124,"lag":7,"prior":20,"days":35,"matched":0,"lines":3,"duration":1,"volume":4095,"drivers":[["lines",0.15],["paid_usd",0.144]],"ranks":[1009,1424,43],"outcome":"baseline","excess":0},{"id":"C-038564","kind":"outpatient","paid":158053,"multiple":1.614,"lag":6,"prior":25,"days":7,"matched":0,"lines":1,"duration":1,"volume":101,"drivers":[["peer_multiple",1.03],["days_since_match",0.252]],"ranks":[163,86,1630],"outcome":"baseline","excess":0},{"id":"C-044340","kind":"outpatient","paid":165434,"multiple":1.689,"lag":5,"prior":155,"days":7,"matched":0,"lines":1,"duration":1,"volume":258,"drivers":[["peer_multiple",1.216],["days_since_match",0.262]],"ranks":[175,75,1337],"outcome":"baseline","excess":0},{"id":"C-046970","kind":"carrier","paid":133332,"multiple":1.814,"lag":4,"prior":3,"days":366,"matched":0,"lines":18,"duration":1,"volume":15,"drivers":[["peer_multiple",2.002],["lines",0.316]],"ranks":[1018,46,408],"outcome":"baseline","excess":0},{"id":"C-048507","kind":"outpatient","paid":236548,"multiple":1.551,"lag":6,"prior":11,"days":35,"matched":0,"lines":7,"duration":1,"volume":444,"drivers":[["peer_multiple",1.024],["paid_usd",0.415]],"ranks":[1024,51,426],"outcome":"baseline","excess":0},{"id":"C-049813","kind":"outpatient","paid":131864,"multiple":1.346,"lag":23,"prior":254,"days":7,"matched":1,"lines":1,"duration":1,"volume":444,"drivers":[["matched_before",6.858],["processing_lag",1.622]],"ranks":[2,8,47],"outcome":"duplicate","excess":131864},{"id":"C-049882","kind":"outpatient","paid":187783,"multiple":1.917,"lag":4,"prior":497,"days":7,"matched":0,"lines":1,"duration":1,"volume":1228,"drivers":[["peer_multiple",2.23],["days_since_match",0.377]],"ranks":[188,33,200],"outcome":"baseline","excess":0},{"id":"C-054474","kind":"inpatient","paid":52178,"multiple":3.967,"lag":3,"prior":20,"days":14,"matched":0,"lines":1,"duration":1,"volume":89,"drivers":[["peer_multiple",2.168],["days_since_match",0.277]],"ranks":[36,167,99],"outcome":"baseline","excess":0},{"id":"C-059437","kind":"carrier","paid":123762,"multiple":0.996,"lag":5,"prior":48,"days":366,"matched":0,"lines":14,"duration":1,"volume":4095,"drivers":[["lines",0.215],["history_count",0.027]],"ranks":[1037,1497,28],"outcome":"baseline","excess":0},{"id":"C-059650","kind":"carrier","paid":157888,"multiple":2.047,"lag":1,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":560,"drivers":[["peer_multiple",2.18],["lines",0.101]],"ranks":[206,54,197],"outcome":"baseline","excess":0},{"id":"C-072134","kind":"outpatient","paid":200741,"multiple":8.201,"lag":3,"prior":38,"days":35,"matched":0,"lines":1,"duration":1,"volume":93,"drivers":[["peer_multiple",0.783],["paid_usd",0.295]],"ranks":[37,102,946],"outcome":"baseline","excess":0},{"id":"C-077395","kind":"outpatient","paid":22122,"multiple":0.904,"lag":1,"prior":4,"days":7,"matched":0,"lines":1,"duration":1,"volume":66,"drivers":[["days_since_match",0.82],["paid_usd",0.7]],"ranks":[237,45,1268],"outcome":"baseline","excess":0},{"id":"C-083304","kind":"outpatient","paid":114732,"multiple":1.171,"lag":19,"prior":276,"days":7,"matched":1,"lines":1,"duration":1,"volume":319,"drivers":[["matched_before",6.908],["processing_lag",1.632]],"ranks":[3,11,63],"outcome":"duplicate","excess":114732},{"id":"C-086180","kind":"outpatient","paid":105740,"multiple":1.192,"lag":5,"prior":5,"days":14,"matched":0,"lines":6,"duration":1,"volume":14,"drivers":[["days_since_match",0.912],["lines",0.411]],"ranks":[252,57,824],"outcome":"repeat","excess":105740},{"id":"C-090385","kind":"outpatient","paid":1435157,"multiple":58.633,"lag":1,"prior":21,"days":366,"matched":0,"lines":1,"duration":1,"volume":30,"drivers":[["peer_multiple",0.451],["history_count",0.044]],"ranks":[38,273,80],"outcome":"baseline","excess":0},{"id":"C-092726","kind":"inpatient","paid":11017048,"multiple":105.09,"lag":3,"prior":24,"days":42,"matched":0,"lines":14,"duration":9,"volume":24,"drivers":[["peer_multiple",1.182],["paid_usd",0.894]],"ranks":[39,92,3],"outcome":"baseline","excess":0},{"id":"C-095808","kind":"outpatient","paid":168616,"multiple":1.722,"lag":5,"prior":89,"days":7,"matched":0,"lines":1,"duration":2,"volume":111,"drivers":[["peer_multiple",1.19],["days_since_match",0.267]],"ranks":[265,78,509],"outcome":"baseline","excess":0},{"id":"C-096084","kind":"inpatient","paid":11051,"multiple":0.84,"lag":3,"prior":1,"days":366,"matched":0,"lines":1,"duration":4,"volume":1,"drivers":[["paid_usd",0.44],["history_count",0.274]],"ranks":[1084,1243,96],"outcome":"baseline","excess":0},{"id":"C-099001","kind":"outpatient","paid":150521,"multiple":1.537,"lag":30,"prior":258,"days":7,"matched":1,"lines":1,"duration":1,"volume":1169,"drivers":[["matched_before",6.697],["processing_lag",1.562]],"ranks":[4,19,11],"outcome":"duplicate","excess":150521},{"id":"C-101935","kind":"outpatient","paid":385875,"multiple":15.765,"lag":2,"prior":4,"days":98,"matched":0,"lines":1,"duration":1,"volume":108,"drivers":[["peer_multiple",0.38],["paid_usd",0.156]],"ranks":[40,400,635],"outcome":"baseline","excess":0},{"id":"C-102802","kind":"outpatient","paid":32188,"multiple":1.315,"lag":3,"prior":10,"days":7,"matched":0,"lines":1,"duration":1,"volume":18,"drivers":[["days_since_match",0.64],["paid_usd",0.298]],"ranks":[281,82,1487],"outcome":"repeat","excess":32188},{"id":"C-104273","kind":"outpatient","paid":1343456,"multiple":54.886,"lag":7,"prior":21,"days":28,"matched":0,"lines":1,"duration":1,"volume":860,"drivers":[["peer_multiple",0.291],["file_inpatient",0.038]],"ranks":[41,297,101],"outcome":"baseline","excess":0},{"id":"C-106870","kind":"outpatient","paid":6826,"multiple":0.279,"lag":5,"prior":1,"days":7,"matched":0,"lines":1,"duration":1,"volume":45,"drivers":[["days_since_match",0.68],["history_count",0.622]],"ranks":[286,62,1434],"outcome":"baseline","excess":0},{"id":"C-114245","kind":"carrier","paid":87758,"multiple":1.305,"lag":5,"prior":38,"days":35,"matched":0,"lines":7,"duration":1,"volume":4095,"drivers":[["lines",0.294],["paid_usd",0.162]],"ranks":[1114,1112,42],"outcome":"baseline","excess":0},{"id":"C-115470","kind":"carrier","paid":64844,"multiple":0.801,"lag":1,"prior":27,"days":21,"matched":0,"lines":4,"duration":1,"volume":1227,"drivers":[["days_since_match",0.73],["lines",0.271]],"ranks":[1115,208,78],"outcome":"baseline","excess":0},{"id":"C-116952","kind":"inpatient","paid":110001,"multiple":0.68,"lag":1,"prior":1,"days":28,"matched":0,"lines":8,"duration":1,"volume":6,"drivers":[["history_count",0.654],["days_since_match",0.492]],"ranks":[1117,68,69],"outcome":"baseline","excess":0},{"id":"C-118097","kind":"outpatient","paid":160685,"multiple":1.641,"lag":2,"prior":101,"days":7,"matched":0,"lines":1,"duration":1,"volume":160,"drivers":[["peer_multiple",0.998],["days_since_match",0.251]],"ranks":[303,89,1313],"outcome":"baseline","excess":0},{"id":"C-126373","kind":"carrier","paid":34156,"multiple":1.274,"lag":9,"prior":3,"days":7,"matched":1,"lines":3,"duration":1,"volume":4095,"drivers":[["matched_before",6.502],["processing_lag",1.438]],"ranks":[11,7,8],"outcome":"duplicate","excess":34156},{"id":"C-126867","kind":"outpatient","paid":32896,"multiple":1.344,"lag":1,"prior":23,"days":21,"matched":0,"lines":1,"duration":1,"volume":273,"drivers":[["days_since_match",0.728],["paid_usd",0.327]],"ranks":[1125,94,1182],"outcome":"baseline","excess":0},{"id":"C-129619","kind":"outpatient","paid":1040521,"multiple":11.427,"lag":2,"prior":0,"days":366,"matched":0,"lines":7,"duration":1,"volume":13,"drivers":[["peer_multiple",0.379],["lines",0.228]],"ranks":[42,293,247],"outcome":"baseline","excess":0},{"id":"C-132516","kind":"outpatient","paid":149630,"multiple":1.528,"lag":4,"prior":2,"days":7,"matched":0,"lines":1,"duration":2,"volume":140,"drivers":[["history_count",0.474],["peer_multiple",0.425]],"ranks":[329,91,595],"outcome":"baseline","excess":0},{"id":"C-132571","kind":"outpatient","paid":2077596,"multiple":84.88,"lag":3,"prior":43,"days":56,"matched":0,"lines":1,"duration":1,"volume":191,"drivers":[["peer_multiple",0.665],["file_inpatient",0.04]],"ranks":[43,323,68],"outcome":"baseline","excess":0},{"id":"C-134094","kind":"outpatient","paid":181504,"multiple":1.853,"lag":6,"prior":165,"days":7,"matched":0,"lines":1,"duration":1,"volume":263,"drivers":[["peer_multiple",2.023],["days_since_match",0.37]],"ranks":[331,34,1176],"outcome":"baseline","excess":0},{"id":"C-134778","kind":"outpatient","paid":238554,"multiple":1.66,"lag":2,"prior":2,"days":147,"matched":0,"lines":3,"duration":1,"volume":336,"drivers":[["peer_multiple",1.625],["paid_usd",0.311]],"ranks":[1138,56,671],"outcome":"baseline","excess":0},{"id":"C-138172","kind":"outpatient","paid":401684,"multiple":16.411,"lag":7,"prior":17,"days":91,"matched":0,"lines":1,"duration":1,"volume":702,"drivers":[["peer_multiple",0.727],["paid_usd",0.111]],"ranks":[44,289,363],"outcome":"baseline","excess":0},{"id":"C-141415","kind":"carrier","paid":234994,"multiple":1.89,"lag":3,"prior":18,"days":63,"matched":0,"lines":20,"duration":1,"volume":39,"drivers":[["peer_multiple",2.238],["paid_usd",0.298]],"ranks":[1149,40,91],"outcome":"baseline","excess":0},{"id":"C-142108","kind":"carrier","paid":16363,"multiple":1.609,"lag":6,"prior":1,"days":366,"matched":0,"lines":1,"duration":1,"volume":25,"drivers":[["peer_multiple",1.287],["paid_usd",0.681]],"ranks":[1150,69,352],"outcome":"baseline","excess":0},{"id":"C-143387","kind":"carrier","paid":30124,"multiple":1.124,"lag":7,"prior":42,"days":56,"matched":0,"lines":3,"duration":2,"volume":4095,"drivers":[["paid_usd",0.175],["lines",0.095]],"ranks":[1152,1646,13],"outcome":"baseline","excess":0},{"id":"C-143825","kind":"outpatient","paid":215306,"multiple":2.198,"lag":2,"prior":139,"days":7,"matched":0,"lines":1,"duration":1,"volume":173,"drivers":[["peer_multiple",3.368],["paid_usd",0.908]],"ranks":[45,25,1074],"outcome":"inflated","excess":87002},{"id":"C-144785","kind":"outpatient","paid":1211673,"multiple":49.503,"lag":5,"prior":25,"days":35,"matched":0,"lines":1,"duration":1,"volume":114,"drivers":[["peer_multiple",0.251],["file_inpatient",0.04]],"ranks":[46,316,373],"outcome":"baseline","excess":0},{"id":"C-145988","kind":"dme","paid":594,"multiple":0.871,"lag":4,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":2,"drivers":[["days_since_match",0.793],["history_count",0.552]],"ranks":[345,43,178],"outcome":"baseline","excess":0},{"id":"C-147660","kind":"carrier","paid":96726,"multiple":0.778,"lag":1,"prior":49,"days":84,"matched":0,"lines":16,"duration":1,"volume":116,"drivers":[["lines",0.125],["file_inpatient",0.022]],"ranks":[1165,1707,98],"outcome":"baseline","excess":0},{"id":"C-148870","kind":"outpatient","paid":96584,"multiple":0.986,"lag":7,"prior":548,"days":7,"matched":0,"lines":1,"duration":2,"volume":1272,"drivers":[["days_since_match",0.401],["file_inpatient",0.017]],"ranks":[352,1199,56],"outcome":"baseline","excess":0},{"id":"C-149748","kind":"outpatient","paid":964987,"multiple":39.424,"lag":6,"prior":46,"days":21,"matched":0,"lines":1,"duration":1,"volume":62,"drivers":[["days_since_match",0.22],["file_inpatient",0.039]],"ranks":[47,321,436],"outcome":"baseline","excess":0},{"id":"C-153145","kind":"carrier","paid":134124,"multiple":1.079,"lag":6,"prior":77,"days":35,"matched":0,"lines":18,"duration":1,"volume":855,"drivers":[["lines",0.286],["file_inpatient",0.019]],"ranks":[1171,1603,52],"outcome":"baseline","excess":0},{"id":"C-156165","kind":"outpatient","paid":1167294,"multiple":22.625,"lag":7,"prior":1,"days":366,"matched":0,"lines":1,"duration":1,"volume":388,"drivers":[["peer_multiple",0.328],["file_inpatient",0.036]],"ranks":[48,370,170],"outcome":"baseline","excess":0},{"id":"C-156951","kind":"carrier","paid":151389,"multiple":1.355,"lag":6,"prior":27,"days":28,"matched":0,"lines":20,"duration":1,"volume":2951,"drivers":[["lines",0.371],["days_since_match",0.114]],"ranks":[1175,1082,14],"outcome":"baseline","excess":0},{"id":"C-157558","kind":"carrier","paid":102121,"multiple":1.389,"lag":1,"prior":39,"days":21,"matched":0,"lines":19,"duration":1,"volume":563,"drivers":[["days_since_match",0.653],["lines",0.443]],"ranks":[1176,99,75],"outcome":"baseline","excess":0},{"id":"C-167131","kind":"outpatient","paid":8476,"multiple":0.346,"lag":3,"prior":5,"days":14,"matched":0,"lines":1,"duration":1,"volume":23,"drivers":[["days_since_match",0.937],["paid_usd",0.53]],"ranks":[373,63,1289],"outcome":"baseline","excess":0},{"id":"C-167187","kind":"carrier","paid":62370,"multiple":0.77,"lag":1,"prior":30,"days":7,"matched":0,"lines":4,"duration":1,"volume":855,"drivers":[["days_since_match",0.535],["lines",0.271]],"ranks":[374,324,93],"outcome":"baseline","excess":0},{"id":"C-170784","kind":"inpatient","paid":81676,"multiple":0.859,"lag":4,"prior":48,"days":28,"matched":0,"lines":6,"duration":1,"volume":181,"drivers":[["lines",0.307],["days_since_match",0.079]],"ranks":[1197,1180,64],"outcome":"baseline","excess":0},{"id":"C-173121","kind":"outpatient","paid":386065,"multiple":4.24,"lag":3,"prior":0,"days":366,"matched":0,"lines":2,"duration":2,"volume":124,"drivers":[["peer_multiple",3.554],["paid_usd",0.421]],"ranks":[49,31,222],"outcome":"baseline","excess":0},{"id":"C-173871","kind":"outpatient","paid":2072933,"multiple":84.689,"lag":2,"prior":9,"days":49,"matched":0,"lines":1,"duration":1,"volume":10,"drivers":[["peer_multiple",0.579],["provider_volume",0.066]],"ranks":[50,342,113],"outcome":"baseline","excess":0},{"id":"C-174495","kind":"carrier","paid":129698,"multiple":1.764,"lag":2,"prior":41,"days":56,"matched":0,"lines":13,"duration":1,"volume":134,"drivers":[["peer_multiple",1.624],["lines",0.266]],"ranks":[1204,84,108],"outcome":"baseline","excess":0},{"id":"C-178416","kind":"carrier","paid":106863,"multiple":1.386,"lag":2,"prior":1,"days":7,"matched":0,"lines":6,"duration":2,"volume":16,"drivers":[["days_since_match",0.691],["history_count",0.5]],"ranks":[402,55,100],"outcome":"baseline","excess":0},{"id":"C-183425","kind":"outpatient","paid":210651,"multiple":8.606,"lag":1,"prior":48,"days":49,"matched":0,"lines":1,"duration":1,"volume":236,"drivers":[["peer_multiple",0.704],["paid_usd",0.174]],"ranks":[51,216,749],"outcome":"baseline","excess":0},{"id":"C-187459","kind":"carrier","paid":120952,"multiple":0.973,"lag":3,"prior":27,"days":14,"matched":0,"lines":15,"duration":1,"volume":2951,"drivers":[["days_since_match",0.743],["lines",0.379]],"ranks":[417,198,34],"outcome":"baseline","excess":0},{"id":"C-192280","kind":"outpatient","paid":260584,"multiple":10.646,"lag":3,"prior":35,"days":98,"matched":0,"lines":1,"duration":1,"volume":67,"drivers":[["peer_multiple",0.539],["paid_usd",0.133]],"ranks":[52,305,770],"outcome":"baseline","excess":0},{"id":"C-197216","kind":"outpatient","paid":2187531,"multiple":89.371,"lag":9,"prior":27,"days":7,"matched":1,"lines":1,"duration":1,"volume":53,"drivers":[["matched_before",6.469],["processing_lag",1.505]],"ranks":[1,10,10],"outcome":"duplicate","excess":2187531},{"id":"C-197662","kind":"outpatient","paid":6408,"multiple":0.262,"lag":2,"prior":6,"days":7,"matched":0,"lines":1,"duration":1,"volume":30,"drivers":[["days_since_match",0.656],["paid_usd",0.542]],"ranks":[435,97,1266],"outcome":"baseline","excess":0},{"id":"C-197706","kind":"outpatient","paid":160274,"multiple":1.636,"lag":6,"prior":353,"days":7,"matched":0,"lines":1,"duration":1,"volume":421,"drivers":[["peer_multiple",1.021],["days_since_match",0.242]],"ranks":[436,81,861],"outcome":"baseline","excess":0},{"id":"C-199850","kind":"outpatient","paid":1061789,"multiple":43.379,"lag":6,"prior":45,"days":28,"matched":0,"lines":1,"duration":1,"volume":63,"drivers":[["peer_multiple",0.057],["file_inpatient",0.039]],"ranks":[53,337,397],"outcome":"baseline","excess":0},{"id":"C-202397","kind":"outpatient","paid":2050840,"multiple":83.786,"lag":6,"prior":43,"days":56,"matched":0,"lines":1,"duration":1,"volume":86,"drivers":[["peer_multiple",0.62],["file_inpatient",0.04]],"ranks":[54,378,55],"outcome":"baseline","excess":0},{"id":"C-206353","kind":"inpatient","paid":2911277,"multiple":1.093,"lag":4,"prior":0,"days":366,"matched":0,"lines":2,"duration":2,"volume":1,"drivers":[["paid_usd",0.507],["provider_volume",0.236]],"ranks":[1250,1377,50],"outcome":"baseline","excess":0},{"id":"C-209186","kind":"carrier","paid":84227,"multiple":1.146,"lag":4,"prior":1,"days":14,"matched":0,"lines":11,"duration":1,"volume":2,"drivers":[["days_since_match",1.016],["lines",0.666]],"ranks":[454,35,338],"outcome":"baseline","excess":0},{"id":"C-212141","kind":"inpatient","paid":1228861,"multiple":11.722,"lag":4,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":60,"drivers":[["peer_multiple",0.264],["paid_usd",0.249]],"ranks":[55,1152,44],"outcome":"baseline","excess":0},{"id":"C-212183","kind":"carrier","paid":91044,"multiple":1.238,"lag":2,"prior":41,"days":28,"matched":0,"lines":11,"duration":1,"volume":2951,"drivers":[["lines",0.411],["paid_usd",0.147]],"ranks":[1260,339,24],"outcome":"baseline","excess":0},{"id":"C-214486","kind":"outpatient","paid":144347,"multiple":1.474,"lag":26,"prior":356,"days":7,"matched":1,"lines":1,"duration":1,"volume":503,"drivers":[["matched_before",6.783],["processing_lag",1.563]],"ranks":[5,9,23],"outcome":"duplicate","excess":144347},{"id":"C-217193","kind":"outpatient","paid":170380,"multiple":1.74,"lag":7,"prior":32,"days":28,"matched":0,"lines":1,"duration":1,"volume":74,"drivers":[["peer_multiple",1.447],["days_since_match",0.106]],"ranks":[1267,60,1255],"outcome":"baseline","excess":0},{"id":"C-219930","kind":"inpatient","paid":11563,"multiple":0.879,"lag":6,"prior":4,"days":7,"matched":0,"lines":1,"duration":1,"volume":6,"drivers":[["days_since_match",0.838],["paid_usd",0.718]],"ranks":[477,42,176],"outcome":"baseline","excess":0},{"id":"C-221943","kind":"outpatient","paid":1165044,"multiple":47.597,"lag":2,"prior":6,"days":14,"matched":0,"lines":1,"duration":1,"volume":10,"drivers":[["days_since_match",0.496],["paid_usd",0.202]],"ranks":[22,221,433],"outcome":"baseline","excess":0},{"id":"C-227161","kind":"carrier","paid":106258,"multiple":1.313,"lag":3,"prior":30,"days":63,"matched":0,"lines":4,"duration":1,"volume":4095,"drivers":[["lines",0.213],["file_inpatient",0.02]],"ranks":[1286,1404,48],"outcome":"baseline","excess":0},{"id":"C-228021","kind":"inpatient","paid":287096,"multiple":0.819,"lag":2,"prior":0,"days":366,"matched":0,"lines":5,"duration":4,"volume":3,"drivers":[["paid_usd",0.36],["provider_volume",0.153]],"ranks":[1289,1487,65],"outcome":"baseline","excess":0},{"id":"C-230181","kind":"outpatient","paid":1533961,"multiple":16.845,"lag":1,"prior":0,"days":366,"matched":0,"lines":4,"duration":1,"volume":75,"drivers":[["peer_multiple",0.255],["lines",0.252]],"ranks":[56,640,168],"outcome":"baseline","excess":0},{"id":"C-231088","kind":"dme","paid":656,"multiple":0.953,"lag":2,"prior":7,"days":28,"matched":0,"lines":2,"duration":1,"volume":8,"drivers":[["paid_usd",0.4],["days_since_match",0.333]],"ranks":[1295,88,102],"outcome":"baseline","excess":0},{"id":"C-233130","kind":"carrier","paid":147019,"multiple":1.183,"lag":6,"prior":32,"days":42,"matched":0,"lines":12,"duration":1,"volume":4095,"drivers":[["lines",0.33],["file_inpatient",0.02]],"ranks":[1301,1715,27],"outcome":"baseline","excess":0},{"id":"C-233551","kind":"outpatient","paid":34100,"multiple":1.393,"lag":13,"prior":17,"days":7,"matched":1,"lines":1,"duration":1,"volume":860,"drivers":[["matched_before",6.823],["processing_lag",1.574]],"ranks":[12,6,49],"outcome":"duplicate","excess":34100},{"id":"C-235326","kind":"outpatient","paid":1528355,"multiple":62.44,"lag":6,"prior":4,"days":98,"matched":0,"lines":1,"duration":1,"volume":21,"drivers":[["peer_multiple",0.35],["file_inpatient",0.037]],"ranks":[57,408,232],"outcome":"baseline","excess":0},{"id":"C-236460","kind":"carrier","paid":32710,"multiple":0.517,"lag":21,"prior":8,"days":14,"matched":1,"lines":3,"duration":1,"volume":19,"drivers":[["matched_before",6.318],["processing_lag",1.408]],"ranks":[6,14,22],"outcome":"duplicate","excess":32710},{"id":"C-237517","kind":"outpatient","paid":2234372,"multiple":91.285,"lag":6,"prior":15,"days":28,"matched":0,"lines":1,"duration":1,"volume":75,"drivers":[["peer_multiple",0.212],["file_inpatient",0.039]],"ranks":[58,407,86],"outcome":"baseline","excess":0},{"id":"C-240448","kind":"inpatient","paid":1464976,"multiple":13.974,"lag":1,"prior":0,"days":366,"matched":0,"lines":2,"duration":1,"volume":194,"drivers":[["peer_multiple",0.201],["paid_usd",0.109]],"ranks":[59,1283,35],"outcome":"baseline","excess":0},{"id":"C-241152","kind":"carrier","paid":719456,"multiple":0.784,"lag":6,"prior":3,"days":21,"matched":0,"lines":13,"duration":1,"volume":3,"drivers":[["days_since_match",1.123],["lines",0.529]],"ranks":[1319,32,184],"outcome":"baseline","excess":0},{"id":"C-248798","kind":"inpatient","paid":93843,"multiple":0.987,"lag":6,"prior":9,"days":140,"matched":0,"lines":7,"duration":1,"volume":34,"drivers":[["lines",0.205],["history_count",0.026]],"ranks":[1334,1702,89],"outcome":"baseline","excess":0},{"id":"C-249621","kind":"outpatient","paid":7338899,"multiple":1.147,"lag":2,"prior":1,"days":366,"matched":0,"lines":7,"duration":1,"volume":705,"drivers":[["paid_usd",0.433],["history_count",0.186]],"ranks":[1336,1311,33],"outcome":"baseline","excess":0},{"id":"C-250170","kind":"carrier","paid":78733,"multiple":1.071,"lag":4,"prior":6,"days":28,"matched":0,"lines":15,"duration":1,"volume":21,"drivers":[["lines",0.496],["days_since_match",0.303]],"ranks":[1338,85,340],"outcome":"unobservable","excess":78733},{"id":"C-251512","kind":"outpatient","paid":6327,"multiple":0.258,"lag":7,"prior":4,"days":7,"matched":0,"lines":1,"duration":1,"volume":12,"drivers":[["days_since_match",0.736],["paid_usd",0.517]],"ranks":[527,71,1175],"outcome":"baseline","excess":0},{"id":"C-253164","kind":"carrier","paid":82213,"multiple":1.118,"lag":7,"prior":0,"days":366,"matched":0,"lines":12,"duration":2,"volume":4095,"drivers":[["lines",0.268],["history_count",0.216]],"ranks":[1340,1339,26],"outcome":"baseline","excess":0},{"id":"C-258109","kind":"inpatient","paid":11425,"multiple":0.869,"lag":4,"prior":7,"days":35,"matched":0,"lines":1,"duration":9,"volume":7,"drivers":[["paid_usd",0.53],["history_count",0.085]],"ranks":[1350,1183,32],"outcome":"baseline","excess":0},{"id":"C-261635","kind":"outpatient","paid":166149,"multiple":1.696,"lag":1,"prior":155,"days":7,"matched":0,"lines":1,"duration":2,"volume":258,"drivers":[["peer_multiple",1.199],["days_since_match",0.283]],"ranks":[550,66,379],"outcome":"baseline","excess":0},{"id":"C-262064","kind":"carrier","paid":30699,"multiple":1.145,"lag":4,"prior":5,"days":182,"matched":0,"lines":3,"duration":1,"volume":2951,"drivers":[["paid_usd",0.122],["lines",0.119]],"ranks":[1355,1680,70],"outcome":"baseline","excess":0},{"id":"C-262253","kind":"outpatient","paid":1230000,"multiple":50.251,"lag":6,"prior":16,"days":14,"matched":0,"lines":1,"duration":1,"volume":22,"drivers":[["days_since_match",0.474],["paid_usd",0.21]],"ranks":[23,180,360],"outcome":"baseline","excess":0},{"id":"C-263115","kind":"carrier","paid":78013,"multiple":1.061,"lag":18,"prior":4,"days":14,"matched":1,"lines":19,"duration":1,"volume":5,"drivers":[["matched_before",6.206],["processing_lag",1.376]],"ranks":[7,3,25],"outcome":"duplicate","excess":78013},{"id":"C-263456","kind":"outpatient","paid":137787,"multiple":1.646,"lag":4,"prior":7,"days":28,"matched":0,"lines":1,"duration":1,"volume":31,"drivers":[["peer_multiple",1.195],["history_count",0.171]],"ranks":[1358,61,1547],"outcome":"baseline","excess":0},{"id":"C-263984","kind":"outpatient","paid":1951880,"multiple":79.743,"lag":6,"prior":19,"days":28,"matched":0,"lines":1,"duration":1,"volume":65,"drivers":[["peer_multiple",0.256],["file_inpatient",0.039]],"ranks":[60,367,112],"outcome":"baseline","excess":0},{"id":"C-272177","kind":"inpatient","paid":1850266,"multiple":1.746,"lag":1,"prior":0,"days":366,"matched":0,"lines":3,"duration":1,"volume":0,"drivers":[["peer_multiple",1.396],["paid_usd",0.188]],"ranks":[1368,189,71],"outcome":"baseline","excess":0},{"id":"C-272297","kind":"outpatient","paid":1934240,"multiple":1.436,"lag":23,"prior":2,"days":21,"matched":1,"lines":1,"duration":1,"volume":86,"drivers":[["matched_before",6.271],["processing_lag",1.441]],"ranks":[20,15,12],"outcome":"duplicate","excess":1934240},{"id":"C-272734","kind":"outpatient","paid":164848,"multiple":1.683,"lag":3,"prior":190,"days":7,"matched":0,"lines":1,"duration":1,"volume":291,"drivers":[["peer_multiple",1.209],["days_since_match",0.268]],"ranks":[562,76,1219],"outcome":"baseline","excess":0},{"id":"C-274468","kind":"outpatient","paid":53422,"multiple":2.183,"lag":4,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":126,"drivers":[["peer_multiple",2.46],["file_inpatient",0.074]],"ranks":[567,74,944],"outcome":"baseline","excess":0},{"id":"C-274538","kind":"outpatient","paid":1082264,"multiple":44.216,"lag":6,"prior":20,"days":56,"matched":0,"lines":1,"duration":1,"volume":75,"drivers":[["peer_multiple",0.398],["file_inpatient",0.039]],"ranks":[61,359,401],"outcome":"baseline","excess":0},{"id":"C-281297","kind":"carrier","paid":88592,"multiple":0.713,"lag":33,"prior":1,"days":28,"matched":1,"lines":15,"duration":1,"volume":5,"drivers":[["matched_before",6.507],["processing_lag",1.412]],"ranks":[21,4,17],"outcome":"duplicate","excess":88592},{"id":"C-283810","kind":"carrier","paid":145189,"multiple":1.168,"lag":20,"prior":3,"days":14,"matched":1,"lines":19,"duration":1,"volume":2951,"drivers":[["matched_before",6.41],["processing_lag",1.434]],"ranks":[8,20,6],"outcome":"duplicate","excess":145189},{"id":"C-284200","kind":"outpatient","paid":6777,"multiple":0.277,"lag":2,"prior":4,"days":28,"matched":0,"lines":1,"duration":1,"volume":196,"drivers":[["history_count",0.47],["days_since_match",0.426]],"ranks":[1386,95,1177],"outcome":"baseline","excess":0},{"id":"C-294313","kind":"outpatient","paid":32188,"multiple":1.315,"lag":2,"prior":13,"days":14,"matched":0,"lines":1,"duration":1,"volume":117,"drivers":[["days_since_match",0.769],["paid_usd",0.306]],"ranks":[591,100,1385],"outcome":"baseline","excess":0},{"id":"C-296063","kind":"inpatient","paid":73725,"multiple":0.776,"lag":6,"prior":40,"days":98,"matched":0,"lines":5,"duration":1,"volume":188,"drivers":[["lines",0.255],["file_carrier",0.003]],"ranks":[1399,1720,72],"outcome":"baseline","excess":0},{"id":"C-298812","kind":"carrier","paid":177686,"multiple":1.936,"lag":7,"prior":2,"days":182,"matched":0,"lines":5,"duration":1,"volume":292,"drivers":[["peer_multiple",2.408],["lines",0.201]],"ranks":[1407,41,142],"outcome":"baseline","excess":0},{"id":"C-301285","kind":"inpatient","paid":11438835,"multiple":109.114,"lag":1,"prior":8,"days":28,"matched":0,"lines":16,"duration":10,"volume":8,"drivers":[["paid_usd",0.816],["peer_multiple",0.348]],"ranks":[62,107,2],"outcome":"baseline","excess":0},{"id":"C-304133","kind":"carrier","paid":76616,"multiple":0.946,"lag":7,"prior":1,"days":28,"matched":0,"lines":4,"duration":1,"volume":6,"drivers":[["history_count",0.628],["days_since_match",0.477]],"ranks":[1419,80,305],"outcome":"baseline","excess":0},{"id":"C-307716","kind":"carrier","paid":671973,"multiple":0.732,"lag":10,"prior":8,"days":7,"matched":1,"lines":13,"duration":1,"volume":59,"drivers":[["matched_before",6.141],["processing_lag",1.493]],"ranks":[13,5,20],"outcome":"duplicate","excess":671973},{"id":"C-308401","kind":"outpatient","paid":166533,"multiple":1.092,"lag":11,"prior":17,"days":7,"matched":1,"lines":4,"duration":1,"volume":39,"drivers":[["matched_before",6.785],["processing_lag",1.614]],"ranks":[14,2,66],"outcome":"duplicate","excess":166533},{"id":"C-309732","kind":"carrier","paid":141447,"multiple":1.138,"lag":1,"prior":34,"days":35,"matched":0,"lines":18,"duration":1,"volume":2951,"drivers":[["lines",0.274],["file_inpatient",0.021]],"ranks":[1432,1447,15],"outcome":"baseline","excess":0},{"id":"C-311886","kind":"inpatient","paid":16500,"multiple":1.254,"lag":4,"prior":3,"days":366,"matched":0,"lines":1,"duration":4,"volume":3,"drivers":[["paid_usd",0.787],["provider_volume",0.251]],"ranks":[1435,767,82],"outcome":"baseline","excess":0},{"id":"C-319117","kind":"outpatient","paid":242559,"multiple":2.476,"lag":6,"prior":104,"days":7,"matched":0,"lines":1,"duration":1,"volume":196,"drivers":[["peer_multiple",4.046],["paid_usd",0.881]],"ranks":[63,23,1128],"outcome":"inflated","excess":147275},{"id":"C-322037","kind":"carrier","paid":91044,"multiple":1.238,"lag":7,"prior":48,"days":42,"matched":0,"lines":14,"duration":1,"volume":563,"drivers":[["lines",0.298],["paid_usd",0.11]],"ranks":[1451,1190,83],"outcome":"baseline","excess":0},{"id":"C-322346","kind":"inpatient","paid":10932931,"multiple":104.288,"lag":3,"prior":9,"days":35,"matched":0,"lines":6,"duration":8,"volume":12,"drivers":[["peer_multiple",0.92],["paid_usd",0.899]],"ranks":[64,108,5],"outcome":"baseline","excess":0},{"id":"C-324005","kind":"carrier","paid":131792,"multiple":1.793,"lag":4,"prior":24,"days":112,"matched":0,"lines":13,"duration":1,"volume":4095,"drivers":[["peer_multiple",1.799],["lines",0.277]],"ranks":[1454,73,29],"outcome":"baseline","excess":0},{"id":"C-331370","kind":"carrier","paid":156192,"multiple":1.24,"lag":4,"prior":59,"days":28,"matched":0,"lines":22,"duration":1,"volume":149,"drivers":[["lines",0.302],["days_since_match",0.125]],"ranks":[1466,540,73],"outcome":"baseline","excess":0},{"id":"C-331637","kind":"carrier","paid":30124,"multiple":1.124,"lag":7,"prior":23,"days":154,"matched":0,"lines":3,"duration":1,"volume":4095,"drivers":[["paid_usd",0.125],["lines",0.111]],"ranks":[1467,1708,37],"outcome":"baseline","excess":0},{"id":"C-333428","kind":"carrier","paid":97352,"multiple":1.324,"lag":5,"prior":1,"days":366,"matched":0,"lines":16,"duration":1,"volume":4095,"drivers":[["history_count",0.226],["lines",0.154]],"ranks":[1470,1398,90],"outcome":"baseline","excess":0},{"id":"C-338392","kind":"outpatient","paid":1036480,"multiple":42.345,"lag":4,"prior":7,"days":28,"matched":0,"lines":1,"duration":1,"volume":7,"drivers":[["provider_volume",0.071],["file_inpatient",0.038]],"ranks":[65,406,454],"outcome":"baseline","excess":0},{"id":"C-343420","kind":"carrier","paid":91236,"multiple":1.241,"lag":10,"prior":6,"days":7,"matched":1,"lines":14,"duration":1,"volume":601,"drivers":[["matched_before",6.405],["processing_lag",1.529]],"ranks":[15,1,30],"outcome":"duplicate","excess":91236},{"id":"C-345293","kind":"outpatient","paid":1369035,"multiple":1.016,"lag":1,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":550,"drivers":[["history_count",0.604],["paid_usd",0.332]],"ranks":[1489,96,476],"outcome":"repeat","excess":1369035},{"id":"C-347423","kind":"inpatient","paid":15877062,"multiple":151.45,"lag":7,"prior":0,"days":366,"matched":0,"lines":2,"duration":21,"volume":0,"drivers":[["peer_multiple",0.918],["paid_usd",0.657]],"ranks":[66,151,1],"outcome":"baseline","excess":0},{"id":"C-349045","kind":"inpatient","paid":88122,"multiple":0.927,"lag":1,"prior":38,"days":42,"matched":0,"lines":5,"duration":1,"volume":146,"drivers":[["lines",0.296],["file_carrier",0.001]],"ranks":[1495,1687,58],"outcome":"baseline","excess":0},{"id":"C-354171","kind":"carrier","paid":230229,"multiple":3.132,"lag":5,"prior":48,"days":56,"matched":0,"lines":13,"duration":1,"volume":133,"drivers":[["peer_multiple",4.059],["paid_usd",0.406]],"ranks":[681,28,88],"outcome":"inflated","excess":159301},{"id":"C-356056","kind":"outpatient","paid":175870,"multiple":1.796,"lag":7,"prior":176,"days":7,"matched":0,"lines":1,"duration":1,"volume":611,"drivers":[["peer_multiple",1.359],["days_since_match",0.304]],"ranks":[683,48,885],"outcome":"baseline","excess":0},{"id":"C-360963","kind":"inpatient","paid":229113,"multiple":1.417,"lag":3,"prior":130,"days":7,"matched":0,"lines":4,"duration":1,"volume":269,"drivers":[["paid_usd",0.719],["days_since_match",0.668]],"ranks":[693,67,59],"outcome":"baseline","excess":0},{"id":"C-363419","kind":"outpatient","paid":26443,"multiple":1.08,"lag":3,"prior":51,"days":14,"matched":0,"lines":1,"duration":1,"volume":250,"drivers":[["days_since_match",0.812],["paid_usd",0.529]],"ranks":[695,98,1351],"outcome":"baseline","excess":0},{"id":"C-365565","kind":"carrier","paid":113001,"multiple":1.537,"lag":7,"prior":5,"days":336,"matched":0,"lines":16,"duration":1,"volume":2951,"drivers":[["peer_multiple",0.83],["history_count",0.131]],"ranks":[1514,302,31],"outcome":"baseline","excess":0},{"id":"C-365731","kind":"carrier","paid":1520750,"multiple":1.667,"lag":5,"prior":7,"days":366,"matched":0,"lines":23,"duration":1,"volume":18,"drivers":[["peer_multiple",1.593],["lines",0.29]],"ranks":[1515,58,51],"outcome":"baseline","excess":0},{"id":"C-365942","kind":"outpatient","paid":20406,"multiple":0.834,"lag":1,"prior":6,"days":28,"matched":0,"lines":1,"duration":1,"volume":52,"drivers":[["paid_usd",1.11],["history_count",0.293]],"ranks":[1517,83,1240],"outcome":"baseline","excess":0},{"id":"C-366056","kind":"outpatient","paid":27330,"multiple":1.117,"lag":2,"prior":14,"days":14,"matched":0,"lines":1,"duration":1,"volume":19,"drivers":[["days_since_match",0.9],["paid_usd",0.527]],"ranks":[701,64,1267],"outcome":"baseline","excess":0},{"id":"C-370334","kind":"outpatient","paid":778813,"multiple":8.553,"lag":7,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":45,"drivers":[["peer_multiple",0.449],["paid_usd",0.149]],"ranks":[67,643,396],"outcome":"baseline","excess":0},{"id":"C-371692","kind":"outpatient","paid":6347101,"multiple":0.992,"lag":5,"prior":0,"days":366,"matched":0,"lines":7,"duration":1,"volume":802,"drivers":[["paid_usd",0.432],["lines",0.161]],"ranks":[1523,1308,36],"outcome":"baseline","excess":0},{"id":"C-375544","kind":"outpatient","paid":1200482,"multiple":49.045,"lag":3,"prior":41,"days":28,"matched":0,"lines":1,"duration":1,"volume":312,"drivers":[["peer_multiple",0.055],["file_inpatient",0.038]],"ranks":[68,307,328],"outcome":"baseline","excess":0},{"id":"C-377787","kind":"carrier","paid":148392,"multiple":1.194,"lag":5,"prior":0,"days":366,"matched":0,"lines":18,"duration":1,"volume":4095,"drivers":[["history_count",0.156],["lines",0.156]],"ranks":[1535,1721,84],"outcome":"baseline","excess":0},{"id":"C-378234","kind":"inpatient","paid":100163,"multiple":1.054,"lag":6,"prior":16,"days":14,"matched":0,"lines":5,"duration":1,"volume":74,"drivers":[["days_since_match",0.767],["lines",0.451]],"ranks":[723,217,97],"outcome":"baseline","excess":0},{"id":"C-378592","kind":"outpatient","paid":186806,"multiple":7.632,"lag":7,"prior":17,"days":91,"matched":0,"lines":1,"duration":1,"volume":738,"drivers":[["peer_multiple",0.879],["file_inpatient",0.047]],"ranks":[69,278,456],"outcome":"baseline","excess":0},{"id":"C-381304","kind":"outpatient","paid":161161,"multiple":1.645,"lag":5,"prior":621,"days":7,"matched":0,"lines":1,"duration":1,"volume":699,"drivers":[["peer_multiple",1.227],["history_count",0.273]],"ranks":[725,87,327],"outcome":"baseline","excess":0},{"id":"C-384586","kind":"outpatient","paid":1176310,"multiple":48.058,"lag":2,"prior":25,"days":28,"matched":0,"lines":1,"duration":1,"volume":183,"drivers":[["file_inpatient",0.041],["peer_multiple",0.033]],"ranks":[70,322,412],"outcome":"baseline","excess":0},{"id":"C-384839","kind":"inpatient","paid":3884884,"multiple":37.057,"lag":4,"prior":0,"days":366,"matched":0,"lines":1,"duration":6,"volume":2,"drivers":[["paid_usd",0.81],["peer_multiple",0.797]],"ranks":[71,132,9],"outcome":"baseline","excess":0},{"id":"C-385158","kind":"outpatient","paid":216590,"multiple":2.211,"lag":5,"prior":268,"days":7,"matched":0,"lines":1,"duration":1,"volume":305,"drivers":[["peer_multiple",3.386],["paid_usd",0.936]],"ranks":[72,24,1054],"outcome":"inflated","excess":141897},{"id":"C-385748","kind":"inpatient","paid":1439629,"multiple":13.732,"lag":2,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":26,"drivers":[["peer_multiple",0.273],["paid_usd",0.153]],"ranks":[73,1188,60],"outcome":"baseline","excess":0},{"id":"C-386197","kind":"outpatient","paid":214517,"multiple":2.19,"lag":6,"prior":79,"days":7,"matched":0,"lines":1,"duration":1,"volume":180,"drivers":[["peer_multiple",3.363],["paid_usd",0.922]],"ranks":[74,26,1203],"outcome":"inflated","excess":118048},{"id":"C-386613","kind":"outpatient","paid":189257,"multiple":7.732,"lag":5,"prior":34,"days":91,"matched":0,"lines":1,"duration":1,"volume":596,"drivers":[["peer_multiple",0.739],["provider_volume",0.076]],"ranks":[75,230,653],"outcome":"baseline","excess":0},{"id":"C-391137","kind":"outpatient","paid":51980,"multiple":2.124,"lag":6,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":28,"drivers":[["peer_multiple",2.485],["file_inpatient",0.071]],"ranks":[745,77,881],"outcome":"baseline","excess":0},{"id":"C-391316","kind":"dme","paid":3387,"multiple":0.728,"lag":1,"prior":6,"days":182,"matched":0,"lines":6,"duration":1,"volume":6,"drivers":[["paid_usd",0.328],["provider_volume",0.096]],"ranks":[1547,1328,46],"outcome":"baseline","excess":0},{"id":"C-406875","kind":"outpatient","paid":899816,"multiple":36.762,"lag":6,"prior":27,"days":14,"matched":0,"lines":1,"duration":1,"volume":74,"drivers":[["days_since_match",0.41],["paid_usd",0.248]],"ranks":[24,209,513],"outcome":"baseline","excess":0},{"id":"C-407132","kind":"outpatient","paid":1278645,"multiple":52.239,"lag":6,"prior":16,"days":28,"matched":0,"lines":1,"duration":1,"volume":193,"drivers":[["peer_multiple",0.049],["file_inpatient",0.041]],"ranks":[76,313,324],"outcome":"baseline","excess":0},{"id":"C-412675","kind":"outpatient","paid":123483,"multiple":0.81,"lag":1,"prior":6,"days":21,"matched":0,"lines":5,"duration":1,"volume":34,"drivers":[["days_since_match",0.877],["lines",0.492]],"ranks":[1573,70,810],"outcome":"repeat","excess":123483},{"id":"C-412752","kind":"inpatient","paid":29251,"multiple":2.224,"lag":3,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":3,"drivers":[["peer_multiple",1.723],["provider_volume",0.274]],"ranks":[783,52,163],"outcome":"baseline","excess":0},{"id":"C-417365","kind":"outpatient","paid":87687,"multiple":0.895,"lag":8,"prior":268,"days":7,"matched":1,"lines":1,"duration":1,"volume":305,"drivers":[["matched_before",6.93],["processing_lag",1.538]],"ranks":[16,16,177],"outcome":"duplicate","excess":87687},{"id":"C-422427","kind":"carrier","paid":102121,"multiple":1.389,"lag":5,"prior":18,"days":14,"matched":0,"lines":16,"duration":1,"volume":2951,"drivers":[["days_since_match",0.67],["lines",0.348]],"ranks":[794,228,41],"outcome":"baseline","excess":0},{"id":"C-422663","kind":"outpatient","paid":10681,"multiple":0.436,"lag":4,"prior":7,"days":21,"matched":0,"lines":1,"duration":1,"volume":14,"drivers":[["days_since_match",0.957],["paid_usd",0.802]],"ranks":[1589,38,1407],"outcome":"baseline","excess":0},{"id":"C-429431","kind":"inpatient","paid":4512818,"multiple":43.047,"lag":4,"prior":11,"days":56,"matched":0,"lines":4,"duration":5,"volume":11,"drivers":[["paid_usd",0.982],["peer_multiple",0.876]],"ranks":[77,124,7],"outcome":"baseline","excess":0},{"id":"C-430723","kind":"inpatient","paid":15357645,"multiple":146.495,"lag":4,"prior":6,"days":42,"matched":0,"lines":18,"duration":11,"volume":6,"drivers":[["peer_multiple",1.067],["paid_usd",0.688]],"ranks":[78,93,4],"outcome":"baseline","excess":0},{"id":"C-431765","kind":"outpatient","paid":687139,"multiple":28.073,"lag":6,"prior":66,"days":21,"matched":0,"lines":1,"duration":1,"volume":89,"drivers":[["paid_usd",0.336],["days_since_match",0.266]],"ranks":[79,123,594],"outcome":"baseline","excess":0},{"id":"C-432187","kind":"inpatient","paid":276387,"multiple":21.013,"lag":1,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":26,"drivers":[["peer_multiple",0.208],["paid_usd",0.185]],"ranks":[80,1217,21],"outcome":"baseline","excess":0},{"id":"C-432940","kind":"outpatient","paid":403683,"multiple":4.122,"lag":6,"prior":456,"days":7,"matched":0,"lines":1,"duration":1,"volume":548,"drivers":[["peer_multiple",4.108],["paid_usd",1.018]],"ranks":[25,22,388],"outcome":"inflated","excess":270089},{"id":"C-436058","kind":"outpatient","paid":174710,"multiple":1.784,"lag":2,"prior":1,"days":7,"matched":0,"lines":1,"duration":2,"volume":71,"drivers":[["peer_multiple",1.127],["days_since_match",0.397]],"ranks":[815,47,475],"outcome":"inflated","excess":107184},{"id":"C-436907","kind":"outpatient","paid":1001653,"multiple":40.922,"lag":4,"prior":50,"days":28,"matched":0,"lines":1,"duration":1,"volume":265,"drivers":[["peer_multiple",0.054],["file_inpatient",0.038]],"ranks":[81,320,385],"outcome":"baseline","excess":0},{"id":"C-441245","kind":"outpatient","paid":1763197,"multiple":72.035,"lag":7,"prior":18,"days":14,"matched":0,"lines":1,"duration":1,"volume":20,"drivers":[["days_since_match",0.594],["paid_usd",0.101]],"ranks":[26,160,138],"outcome":"baseline","excess":0},{"id":"C-442520","kind":"outpatient","paid":1755233,"multiple":71.709,"lag":5,"prior":56,"days":28,"matched":0,"lines":1,"duration":1,"volume":61,"drivers":[["peer_multiple",0.122],["file_inpatient",0.039]],"ranks":[82,438,149],"outcome":"baseline","excess":0},{"id":"C-442993","kind":"carrier","paid":1268482,"multiple":10.204,"lag":7,"prior":16,"days":91,"matched":0,"lines":19,"duration":1,"volume":39,"drivers":[["peer_multiple",0.718],["lines",0.398]],"ranks":[83,168,19],"outcome":"baseline","excess":0},{"id":"C-443954","kind":"outpatient","paid":1605048,"multiple":65.574,"lag":4,"prior":26,"days":28,"matched":0,"lines":1,"duration":1,"volume":74,"drivers":[["peer_multiple",0.04],["file_inpatient",0.039]],"ranks":[84,550,242],"outcome":"baseline","excess":0},{"id":"C-458186","kind":"outpatient","paid":858401,"multiple":35.07,"lag":3,"prior":5,"days":14,"matched":0,"lines":1,"duration":1,"volume":6,"drivers":[["days_since_match",0.451],["paid_usd",0.232]],"ranks":[27,210,591],"outcome":"baseline","excess":0},{"id":"C-467837","kind":"outpatient","paid":1340106,"multiple":54.75,"lag":7,"prior":10,"days":56,"matched":0,"lines":1,"duration":1,"volume":26,"drivers":[["peer_multiple",0.34],["file_inpatient",0.038]],"ranks":[85,415,296],"outcome":"baseline","excess":0},{"id":"C-469729","kind":"outpatient","paid":1007314,"multiple":41.153,"lag":7,"prior":11,"days":14,"matched":0,"lines":1,"duration":1,"volume":67,"drivers":[["days_since_match",0.526],["paid_usd",0.243]],"ranks":[28,186,413],"outcome":"baseline","excess":0},{"id":"C-469959","kind":"carrier","paid":58466,"multiple":0.722,"lag":3,"prior":23,"days":63,"matched":0,"lines":4,"duration":1,"volume":1227,"drivers":[["lines",0.189],["file_inpatient",0.021]],"ranks":[1653,1481,94],"outcome":"baseline","excess":0},{"id":"C-472480","kind":"carrier","paid":105507,"multiple":1.435,"lag":4,"prior":1,"days":366,"matched":0,"lines":17,"duration":1,"volume":2951,"drivers":[["history_count",0.216],["lines",0.127]],"ranks":[1659,1520,79],"outcome":"baseline","excess":0},{"id":"C-475888","kind":"outpatient","paid":80227,"multiple":0.819,"lag":8,"prior":115,"days":7,"matched":1,"lines":1,"duration":1,"volume":157,"drivers":[["matched_before",6.93],["processing_lag",1.54]],"ranks":[17,13,192],"outcome":"duplicate","excess":80227},{"id":"C-478734","kind":"inpatient","paid":318235,"multiple":0.908,"lag":6,"prior":0,"days":366,"matched":0,"lines":4,"duration":4,"volume":0,"drivers":[["paid_usd",0.435],["service_days",0.18]],"ranks":[1666,1315,76],"outcome":"baseline","excess":0},{"id":"C-482527","kind":"outpatient","paid":1767172,"multiple":72.197,"lag":3,"prior":16,"days":21,"matched":0,"lines":1,"duration":1,"volume":16,"drivers":[["days_since_match",0.423],["provider_volume",0.095]],"ranks":[86,244,213],"outcome":"baseline","excess":0},{"id":"C-484613","kind":"inpatient","paid":811963,"multiple":61.732,"lag":1,"prior":2,"days":366,"matched":0,"lines":1,"duration":1,"volume":2,"drivers":[["peer_multiple",0.377],["provider_volume",0.188]],"ranks":[87,347,16],"outcome":"baseline","excess":0},{"id":"C-487317","kind":"inpatient","paid":10407,"multiple":0.791,"lag":1,"prior":5,"days":56,"matched":0,"lines":1,"duration":2,"volume":6,"drivers":[["paid_usd",0.621],["provider_volume",0.138]],"ranks":[1678,1200,57],"outcome":"baseline","excess":0},{"id":"C-489494","kind":"inpatient","paid":6601,"multiple":0.502,"lag":1,"prior":17,"days":63,"matched":0,"lines":1,"duration":1,"volume":22,"drivers":[["paid_usd",0.313],["file_carrier",0.002]],"ranks":[1682,1346,87],"outcome":"baseline","excess":0},{"id":"C-491628","kind":"inpatient","paid":1561908,"multiple":1.376,"lag":1,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":1,"drivers":[["provider_volume",0.256],["paid_usd",0.191]],"ranks":[1684,1143,95],"outcome":"baseline","excess":0},{"id":"C-491855","kind":"outpatient","paid":52311,"multiple":2.137,"lag":5,"prior":88,"days":105,"matched":0,"lines":1,"duration":1,"volume":101,"drivers":[["peer_multiple",2.994],["history_count",0.191]],"ranks":[905,36,1001],"outcome":"baseline","excess":0},{"id":"C-492615","kind":"outpatient","paid":1023016,"multiple":41.795,"lag":2,"prior":4,"days":133,"matched":0,"lines":1,"duration":1,"volume":6,"drivers":[["peer_multiple",0.302],["provider_volume",0.119]],"ranks":[88,346,368],"outcome":"baseline","excess":0},{"id":"C-493805","kind":"carrier","paid":149924,"multiple":1.206,"lag":3,"prior":3,"days":28,"matched":0,"lines":19,"duration":1,"volume":2951,"drivers":[["history_count",0.519],["lines",0.376]],"ranks":[1689,257,39],"outcome":"baseline","excess":0},{"id":"C-494890","kind":"inpatient","paid":440855,"multiple":1.257,"lag":3,"prior":0,"days":366,"matched":0,"lines":8,"duration":7,"volume":2,"drivers":[["provider_volume",0.228],["paid_usd",0.218]],"ranks":[1691,1710,18],"outcome":"baseline","excess":0},{"id":"C-494997","kind":"outpatient","paid":546368,"multiple":22.322,"lag":6,"prior":35,"days":91,"matched":0,"lines":1,"duration":1,"volume":174,"drivers":[["peer_multiple",0.462],["paid_usd",0.214]],"ranks":[89,242,531],"outcome":"baseline","excess":0},{"id":"C-495664","kind":"carrier","paid":100137,"multiple":0.806,"lag":3,"prior":2,"days":21,"matched":0,"lines":16,"duration":1,"volume":4,"drivers":[["days_since_match",1.078],["lines",0.549]],"ranks":[1697,39,303],"outcome":"baseline","excess":0},{"id":"C-496641","kind":"outpatient","paid":5912733,"multiple":0.924,"lag":7,"prior":0,"days":366,"matched":0,"lines":7,"duration":1,"volume":5,"drivers":[["paid_usd",0.639],["lines",0.203]],"ranks":[1699,1058,67],"outcome":"baseline","excess":0},{"id":"C-502058","kind":"outpatient","paid":69098,"multiple":0.705,"lag":20,"prior":259,"days":7,"matched":1,"lines":1,"duration":1,"volume":314,"drivers":[["matched_before",6.935],["processing_lag",1.621]],"ranks":[9,12,62],"outcome":"duplicate","excess":69098},{"id":"C-502827","kind":"carrier","paid":157888,"multiple":2.047,"lag":2,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":560,"drivers":[["peer_multiple",2.201],["lines",0.105]],"ranks":[920,50,239],"outcome":"baseline","excess":0},{"id":"C-503452","kind":"outpatient","paid":150577,"multiple":1.697,"lag":2,"prior":6,"days":366,"matched":0,"lines":4,"duration":1,"volume":271,"drivers":[["peer_multiple",1.499],["lines",0.218]],"ranks":[1706,79,602],"outcome":"baseline","excess":0},{"id":"C-506817","kind":"carrier","paid":163729,"multiple":1.317,"lag":5,"prior":3,"days":14,"matched":0,"lines":16,"duration":1,"volume":104,"drivers":[["days_since_match",0.917],["history_count",0.528]],"ranks":[926,59,282],"outcome":"baseline","excess":0},{"id":"C-508126","kind":"outpatient","paid":124342,"multiple":1.27,"lag":8,"prior":531,"days":7,"matched":1,"lines":1,"duration":1,"volume":652,"drivers":[["matched_before",6.824],["processing_lag",1.531]],"ranks":[18,21,54],"outcome":"duplicate","excess":124342},{"id":"C-508971","kind":"carrier","paid":158726,"multiple":1.277,"lag":6,"prior":10,"days":7,"matched":0,"lines":14,"duration":1,"volume":2951,"drivers":[["days_since_match",0.744],["lines",0.549]],"ranks":[928,234,38],"outcome":"baseline","excess":0},{"id":"C-511828","kind":"outpatient","paid":68346,"multiple":0.698,"lag":13,"prior":189,"days":7,"matched":1,"lines":1,"duration":1,"volume":789,"drivers":[["matched_before",6.994],["processing_lag",1.614]],"ranks":[19,18,53],"outcome":"duplicate","excess":68346},{"id":"C-513630","kind":"outpatient","paid":994194,"multiple":40.617,"lag":5,"prior":46,"days":28,"matched":0,"lines":1,"duration":1,"volume":46,"drivers":[["peer_multiple",0.057],["file_inpatient",0.039]],"ranks":[90,328,414],"outcome":"baseline","excess":0},{"id":"C-513737","kind":"inpatient","paid":679390,"multiple":6.481,"lag":3,"prior":2,"days":366,"matched":0,"lines":7,"duration":1,"volume":2,"drivers":[["peer_multiple",0.526],["paid_usd",0.265]],"ranks":[91,296,74],"outcome":"baseline","excess":0},{"id":"C-515076","kind":"dme","paid":627,"multiple":0.919,"lag":4,"prior":1,"days":7,"matched":0,"lines":1,"duration":1,"volume":44,"drivers":[["days_since_match",0.679],["history_count",0.562]],"ranks":[935,53,135],"outcome":"baseline","excess":0},{"id":"C-516852","kind":"outpatient","paid":100853,"multiple":1.054,"lag":4,"prior":1,"days":14,"matched":0,"lines":1,"duration":1,"volume":9,"drivers":[["days_since_match",0.827],["history_count",0.557]],"ranks":[941,90,1464],"outcome":"baseline","excess":0},{"id":"C-517123","kind":"outpatient","paid":59464,"multiple":2.429,"lag":3,"prior":64,"days":21,"matched":0,"lines":1,"duration":1,"volume":112,"drivers":[["peer_multiple",3.073],["days_since_match",0.335]],"ranks":[942,29,1249],"outcome":"baseline","excess":0}]},{"week":"2022-07-29","cases":[{"id":"C-000752","kind":"outpatient","paid":1572686,"multiple":64.252,"lag":6,"prior":22,"days":28,"matched":0,"lines":1,"duration":1,"volume":68,"drivers":[["peer_multiple",0.076],["file_inpatient",0.039]],"ranks":[22,343,194],"outcome":"baseline","excess":0},{"id":"C-000915","kind":"outpatient","paid":69697,"multiple":0.712,"lag":4,"prior":129,"days":7,"matched":0,"lines":1,"duration":1,"volume":299,"drivers":[["days_since_match",0.408],["file_inpatient",0.016]],"ranks":[83,922,1354],"outcome":"baseline","excess":0},{"id":"C-000935","kind":"outpatient","paid":101358,"multiple":1.035,"lag":4,"prior":489,"days":7,"matched":0,"lines":1,"duration":1,"volume":603,"drivers":[["days_since_match",0.416],["history_count",0.065]],"ranks":[84,822,698],"outcome":"unobservable","excess":101358},{"id":"C-001884","kind":"outpatient","paid":106487,"multiple":1.087,"lag":4,"prior":357,"days":7,"matched":0,"lines":1,"duration":1,"volume":401,"drivers":[["days_since_match",0.418],["history_count",0.072]],"ranks":[85,653,1136],"outcome":"baseline","excess":0},{"id":"C-002091","kind":"outpatient","paid":67411,"multiple":0.805,"lag":7,"prior":30,"days":7,"matched":0,"lines":1,"duration":1,"volume":70,"drivers":[["days_since_match",0.424],["file_inpatient",0.017]],"ranks":[86,977,1491],"outcome":"baseline","excess":0},{"id":"C-002360","kind":"outpatient","paid":80367,"multiple":0.821,"lag":1,"prior":270,"days":7,"matched":0,"lines":1,"duration":1,"volume":730,"drivers":[["days_since_match",0.423],["processing_lag",0.026]],"ranks":[87,623,765],"outcome":"baseline","excess":0},{"id":"C-002410","kind":"outpatient","paid":112239,"multiple":1.146,"lag":7,"prior":215,"days":7,"matched":0,"lines":1,"duration":1,"volume":364,"drivers":[["days_since_match",0.41],["file_inpatient",0.016]],"ranks":[88,810,1187],"outcome":"baseline","excess":0},{"id":"C-003431","kind":"outpatient","paid":77928,"multiple":0.796,"lag":6,"prior":18,"days":7,"matched":0,"lines":1,"duration":1,"volume":173,"drivers":[["days_since_match",0.419],["file_inpatient",0.019]],"ranks":[89,686,1625],"outcome":"baseline","excess":0},{"id":"C-005000","kind":"outpatient","paid":112053,"multiple":1.144,"lag":5,"prior":96,"days":7,"matched":0,"lines":1,"duration":1,"volume":114,"drivers":[["days_since_match",0.415],["file_inpatient",0.019]],"ranks":[90,712,1612],"outcome":"baseline","excess":0},{"id":"C-005219","kind":"outpatient","paid":140554,"multiple":1.435,"lag":7,"prior":83,"days":7,"matched":0,"lines":1,"duration":1,"volume":149,"drivers":[["days_since_match",0.343],["file_inpatient",0.02]],"ranks":[91,483,1343],"outcome":"baseline","excess":0},{"id":"C-005815","kind":"outpatient","paid":105142,"multiple":1.073,"lag":5,"prior":62,"days":7,"matched":0,"lines":1,"duration":1,"volume":118,"drivers":[["days_since_match",0.416],["file_inpatient",0.019]],"ranks":[92,831,1644],"outcome":"baseline","excess":0},{"id":"C-006108","kind":"outpatient","paid":80420,"multiple":0.821,"lag":7,"prior":60,"days":7,"matched":0,"lines":1,"duration":1,"volume":184,"drivers":[["days_since_match",0.41],["file_inpatient",0.019]],"ranks":[93,824,1467],"outcome":"baseline","excess":0},{"id":"C-006585","kind":"inpatient","paid":14389622,"multiple":137.261,"lag":1,"prior":0,"days":366,"matched":0,"lines":14,"duration":9,"volume":4,"drivers":[["peer_multiple",1.097],["paid_usd",0.759]],"ranks":[23,119,1],"outcome":"baseline","excess":0},{"id":"C-006869","kind":"outpatient","paid":62768,"multiple":0.641,"lag":5,"prior":69,"days":14,"matched":0,"lines":1,"duration":1,"volume":88,"drivers":[["days_since_match",0.65],["file_inpatient",0.019]],"ranks":[94,362,1450],"outcome":"baseline","excess":0},{"id":"C-006999","kind":"outpatient","paid":153081,"multiple":1.563,"lag":2,"prior":126,"days":7,"matched":0,"lines":1,"duration":1,"volume":207,"drivers":[["peer_multiple",0.503],["days_since_match",0.229]],"ranks":[95,169,1213],"outcome":"baseline","excess":0},{"id":"C-007471","kind":"outpatient","paid":96389,"multiple":0.721,"lag":20,"prior":4,"days":14,"matched":1,"lines":2,"duration":1,"volume":181,"drivers":[["matched_before",6.516],["processing_lag",1.505]],"ranks":[1,8,46],"outcome":"duplicate","excess":96389},{"id":"C-008528","kind":"outpatient","paid":92362,"multiple":0.943,"lag":2,"prior":319,"days":7,"matched":0,"lines":1,"duration":1,"volume":403,"drivers":[["days_since_match",0.416],["history_count",0.059]],"ranks":[96,467,1052],"outcome":"baseline","excess":0},{"id":"C-008883","kind":"outpatient","paid":135384,"multiple":1.382,"lag":3,"prior":360,"days":7,"matched":0,"lines":1,"duration":1,"volume":447,"drivers":[["days_since_match",0.339],["history_count",0.098]],"ranks":[97,361,956],"outcome":"baseline","excess":0},{"id":"C-009761","kind":"outpatient","paid":98672,"multiple":1.007,"lag":1,"prior":143,"days":7,"matched":0,"lines":1,"duration":1,"volume":224,"drivers":[["days_since_match",0.428],["file_inpatient",0.019]],"ranks":[98,391,1201],"outcome":"baseline","excess":0},{"id":"C-009969","kind":"outpatient","paid":35132,"multiple":1.435,"lag":7,"prior":55,"days":14,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["days_since_match",0.689],["paid_usd",0.207]],"ranks":[99,129,836],"outcome":"baseline","excess":0},{"id":"C-010048","kind":"outpatient","paid":631450,"multiple":25.798,"lag":3,"prior":32,"days":21,"matched":0,"lines":1,"duration":1,"volume":153,"drivers":[["days_since_match",0.267],["paid_usd",0.265]],"ranks":[24,194,610],"outcome":"baseline","excess":0},{"id":"C-010231","kind":"outpatient","paid":116691,"multiple":1.191,"lag":3,"prior":54,"days":7,"matched":0,"lines":1,"duration":2,"volume":59,"drivers":[["days_since_match",0.418],["file_inpatient",0.017]],"ranks":[100,820,605],"outcome":"baseline","excess":0},{"id":"C-010559","kind":"outpatient","paid":124146,"multiple":2.075,"lag":2,"prior":5,"days":105,"matched":0,"lines":1,"duration":1,"volume":128,"drivers":[["peer_multiple",2.505],["file_inpatient",0.062]],"ranks":[101,31,1092],"outcome":"inflated","excess":50185},{"id":"C-012084","kind":"carrier","paid":90520,"multiple":1.118,"lag":4,"prior":30,"days":217,"matched":0,"lines":4,"duration":1,"volume":3808,"drivers":[["lines",0.213],["paid_usd",0.081]],"ranks":[907,1546,33],"outcome":"baseline","excess":0},{"id":"C-014384","kind":"outpatient","paid":174869,"multiple":1.785,"lag":4,"prior":299,"days":7,"matched":0,"lines":1,"duration":1,"volume":394,"drivers":[["peer_multiple",1.323],["days_since_match",0.314]],"ranks":[111,42,996],"outcome":"baseline","excess":0},{"id":"C-014762","kind":"outpatient","paid":147384,"multiple":1.505,"lag":4,"prior":3,"days":7,"matched":0,"lines":1,"duration":1,"volume":5,"drivers":[["history_count",0.496],["days_since_match",0.489]],"ranks":[113,77,1446],"outcome":"baseline","excess":0},{"id":"C-016129","kind":"outpatient","paid":341162,"multiple":13.938,"lag":2,"prior":18,"days":91,"matched":0,"lines":1,"duration":1,"volume":763,"drivers":[["peer_multiple",0.74],["paid_usd",0.078]],"ranks":[25,282,347],"outcome":"baseline","excess":0},{"id":"C-016478","kind":"outpatient","paid":175392,"multiple":1.791,"lag":2,"prior":396,"days":7,"matched":0,"lines":1,"duration":1,"volume":549,"drivers":[["peer_multiple",1.321],["days_since_match",0.312]],"ranks":[117,44,657],"outcome":"baseline","excess":0},{"id":"C-022922","kind":"outpatient","paid":89420,"multiple":0.913,"lag":3,"prior":499,"days":7,"matched":0,"lines":1,"duration":2,"volume":1208,"drivers":[["days_since_match",0.408],["history_count",0.09]],"ranks":[127,476,91],"outcome":"baseline","excess":0},{"id":"C-023544","kind":"outpatient","paid":1672482,"multiple":68.329,"lag":7,"prior":6,"days":28,"matched":0,"lines":1,"duration":1,"volume":55,"drivers":[["file_inpatient",0.038],["history_count",0.029]],"ranks":[26,666,169],"outcome":"baseline","excess":0},{"id":"C-025144","kind":"outpatient","paid":166804,"multiple":1.703,"lag":6,"prior":342,"days":7,"matched":0,"lines":1,"duration":1,"volume":418,"drivers":[["peer_multiple",1.22],["days_since_match",0.259]],"ranks":[131,53,850],"outcome":"baseline","excess":0},{"id":"C-027005","kind":"outpatient","paid":59773,"multiple":0.61,"lag":26,"prior":160,"days":7,"matched":1,"lines":1,"duration":1,"volume":192,"drivers":[["matched_before",6.924],["processing_lag",1.633]],"ranks":[2,4,28],"outcome":"duplicate","excess":59773},{"id":"C-029342","kind":"outpatient","paid":51244,"multiple":2.094,"lag":3,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":106,"drivers":[["peer_multiple",2.46],["file_inpatient",0.074]],"ranks":[136,69,905],"outcome":"baseline","excess":0},{"id":"C-029805","kind":"outpatient","paid":141757,"multiple":1.447,"lag":2,"prior":372,"days":7,"matched":0,"lines":1,"duration":2,"volume":1437,"drivers":[["days_since_match",0.379],["history_count",0.032]],"ranks":[138,1103,88],"outcome":"baseline","excess":0},{"id":"C-032028","kind":"carrier","paid":142572,"multiple":1.761,"lag":7,"prior":17,"days":63,"matched":0,"lines":8,"duration":1,"volume":2735,"drivers":[["peer_multiple",1.737],["lines",0.188]],"ranks":[924,105,19],"outcome":"baseline","excess":0},{"id":"C-036514","kind":"carrier","paid":98574,"multiple":1.218,"lag":2,"prior":1,"days":7,"matched":0,"lines":4,"duration":1,"volume":3,"drivers":[["days_since_match",0.691],["history_count",0.516]],"ranks":[153,54,304],"outcome":"baseline","excess":0},{"id":"C-045252","kind":"carrier","paid":5168172,"multiple":1.267,"lag":6,"prior":0,"days":366,"matched":0,"lines":18,"duration":2,"volume":103,"drivers":[["paid_usd",0.309],["lines",0.103]],"ranks":[941,1618,12],"outcome":"baseline","excess":0},{"id":"C-047306","kind":"outpatient","paid":2208693,"multiple":90.235,"lag":2,"prior":10,"days":21,"matched":0,"lines":1,"duration":1,"volume":12,"drivers":[["days_since_match",0.482],["provider_volume",0.116]],"ranks":[27,189,115],"outcome":"baseline","excess":0},{"id":"C-047916","kind":"outpatient","paid":1989574,"multiple":81.283,"lag":6,"prior":67,"days":28,"matched":0,"lines":1,"duration":1,"volume":109,"drivers":[["peer_multiple",0.383],["history_count",0.158]],"ranks":[28,205,73],"outcome":"baseline","excess":0},{"id":"C-050691","kind":"inpatient","paid":207970,"multiple":1.286,"lag":7,"prior":2,"days":49,"matched":0,"lines":4,"duration":1,"volume":357,"drivers":[["paid_usd",0.322],["lines",0.172]],"ranks":[947,1175,49],"outcome":"baseline","excess":0},{"id":"C-054746","kind":"inpatient","paid":201135,"multiple":1.244,"lag":5,"prior":1,"days":28,"matched":0,"lines":4,"duration":1,"volume":6,"drivers":[["history_count",0.593],["paid_usd",0.429]],"ranks":[951,47,134],"outcome":"baseline","excess":0},{"id":"C-055003","kind":"outpatient","paid":991567,"multiple":40.51,"lag":7,"prior":27,"days":7,"matched":0,"lines":1,"duration":1,"volume":108,"drivers":[["days_since_match",0.585],["paid_usd",0.266]],"ranks":[10,102,409],"outcome":"baseline","excess":0},{"id":"C-056698","kind":"inpatient","paid":2654677,"multiple":1.493,"lag":5,"prior":0,"days":366,"matched":0,"lines":4,"duration":2,"volume":102,"drivers":[["paid_usd",0.431],["lines",0.137]],"ranks":[953,1152,25],"outcome":"baseline","excess":0},{"id":"C-057076","kind":"outpatient","paid":180914,"multiple":1.347,"lag":2,"prior":1,"days":7,"matched":0,"lines":2,"duration":1,"volume":372,"drivers":[["days_since_match",0.58],["history_count",0.514]],"ranks":[184,94,914],"outcome":"baseline","excess":0},{"id":"C-066293","kind":"outpatient","paid":88982,"multiple":0.908,"lag":23,"prior":81,"days":7,"matched":1,"lines":1,"duration":1,"volume":122,"drivers":[["matched_before",6.924],["processing_lag",1.627]],"ranks":[3,3,45],"outcome":"duplicate","excess":88982},{"id":"C-068957","kind":"inpatient","paid":1198289,"multiple":1.037,"lag":7,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":0,"drivers":[["paid_usd",0.367],["provider_volume",0.143]],"ranks":[971,1138,58],"outcome":"baseline","excess":0},{"id":"C-069635","kind":"outpatient","paid":172650,"multiple":1.763,"lag":5,"prior":394,"days":14,"matched":0,"lines":1,"duration":1,"volume":470,"drivers":[["peer_multiple",1.314],["days_since_match",0.472]],"ranks":[204,39,654],"outcome":"baseline","excess":0},{"id":"C-069733","kind":"carrier","paid":153603,"multiple":1.236,"lag":5,"prior":33,"days":28,"matched":0,"lines":13,"duration":1,"volume":3808,"drivers":[["lines",0.44],["days_since_match",0.092]],"ranks":[973,1089,21],"outcome":"baseline","excess":0},{"id":"C-073639","kind":"carrier","paid":233536,"multiple":1.879,"lag":1,"prior":2,"days":366,"matched":0,"lines":20,"duration":1,"volume":22,"drivers":[["peer_multiple",2.124],["paid_usd",0.285]],"ranks":[983,33,207],"outcome":"baseline","excess":0},{"id":"C-074860","kind":"outpatient","paid":21916,"multiple":0.895,"lag":27,"prior":4,"days":21,"matched":1,"lines":1,"duration":1,"volume":524,"drivers":[["matched_before",6.292],["processing_lag",1.398]],"ranks":[8,2,15],"outcome":"duplicate","excess":21916},{"id":"C-095193","kind":"outpatient","paid":23037108,"multiple":252.984,"lag":3,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["paid_usd",0.65],["peer_multiple",0.269]],"ranks":[11,85,10],"outcome":"baseline","excess":0},{"id":"C-095389","kind":"outpatient","paid":2045892,"multiple":83.584,"lag":4,"prior":29,"days":28,"matched":0,"lines":1,"duration":1,"volume":38,"drivers":[["peer_multiple",0.342],["file_inpatient",0.039]],"ranks":[29,240,96],"outcome":"baseline","excess":0},{"id":"C-095650","kind":"inpatient","paid":47957,"multiple":3.646,"lag":6,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":23,"drivers":[["peer_multiple",2.457],["file_outpatient",0.005]],"ranks":[232,245,84],"outcome":"baseline","excess":0},{"id":"C-097565","kind":"outpatient","paid":25913,"multiple":1.019,"lag":4,"prior":4,"days":21,"matched":0,"lines":1,"duration":1,"volume":101,"drivers":[["days_since_match",1.019],["paid_usd",0.637]],"ranks":[1015,30,1541],"outcome":"repeat","excess":25913},{"id":"C-097954","kind":"outpatient","paid":264449,"multiple":10.804,"lag":4,"prior":22,"days":357,"matched":0,"lines":1,"duration":1,"volume":193,"drivers":[["peer_multiple",0.524],["paid_usd",0.132]],"ranks":[30,238,346],"outcome":"baseline","excess":0},{"id":"C-099900","kind":"carrier","paid":3233923,"multiple":120.633,"lag":5,"prior":2,"days":7,"matched":0,"lines":2,"duration":1,"volume":79,"drivers":[["paid_usd",0.704],["days_since_match",0.155]],"ranks":[12,136,11],"outcome":"baseline","excess":0},{"id":"C-102692","kind":"inpatient","paid":112726,"multiple":1.186,"lag":7,"prior":4,"days":14,"matched":0,"lines":4,"duration":1,"volume":20,"drivers":[["days_since_match",0.937],["history_count",0.504]],"ranks":[246,68,105],"outcome":"repeat","excess":112726},{"id":"C-107914","kind":"carrier","paid":166249,"multiple":1.488,"lag":7,"prior":6,"days":301,"matched":0,"lines":14,"duration":1,"volume":3808,"drivers":[["lines",0.214],["peer_multiple",0.13]],"ranks":[1031,1353,26],"outcome":"baseline","excess":0},{"id":"C-112391","kind":"outpatient","paid":205079,"multiple":1.427,"lag":5,"prior":7,"days":21,"matched":0,"lines":2,"duration":1,"volume":132,"drivers":[["days_since_match",0.795],["paid_usd",0.463]],"ranks":[1039,48,1069],"outcome":"baseline","excess":0},{"id":"C-114018","kind":"outpatient","paid":179878,"multiple":1.837,"lag":4,"prior":184,"days":7,"matched":0,"lines":1,"duration":1,"volume":246,"drivers":[["peer_multiple",2.022],["days_since_match",0.377]],"ranks":[266,22,1178],"outcome":"baseline","excess":0},{"id":"C-116673","kind":"inpatient","paid":2598990,"multiple":24.791,"lag":6,"prior":0,"days":366,"matched":0,"lines":1,"duration":3,"volume":181,"drivers":[["paid_usd",0.828],["peer_multiple",0.721]],"ranks":[31,262,5],"outcome":"baseline","excess":0},{"id":"C-119708","kind":"carrier","paid":1199052,"multiple":13.061,"lag":3,"prior":0,"days":366,"matched":0,"lines":20,"duration":1,"volume":1136,"drivers":[["peer_multiple",0.732],["lines",0.342]],"ranks":[32,310,14],"outcome":"baseline","excess":0},{"id":"C-121343","kind":"carrier","paid":94206,"multiple":1.281,"lag":4,"prior":34,"days":42,"matched":0,"lines":14,"duration":1,"volume":3808,"drivers":[["lines",0.242],["paid_usd",0.145]],"ranks":[1053,1312,31],"outcome":"baseline","excess":0},{"id":"C-122350","kind":"outpatient","paid":475186,"multiple":19.414,"lag":6,"prior":37,"days":14,"matched":0,"lines":1,"duration":1,"volume":53,"drivers":[["days_since_match",0.415],["paid_usd",0.402]],"ranks":[13,146,702],"outcome":"baseline","excess":0},{"id":"C-123301","kind":"carrier","paid":1540170,"multiple":1.677,"lag":1,"prior":7,"days":366,"matched":0,"lines":10,"duration":1,"volume":63,"drivers":[["peer_multiple",1.614],["lines",0.271]],"ranks":[1056,62,63],"outcome":"baseline","excess":0},{"id":"C-124308","kind":"outpatient","paid":174653,"multiple":1.3,"lag":2,"prior":3,"days":7,"matched":0,"lines":2,"duration":1,"volume":566,"drivers":[["days_since_match",0.594],["history_count",0.544]],"ranks":[280,86,773],"outcome":"baseline","excess":0},{"id":"C-127806","kind":"inpatient","paid":1879911,"multiple":1.313,"lag":6,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":1,"drivers":[["provider_volume",0.249],["history_count",0.093]],"ranks":[1063,1252,92],"outcome":"baseline","excess":0},{"id":"C-129463","kind":"outpatient","paid":1045644,"multiple":42.719,"lag":6,"prior":20,"days":35,"matched":0,"lines":1,"duration":1,"volume":33,"drivers":[["peer_multiple",0.267],["file_inpatient",0.038]],"ranks":[33,313,393],"outcome":"baseline","excess":0},{"id":"C-131085","kind":"carrier","paid":142901,"multiple":1.15,"lag":5,"prior":31,"days":49,"matched":0,"lines":18,"duration":1,"volume":3808,"drivers":[["lines",0.166],["file_inpatient",0.02]],"ranks":[1066,1651,23],"outcome":"baseline","excess":0},{"id":"C-138335","kind":"dme","paid":637,"multiple":0.934,"lag":4,"prior":3,"days":7,"matched":0,"lines":1,"duration":1,"volume":3,"drivers":[["days_since_match",0.797],["history_count",0.544]],"ranks":[296,35,159],"outcome":"baseline","excess":0},{"id":"C-139763","kind":"inpatient","paid":212366,"multiple":1.3,"lag":4,"prior":152,"days":7,"matched":0,"lines":3,"duration":1,"volume":357,"drivers":[["paid_usd",0.748],["days_since_match",0.667]],"ranks":[300,66,52],"outcome":"baseline","excess":0},{"id":"C-143341","kind":"outpatient","paid":400656,"multiple":16.369,"lag":3,"prior":31,"days":91,"matched":0,"lines":1,"duration":1,"volume":550,"drivers":[["peer_multiple",0.506],["paid_usd",0.207]],"ranks":[34,277,387],"outcome":"baseline","excess":0},{"id":"C-143412","kind":"outpatient","paid":174388,"multiple":1.78,"lag":7,"prior":54,"days":7,"matched":0,"lines":1,"duration":1,"volume":59,"drivers":[["peer_multiple",1.338],["days_since_match",0.311]],"ranks":[310,49,1165],"outcome":"baseline","excess":0},{"id":"C-144633","kind":"inpatient","paid":141074,"multiple":0.872,"lag":3,"prior":1,"days":14,"matched":0,"lines":6,"duration":1,"volume":3,"drivers":[["days_since_match",0.969],["history_count",0.577]],"ranks":[313,40,112],"outcome":"baseline","excess":0},{"id":"C-149574","kind":"carrier","paid":30124,"multiple":1.124,"lag":3,"prior":1,"days":366,"matched":0,"lines":3,"duration":1,"volume":3808,"drivers":[["history_count",0.253],["paid_usd",0.134]],"ranks":[1096,1542,86],"outcome":"baseline","excess":0},{"id":"C-154190","kind":"outpatient","paid":501727,"multiple":3.738,"lag":7,"prior":14,"days":98,"matched":0,"lines":6,"duration":1,"volume":65,"drivers":[["peer_multiple",3.994],["paid_usd",0.463]],"ranks":[321,13,319],"outcome":"inflated","excess":312022},{"id":"C-154465","kind":"carrier","paid":151389,"multiple":1.355,"lag":1,"prior":35,"days":105,"matched":0,"lines":19,"duration":1,"volume":300,"drivers":[["processing_lag",0.126],["lines",0.088]],"ranks":[1104,1097,61],"outcome":"baseline","excess":0},{"id":"C-157265","kind":"outpatient","paid":70944,"multiple":2.898,"lag":2,"prior":38,"days":42,"matched":0,"lines":1,"duration":1,"volume":366,"drivers":[["peer_multiple",3.707],["file_inpatient",0.124]],"ranks":[330,17,1034],"outcome":"baseline","excess":0},{"id":"C-157589","kind":"inpatient","paid":88122,"multiple":0.927,"lag":1,"prior":34,"days":28,"matched":0,"lines":8,"duration":1,"volume":132,"drivers":[["lines",0.254],["days_since_match",0.082]],"ranks":[1111,1101,34],"outcome":"baseline","excess":0},{"id":"C-158580","kind":"outpatient","paid":225753,"multiple":9.223,"lag":2,"prior":38,"days":91,"matched":0,"lines":1,"duration":1,"volume":179,"drivers":[["peer_multiple",0.683],["paid_usd",0.136]],"ranks":[35,257,700],"outcome":"baseline","excess":0},{"id":"C-165136","kind":"outpatient","paid":375635,"multiple":15.346,"lag":4,"prior":5,"days":366,"matched":0,"lines":1,"duration":1,"volume":5,"drivers":[["peer_multiple",0.459],["paid_usd",0.163]],"ranks":[36,249,478],"outcome":"baseline","excess":0},{"id":"C-167109","kind":"inpatient","paid":23226,"multiple":1.766,"lag":1,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":11,"drivers":[["peer_multiple",0.947],["history_count",0.411]],"ranks":[1127,64,133],"outcome":"baseline","excess":0},{"id":"C-168562","kind":"outpatient","paid":73720,"multiple":3.012,"lag":3,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":13,"drivers":[["peer_multiple",3.452],["file_inpatient",0.118]],"ranks":[347,20,851],"outcome":"baseline","excess":0},{"id":"C-170867","kind":"carrier","paid":10342,"multiple":1.017,"lag":7,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":11,"drivers":[["history_count",0.662],["paid_usd",0.518]],"ranks":[1131,61,229],"outcome":"baseline","excess":0},{"id":"C-172597","kind":"outpatient","paid":157916,"multiple":1.612,"lag":3,"prior":233,"days":7,"matched":0,"lines":1,"duration":2,"volume":366,"drivers":[["peer_multiple",1.005],["days_since_match",0.252]],"ranks":[356,87,381],"outcome":"baseline","excess":0},{"id":"C-175422","kind":"outpatient","paid":159485,"multiple":1.628,"lag":6,"prior":87,"days":7,"matched":0,"lines":1,"duration":1,"volume":160,"drivers":[["peer_multiple",1.002],["days_since_match",0.245]],"ranks":[360,92,1433],"outcome":"baseline","excess":0},{"id":"C-175641","kind":"outpatient","paid":1333574,"multiple":54.483,"lag":2,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":4,"drivers":[["provider_volume",0.197],["history_count",0.119]],"ranks":[37,307,317],"outcome":"baseline","excess":0},{"id":"C-176471","kind":"outpatient","paid":58236,"multiple":2.379,"lag":1,"prior":17,"days":119,"matched":0,"lines":1,"duration":1,"volume":17,"drivers":[["peer_multiple",2.883],["file_inpatient",0.077]],"ranks":[361,24,951],"outcome":"baseline","excess":0},{"id":"C-178492","kind":"outpatient","paid":2107263,"multiple":1.986,"lag":4,"prior":7,"days":366,"matched":0,"lines":1,"duration":1,"volume":464,"drivers":[["peer_multiple",2.649],["file_inpatient",0.055]],"ranks":[1138,26,241],"outcome":"baseline","excess":0},{"id":"C-178668","kind":"outpatient","paid":190899,"multiple":1.949,"lag":2,"prior":435,"days":7,"matched":0,"lines":1,"duration":1,"volume":1004,"drivers":[["peer_multiple",2.916],["days_since_match",0.504]],"ranks":[363,14,228],"outcome":"baseline","excess":0},{"id":"C-178804","kind":"inpatient","paid":30330,"multiple":2.306,"lag":6,"prior":3,"days":14,"matched":0,"lines":1,"duration":1,"volume":9,"drivers":[["peer_multiple",1.393],["days_since_match",0.417]],"ranks":[38,88,135],"outcome":"baseline","excess":0},{"id":"C-180404","kind":"outpatient","paid":268204,"multiple":10.957,"lag":1,"prior":29,"days":91,"matched":0,"lines":1,"duration":1,"volume":510,"drivers":[["peer_multiple",0.492],["paid_usd",0.13]],"ranks":[39,353,452],"outcome":"baseline","excess":0},{"id":"C-185941","kind":"carrier","paid":150539,"multiple":1.86,"lag":2,"prior":4,"days":366,"matched":0,"lines":7,"duration":1,"volume":14,"drivers":[["peer_multiple",2.005],["lines",0.16]],"ranks":[1148,51,339],"outcome":"baseline","excess":0},{"id":"C-188558","kind":"inpatient","paid":9831148,"multiple":93.778,"lag":7,"prior":18,"days":42,"matched":0,"lines":10,"duration":7,"volume":19,"drivers":[["peer_multiple",1.155],["paid_usd",0.869]],"ranks":[40,89,3],"outcome":"baseline","excess":0},{"id":"C-189257","kind":"outpatient","paid":36961,"multiple":1.51,"lag":1,"prior":73,"days":14,"matched":0,"lines":1,"duration":1,"volume":488,"drivers":[["days_since_match",0.613],["paid_usd",0.229]],"ranks":[378,96,902],"outcome":"baseline","excess":0},{"id":"C-193111","kind":"outpatient","paid":98734,"multiple":1.008,"lag":25,"prior":117,"days":14,"matched":1,"lines":1,"duration":1,"volume":213,"drivers":[["matched_before",6.795],["processing_lag",1.597]],"ranks":[4,1,32],"outcome":"duplicate","excess":98734},{"id":"C-193669","kind":"inpatient","paid":196674,"multiple":1.216,"lag":6,"prior":15,"days":28,"matched":0,"lines":7,"duration":1,"volume":46,"drivers":[["paid_usd",0.342],["lines",0.269]],"ranks":[1156,281,60],"outcome":"baseline","excess":0},{"id":"C-198265","kind":"outpatient","paid":159380,"multiple":1.627,"lag":5,"prior":554,"days":7,"matched":0,"lines":1,"duration":1,"volume":642,"drivers":[["peer_multiple",1.151],["history_count",0.254]],"ranks":[395,43,331],"outcome":"baseline","excess":0},{"id":"C-199712","kind":"outpatient","paid":955822,"multiple":39.05,"lag":3,"prior":44,"days":28,"matched":0,"lines":1,"duration":1,"volume":530,"drivers":[["peer_multiple",0.061],["file_inpatient",0.038]],"ranks":[41,355,343],"outcome":"baseline","excess":0},{"id":"C-201370","kind":"dme","paid":1942,"multiple":0.417,"lag":7,"prior":1,"days":366,"matched":0,"lines":6,"duration":1,"volume":1,"drivers":[["paid_usd",0.321],["history_count",0.245]],"ranks":[1162,1070,69],"outcome":"baseline","excess":0},{"id":"C-202780","kind":"outpatient","paid":145467,"multiple":5.943,"lag":1,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":106,"drivers":[["peer_multiple",0.488],["file_inpatient",0.045]],"ranks":[42,843,516],"outcome":"baseline","excess":0},{"id":"C-203884","kind":"outpatient","paid":24477,"multiple":1.0,"lag":1,"prior":26,"days":7,"matched":0,"lines":1,"duration":1,"volume":259,"drivers":[["paid_usd",0.728],["days_since_match",0.701]],"ranks":[406,82,1246],"outcome":"repeat","excess":24477},{"id":"C-209785","kind":"carrier","paid":129538,"multiple":1.042,"lag":7,"prior":6,"days":28,"matched":0,"lines":14,"duration":1,"volume":1136,"drivers":[["lines",0.373],["history_count",0.305]],"ranks":[1176,288,82],"outcome":"baseline","excess":0},{"id":"C-215309","kind":"dme","paid":9125,"multiple":1.961,"lag":7,"prior":1,"days":366,"matched":0,"lines":6,"duration":1,"volume":109,"drivers":[["peer_multiple",2.237],["paid_usd",0.199]],"ranks":[1181,32,40],"outcome":"baseline","excess":0},{"id":"C-216073","kind":"carrier","paid":97352,"multiple":1.324,"lag":3,"prior":41,"days":35,"matched":0,"lines":12,"duration":1,"volume":3808,"drivers":[["lines",0.371],["paid_usd",0.023]],"ranks":[1182,1068,22],"outcome":"baseline","excess":0},{"id":"C-217981","kind":"outpatient","paid":1252170,"multiple":51.157,"lag":7,"prior":22,"days":28,"matched":0,"lines":1,"duration":1,"volume":54,"drivers":[["peer_multiple",0.045],["file_inpatient",0.039]],"ranks":[43,317,291],"outcome":"baseline","excess":0},{"id":"C-219085","kind":"outpatient","paid":1367442,"multiple":55.866,"lag":1,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":62,"drivers":[["peer_multiple",0.208],["file_inpatient",0.034]],"ranks":[44,1030,121],"outcome":"baseline","excess":0},{"id":"C-219478","kind":"carrier","paid":44055,"multiple":1.643,"lag":5,"prior":1,"days":366,"matched":0,"lines":3,"duration":1,"volume":40,"drivers":[["peer_multiple",1.507],["history_count",0.208]],"ranks":[1190,83,398],"outcome":"baseline","excess":0},{"id":"C-220789","kind":"carrier","paid":196621,"multiple":1.582,"lag":6,"prior":3,"days":35,"matched":0,"lines":19,"duration":1,"volume":554,"drivers":[["peer_multiple",1.002],["lines",0.288]],"ranks":[1191,55,120],"outcome":"baseline","excess":0},{"id":"C-222451","kind":"outpatient","paid":1369143,"multiple":55.936,"lag":5,"prior":47,"days":28,"matched":0,"lines":1,"duration":1,"volume":100,"drivers":[["file_inpatient",0.04],["peer_multiple",0.037]],"ranks":[45,336,218],"outcome":"baseline","excess":0},{"id":"C-222561","kind":"dme","paid":735,"multiple":1.05,"lag":7,"prior":6,"days":366,"matched":0,"lines":6,"duration":1,"volume":7,"drivers":[["provider_volume",0.1],["paid_usd",0.096]],"ranks":[1197,1522,75],"outcome":"baseline","excess":0},{"id":"C-224337","kind":"outpatient","paid":1321484,"multiple":53.989,"lag":4,"prior":39,"days":21,"matched":0,"lines":1,"duration":1,"volume":54,"drivers":[["days_since_match",0.221],["paid_usd",0.04]],"ranks":[46,285,282],"outcome":"baseline","excess":0},{"id":"C-226174","kind":"carrier","paid":30699,"multiple":1.145,"lag":7,"prior":9,"days":56,"matched":0,"lines":3,"duration":1,"volume":2735,"drivers":[["paid_usd",0.12],["lines",0.116]],"ranks":[1202,1626,36],"outcome":"baseline","excess":0},{"id":"C-228983","kind":"outpatient","paid":1415463,"multiple":57.828,"lag":6,"prior":24,"days":28,"matched":0,"lines":1,"duration":1,"volume":176,"drivers":[["file_inpatient",0.04],["peer_multiple",0.033]],"ranks":[47,316,203],"outcome":"baseline","excess":0},{"id":"C-229149","kind":"carrier","paid":160320,"multiple":2.079,"lag":5,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":281,"drivers":[["peer_multiple",2.147],["lines",0.121]],"ranks":[441,79,258],"outcome":"baseline","excess":0},{"id":"C-229550","kind":"outpatient","paid":3172958,"multiple":129.63,"lag":6,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":21,"drivers":[["paid_usd",0.717],["peer_multiple",0.156]],"ranks":[14,93,43],"outcome":"baseline","excess":0},{"id":"C-230820","kind":"carrier","paid":56236,"multiple":0.695,"lag":7,"prior":5,"days":7,"matched":0,"lines":4,"duration":1,"volume":13,"drivers":[["days_since_match",0.707],["history_count",0.322]],"ranks":[445,81,256],"outcome":"baseline","excess":0},{"id":"C-230854","kind":"outpatient","paid":370856,"multiple":15.151,"lag":2,"prior":35,"days":91,"matched":0,"lines":1,"duration":1,"volume":37,"drivers":[["peer_multiple",0.514],["paid_usd",0.211]],"ranks":[48,258,503],"outcome":"baseline","excess":0},{"id":"C-231990","kind":"inpatient","paid":135856,"multiple":1.43,"lag":3,"prior":53,"days":42,"matched":0,"lines":4,"duration":1,"volume":247,"drivers":[["lines",0.225],["service_days",0.004]],"ranks":[1220,1207,53],"outcome":"baseline","excess":0},{"id":"C-239153","kind":"outpatient","paid":203305,"multiple":1.515,"lag":2,"prior":18,"days":35,"matched":0,"lines":8,"duration":1,"volume":238,"drivers":[["peer_multiple",0.697],["paid_usd",0.367]],"ranks":[1228,74,402],"outcome":"baseline","excess":0},{"id":"C-239378","kind":"carrier","paid":127317,"multiple":1.732,"lag":7,"prior":1,"days":366,"matched":0,"lines":17,"duration":1,"volume":3808,"drivers":[["peer_multiple",1.581],["history_count",0.195]],"ranks":[1230,108,37],"outcome":"baseline","excess":0},{"id":"C-242295","kind":"outpatient","paid":157694,"multiple":1.61,"lag":2,"prior":325,"days":7,"matched":0,"lines":1,"duration":1,"volume":629,"drivers":[["peer_multiple",1.094],["days_since_match",0.242]],"ranks":[457,57,770],"outcome":"inflated","excess":34784},{"id":"C-244140","kind":"inpatient","paid":130053,"multiple":0.804,"lag":4,"prior":67,"days":14,"matched":0,"lines":8,"duration":1,"volume":163,"drivers":[["days_since_match",0.733],["lines",0.308]],"ranks":[460,366,38],"outcome":"baseline","excess":0},{"id":"C-249340","kind":"outpatient","paid":199314,"multiple":1.307,"lag":2,"prior":33,"days":14,"matched":0,"lines":6,"duration":1,"volume":73,"drivers":[["days_since_match",0.838],["paid_usd",0.526]],"ranks":[468,50,645],"outcome":"baseline","excess":0},{"id":"C-251278","kind":"carrier","paid":1374427,"multiple":1.497,"lag":6,"prior":7,"days":366,"matched":0,"lines":18,"duration":1,"volume":28,"drivers":[["lines",0.246],["peer_multiple",0.184]],"ranks":[1241,602,79],"outcome":"baseline","excess":0},{"id":"C-254103","kind":"outpatient","paid":97656,"multiple":0.997,"lag":1,"prior":3,"days":7,"matched":0,"lines":1,"duration":1,"volume":5,"drivers":[["days_since_match",0.629],["history_count",0.52]],"ranks":[476,100,1207],"outcome":"baseline","excess":0},{"id":"C-259228","kind":"inpatient","paid":1321820,"multiple":0.743,"lag":7,"prior":0,"days":366,"matched":0,"lines":5,"duration":1,"volume":23,"drivers":[["paid_usd",0.268],["lines",0.21]],"ranks":[1248,1249,67],"outcome":"baseline","excess":0},{"id":"C-260752","kind":"carrier","paid":89850,"multiple":1.11,"lag":2,"prior":23,"days":35,"matched":0,"lines":5,"duration":1,"volume":3808,"drivers":[["lines",0.365],["paid_usd",0.07]],"ranks":[1252,1185,41],"outcome":"baseline","excess":0},{"id":"C-262827","kind":"outpatient","paid":29305,"multiple":1.197,"lag":29,"prior":29,"days":28,"matched":1,"lines":1,"duration":1,"volume":299,"drivers":[["matched_before",6.943],["processing_lag",1.659]],"ranks":[9,7,24],"outcome":"duplicate","excess":29305},{"id":"C-270097","kind":"outpatient","paid":782125,"multiple":8.589,"lag":7,"prior":0,"days":366,"matched":0,"lines":5,"duration":3,"volume":13,"drivers":[["peer_multiple",0.521],["lines",0.239]],"ranks":[49,296,51],"outcome":"baseline","excess":0},{"id":"C-272017","kind":"carrier","paid":67846,"multiple":0.923,"lag":19,"prior":19,"days":14,"matched":1,"lines":13,"duration":1,"volume":1136,"drivers":[["matched_before",6.651],["processing_lag",1.505]],"ranks":[5,9,8],"outcome":"duplicate","excess":67846},{"id":"C-275018","kind":"inpatient","paid":719109,"multiple":6.86,"lag":1,"prior":0,"days":366,"matched":0,"lines":2,"duration":2,"volume":51,"drivers":[["peer_multiple",0.31],["paid_usd",0.255]],"ranks":[50,1239,35],"outcome":"baseline","excess":0},{"id":"C-281344","kind":"outpatient","paid":307438,"multiple":3.139,"lag":2,"prior":132,"days":7,"matched":0,"lines":1,"duration":1,"volume":184,"drivers":[["peer_multiple",4.07],["paid_usd",0.96]],"ranks":[51,10,958],"outcome":"inflated","excess":209694},{"id":"C-284452","kind":"inpatient","paid":160559,"multiple":0.993,"lag":4,"prior":3,"days":147,"matched":0,"lines":7,"duration":1,"volume":21,"drivers":[["lines",0.195],["history_count",0.149]],"ranks":[1288,1611,94],"outcome":"baseline","excess":0},{"id":"C-288115","kind":"dme","paid":3924,"multiple":5.606,"lag":7,"prior":0,"days":366,"matched":0,"lines":4,"duration":1,"volume":1,"drivers":[["peer_multiple",0.534],["provider_volume",0.2]],"ranks":[52,273,42],"outcome":"baseline","excess":0},{"id":"C-290829","kind":"carrier","paid":121291,"multiple":0.976,"lag":6,"prior":24,"days":147,"matched":0,"lines":13,"duration":1,"volume":1136,"drivers":[["lines",0.297],["file_inpatient",0.018]],"ranks":[1301,1506,68],"outcome":"baseline","excess":0},{"id":"C-293283","kind":"outpatient","paid":164225,"multiple":1.677,"lag":4,"prior":162,"days":7,"matched":0,"lines":1,"duration":1,"volume":221,"drivers":[["peer_multiple",1.214],["days_since_match",0.268]],"ranks":[544,71,1267],"outcome":"baseline","excess":0},{"id":"C-293691","kind":"outpatient","paid":119709,"multiple":1.222,"lag":1,"prior":621,"days":7,"matched":0,"lines":1,"duration":2,"volume":708,"drivers":[["days_since_match",0.425],["processing_lag",0.076]],"ranks":[545,1042,90],"outcome":"baseline","excess":0},{"id":"C-294439","kind":"outpatient","paid":1118812,"multiple":45.709,"lag":3,"prior":10,"days":56,"matched":0,"lines":1,"duration":1,"volume":17,"drivers":[["peer_multiple",0.344],["file_inpatient",0.039]],"ranks":[53,377,405],"outcome":"baseline","excess":0},{"id":"C-309479","kind":"outpatient","paid":4084457,"multiple":1.365,"lag":1,"prior":0,"days":366,"matched":0,"lines":3,"duration":1,"volume":696,"drivers":[["paid_usd",0.367],["lines",0.067]],"ranks":[1338,1228,55],"outcome":"baseline","excess":0},{"id":"C-310922","kind":"carrier","paid":147786,"multiple":0.961,"lag":2,"prior":48,"days":112,"matched":0,"lines":22,"duration":1,"volume":90,"drivers":[["lines",0.155],["file_inpatient",0.021]],"ranks":[1341,1647,70],"outcome":"baseline","excess":0},{"id":"C-312735","kind":"carrier","paid":52535,"multiple":0.649,"lag":6,"prior":5,"days":14,"matched":0,"lines":4,"duration":1,"volume":11,"drivers":[["days_since_match",0.938],["history_count",0.317]],"ranks":[571,59,278],"outcome":"baseline","excess":0},{"id":"C-314254","kind":"outpatient","paid":1596654,"multiple":65.231,"lag":6,"prior":11,"days":28,"matched":0,"lines":1,"duration":1,"volume":16,"drivers":[["provider_volume",0.068],["file_inpatient",0.039]],"ranks":[54,588,219],"outcome":"baseline","excess":0},{"id":"C-314487","kind":"outpatient","paid":5964,"multiple":0.244,"lag":1,"prior":4,"days":7,"matched":0,"lines":1,"duration":1,"volume":28,"drivers":[["days_since_match",0.704],["paid_usd",0.543]],"ranks":[576,72,1080],"outcome":"baseline","excess":0},{"id":"C-315231","kind":"dme","paid":687,"multiple":1.007,"lag":3,"prior":6,"days":56,"matched":0,"lines":1,"duration":1,"volume":24,"drivers":[["paid_usd",0.318],["history_count",0.066]],"ranks":[1350,1288,100],"outcome":"baseline","excess":0},{"id":"C-318630","kind":"inpatient","paid":140752,"multiple":0.87,"lag":2,"prior":3,"days":366,"matched":0,"lines":5,"duration":2,"volume":3,"drivers":[["lines",0.2],["history_count",0.178]],"ranks":[1354,1595,76],"outcome":"baseline","excess":0},{"id":"C-319692","kind":"dme","paid":5223,"multiple":1.122,"lag":7,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":0,"drivers":[["paid_usd",0.226],["history_count",0.164]],"ranks":[1356,1473,65],"outcome":"baseline","excess":0},{"id":"C-322038","kind":"outpatient","paid":8043503,"multiple":1.257,"lag":6,"prior":1,"days":366,"matched":0,"lines":7,"duration":1,"volume":105,"drivers":[["paid_usd",0.556],["lines",0.177]],"ranks":[1361,1064,47],"outcome":"baseline","excess":0},{"id":"C-322265","kind":"carrier","paid":309779,"multiple":2.492,"lag":3,"prior":4,"days":366,"matched":0,"lines":19,"duration":1,"volume":42,"drivers":[["peer_multiple",4.037],["paid_usd",0.432]],"ranks":[588,12,198],"outcome":"baseline","excess":0},{"id":"C-322532","kind":"carrier","paid":9366,"multiple":0.921,"lag":3,"prior":3,"days":28,"matched":0,"lines":1,"duration":1,"volume":8,"drivers":[["history_count",0.538],["paid_usd",0.524]],"ranks":[1364,80,302],"outcome":"baseline","excess":0},{"id":"C-325012","kind":"outpatient","paid":431143,"multiple":17.614,"lag":7,"prior":33,"days":98,"matched":0,"lines":1,"duration":1,"volume":43,"drivers":[["peer_multiple",0.485],["paid_usd",0.243]],"ranks":[55,259,558],"outcome":"baseline","excess":0},{"id":"C-327152","kind":"outpatient","paid":20582995,"multiple":226.034,"lag":7,"prior":1,"days":7,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["paid_usd",0.67],["peer_multiple",0.294]],"ranks":[15,76,6],"outcome":"baseline","excess":0},{"id":"C-328528","kind":"outpatient","paid":997255,"multiple":40.743,"lag":4,"prior":34,"days":14,"matched":0,"lines":1,"duration":1,"volume":50,"drivers":[["days_since_match",0.483],["paid_usd",0.255]],"ranks":[16,152,429],"outcome":"baseline","excess":0},{"id":"C-331593","kind":"outpatient","paid":1424969,"multiple":58.217,"lag":7,"prior":40,"days":21,"matched":0,"lines":1,"duration":1,"volume":57,"drivers":[["days_since_match",0.218],["file_inpatient",0.039]],"ranks":[56,319,181],"outcome":"baseline","excess":0},{"id":"C-332254","kind":"outpatient","paid":2216484,"multiple":90.554,"lag":5,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":23,"drivers":[["days_since_match",0.505],["provider_volume",0.054]],"ranks":[17,255,117],"outcome":"baseline","excess":0},{"id":"C-332908","kind":"outpatient","paid":1271988,"multiple":0.915,"lag":2,"prior":3,"days":14,"matched":0,"lines":1,"duration":1,"volume":4,"drivers":[["days_since_match",1.114],["paid_usd",0.578]],"ranks":[606,27,747],"outcome":"baseline","excess":0},{"id":"C-336174","kind":"outpatient","paid":1128552,"multiple":46.107,"lag":5,"prior":18,"days":28,"matched":0,"lines":1,"duration":1,"volume":319,"drivers":[["peer_multiple",0.048],["file_inpatient",0.038]],"ranks":[57,311,333],"outcome":"baseline","excess":0},{"id":"C-337017","kind":"outpatient","paid":1841786,"multiple":75.246,"lag":7,"prior":62,"days":28,"matched":0,"lines":1,"duration":1,"volume":151,"drivers":[["peer_multiple",0.382],["history_count",0.159]],"ranks":[58,206,85],"outcome":"baseline","excess":0},{"id":"C-338291","kind":"carrier","paid":85202,"multiple":1.052,"lag":3,"prior":3,"days":49,"matched":0,"lines":4,"duration":1,"volume":3808,"drivers":[["lines",0.203],["history_count",0.149]],"ranks":[1386,1567,62],"outcome":"baseline","excess":0},{"id":"C-338648","kind":"carrier","paid":83112,"multiple":1.13,"lag":5,"prior":9,"days":63,"matched":0,"lines":11,"duration":2,"volume":513,"drivers":[["lines",0.356],["history_count",0.085]],"ranks":[1388,1229,77],"outcome":"baseline","excess":0},{"id":"C-341622","kind":"carrier","paid":59672,"multiple":0.812,"lag":7,"prior":35,"days":366,"matched":0,"lines":11,"duration":2,"volume":3808,"drivers":[["lines",0.252],["service_days",0.064]],"ranks":[1395,1345,9],"outcome":"baseline","excess":0},{"id":"C-345968","kind":"outpatient","paid":30578,"multiple":1.249,"lag":2,"prior":5,"days":14,"matched":0,"lines":1,"duration":1,"volume":30,"drivers":[["days_since_match",0.927],["history_count",0.321]],"ranks":[620,56,1259],"outcome":"baseline","excess":0},{"id":"C-346850","kind":"outpatient","paid":1505718,"multiple":61.516,"lag":6,"prior":61,"days":28,"matched":0,"lines":1,"duration":2,"volume":78,"drivers":[["history_count",0.187],["peer_multiple",0.127]],"ranks":[59,200,57],"outcome":"baseline","excess":0},{"id":"C-348978","kind":"inpatient","paid":80661,"multiple":0.105,"lag":1,"prior":0,"days":366,"matched":0,"lines":2,"duration":2,"volume":1,"drivers":[["provider_volume",0.184],["history_count",0.164]],"ranks":[1406,1338,74],"outcome":"baseline","excess":0},{"id":"C-348986","kind":"inpatient","paid":63393,"multiple":4.82,"lag":3,"prior":13,"days":28,"matched":0,"lines":1,"duration":1,"volume":30,"drivers":[["peer_multiple",2.669],["days_since_match",0.148]],"ranks":[60,70,98],"outcome":"baseline","excess":0},{"id":"C-351262","kind":"outpatient","paid":126626,"multiple":1.293,"lag":7,"prior":3,"days":7,"matched":0,"lines":1,"duration":1,"volume":5,"drivers":[["days_since_match",0.557],["history_count",0.519]],"ranks":[632,95,1352],"outcome":"baseline","excess":0},{"id":"C-351368","kind":"outpatient","paid":168886,"multiple":1.903,"lag":2,"prior":19,"days":56,"matched":0,"lines":5,"duration":1,"volume":239,"drivers":[["peer_multiple",2.092],["lines",0.253]],"ranks":[1413,37,724],"outcome":"inflated","excess":118417},{"id":"C-352003","kind":"outpatient","paid":11696596,"multiple":0.612,"lag":4,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["paid_usd",0.592],["days_since_match",0.497]],"ranks":[635,63,146],"outcome":"baseline","excess":0},{"id":"C-352517","kind":"inpatient","paid":2061377,"multiple":1.159,"lag":4,"prior":0,"days":366,"matched":0,"lines":4,"duration":3,"volume":68,"drivers":[["lines",0.166],["history_count",0.131]],"ranks":[1415,1575,30],"outcome":"baseline","excess":0},{"id":"C-354378","kind":"outpatient","paid":822730,"multiple":33.612,"lag":5,"prior":32,"days":21,"matched":0,"lines":1,"duration":1,"volume":32,"drivers":[["days_since_match",0.257],["paid_usd",0.177]],"ranks":[61,218,488],"outcome":"baseline","excess":0},{"id":"C-357739","kind":"dme","paid":698,"multiple":0.997,"lag":1,"prior":3,"days":14,"matched":0,"lines":5,"duration":1,"volume":4,"drivers":[["days_since_match",1.298],["history_count",0.518]],"ranks":[645,19,64],"outcome":"baseline","excess":0},{"id":"C-359832","kind":"outpatient","paid":26928,"multiple":1.1,"lag":1,"prior":39,"days":21,"matched":0,"lines":1,"duration":1,"volume":200,"drivers":[["days_since_match",0.835],["paid_usd",0.515]],"ranks":[1426,91,1192],"outcome":"baseline","excess":0},{"id":"C-359922","kind":"outpatient","paid":18272,"multiple":0.746,"lag":3,"prior":3,"days":28,"matched":0,"lines":1,"duration":1,"volume":47,"drivers":[["paid_usd",1.261],["history_count",0.533]],"ranks":[1428,34,1377],"outcome":"baseline","excess":0},{"id":"C-362844","kind":"outpatient","paid":1357450,"multiple":55.458,"lag":4,"prior":19,"days":28,"matched":0,"lines":1,"duration":1,"volume":48,"drivers":[["peer_multiple",0.073],["file_inpatient",0.039]],"ranks":[62,278,303],"outcome":"baseline","excess":0},{"id":"C-366894","kind":"outpatient","paid":1281468,"multiple":52.354,"lag":2,"prior":75,"days":42,"matched":0,"lines":1,"duration":1,"volume":81,"drivers":[["peer_multiple",0.659],["history_count",0.433]],"ranks":[63,124,269],"outcome":"baseline","excess":0},{"id":"C-367675","kind":"outpatient","paid":113504,"multiple":1.159,"lag":3,"prior":552,"days":7,"matched":0,"lines":1,"duration":2,"volume":863,"drivers":[["days_since_match",0.421],["file_inpatient",0.016]],"ranks":[653,1079,80],"outcome":"baseline","excess":0},{"id":"C-367951","kind":"outpatient","paid":287950,"multiple":11.764,"lag":2,"prior":21,"days":35,"matched":0,"lines":1,"duration":1,"volume":69,"drivers":[["peer_multiple",0.542],["paid_usd",0.361]],"ranks":[64,142,861],"outcome":"baseline","excess":0},{"id":"C-371009","kind":"inpatient","paid":34136,"multiple":2.595,"lag":4,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":0,"drivers":[["peer_multiple",2.498],["provider_volume",0.284]],"ranks":[657,99,234],"outcome":"baseline","excess":0},{"id":"C-373917","kind":"outpatient","paid":1401346,"multiple":57.252,"lag":3,"prior":58,"days":21,"matched":0,"lines":1,"duration":1,"volume":104,"drivers":[["days_since_match",0.22],["file_inpatient",0.041]],"ranks":[65,264,230],"outcome":"baseline","excess":0},{"id":"C-374827","kind":"outpatient","paid":1805153,"multiple":73.749,"lag":2,"prior":12,"days":366,"matched":0,"lines":1,"duration":1,"volume":112,"drivers":[["peer_multiple",0.446],["file_inpatient",0.037]],"ranks":[66,587,83],"outcome":"baseline","excess":0},{"id":"C-377294","kind":"outpatient","paid":438553,"multiple":1.831,"lag":1,"prior":0,"days":366,"matched":0,"lines":1,"duration":1,"volume":336,"drivers":[["peer_multiple",1.896],["paid_usd",0.379]],"ranks":[1453,65,535],"outcome":"baseline","excess":0},{"id":"C-377527","kind":"outpatient","paid":185064,"multiple":1.889,"lag":6,"prior":155,"days":7,"matched":0,"lines":1,"duration":1,"volume":240,"drivers":[["peer_multiple",2.023],["days_since_match",0.37]],"ranks":[661,23,1100],"outcome":"baseline","excess":0},{"id":"C-378778","kind":"outpatient","paid":161467,"multiple":1.649,"lag":6,"prior":117,"days":7,"matched":0,"lines":1,"duration":1,"volume":193,"drivers":[["peer_multiple",1.215],["days_since_match",0.259]],"ranks":[666,73,1331],"outcome":"baseline","excess":0},{"id":"C-380590","kind":"outpatient","paid":1103004,"multiple":45.063,"lag":2,"prior":28,"days":14,"matched":0,"lines":1,"duration":1,"volume":53,"drivers":[["days_since_match",0.483],["paid_usd",0.253]],"ranks":[18,153,440],"outcome":"baseline","excess":0},{"id":"C-382658","kind":"inpatient","paid":206646,"multiple":15.711,"lag":3,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":68,"drivers":[["peer_multiple",0.171],["paid_usd",0.163]],"ranks":[67,1254,39],"outcome":"baseline","excess":0},{"id":"C-383091","kind":"inpatient","paid":124893,"multiple":0.772,"lag":6,"prior":87,"days":35,"matched":0,"lines":7,"duration":1,"volume":172,"drivers":[["lines",0.297],["file_outpatient",0.01]],"ranks":[1458,1571,54],"outcome":"baseline","excess":0},{"id":"C-386984","kind":"dme","paid":637,"multiple":0.934,"lag":1,"prior":19,"days":14,"matched":0,"lines":1,"duration":1,"volume":20,"drivers":[["days_since_match",1.02],["paid_usd",0.558]],"ranks":[682,46,81],"outcome":"baseline","excess":0},{"id":"C-387037","kind":"outpatient","paid":123870,"multiple":5.061,"lag":2,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":62,"drivers":[["peer_multiple",3.481],["file_inpatient",0.113]],"ranks":[68,21,233],"outcome":"baseline","excess":0},{"id":"C-387207","kind":"inpatient","paid":47957,"multiple":0.505,"lag":1,"prior":9,"days":366,"matched":0,"lines":4,"duration":1,"volume":34,"drivers":[["lines",0.182],["history_count",0.018]],"ranks":[1465,1559,71],"outcome":"baseline","excess":0},{"id":"C-388894","kind":"carrier","paid":35373,"multiple":1.319,"lag":4,"prior":2,"days":28,"matched":0,"lines":3,"duration":1,"volume":2735,"drivers":[["history_count",0.523],["lines",0.197]],"ranks":[1467,145,59],"outcome":"baseline","excess":0},{"id":"C-394054","kind":"outpatient","paid":158717,"multiple":1.62,"lag":5,"prior":40,"days":7,"matched":0,"lines":1,"duration":1,"volume":57,"drivers":[["peer_multiple",1.029],["days_since_match",0.244]],"ranks":[692,97,1589],"outcome":"baseline","excess":0},{"id":"C-395204","kind":"inpatient","paid":98081,"multiple":1.032,"lag":6,"prior":5,"days":28,"matched":0,"lines":7,"duration":1,"volume":25,"drivers":[["lines",0.371],["history_count",0.265]],"ranks":[1476,204,95],"outcome":"baseline","excess":0},{"id":"C-403087","kind":"inpatient","paid":1215828,"multiple":0.684,"lag":1,"prior":0,"days":366,"matched":0,"lines":4,"duration":1,"volume":102,"drivers":[["paid_usd",0.23],["lines",0.162]],"ranks":[1493,1216,66],"outcome":"baseline","excess":0},{"id":"C-406617","kind":"inpatient","paid":99021,"multiple":7.528,"lag":3,"prior":0,"days":366,"matched":0,"lines":1,"duration":2,"volume":102,"drivers":[["peer_multiple",0.414],["file_carrier",0.002]],"ranks":[69,1213,56],"outcome":"baseline","excess":0},{"id":"C-411972","kind":"outpatient","paid":34099779,"multiple":374.47,"lag":6,"prior":2,"days":7,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["paid_usd",0.671],["peer_multiple",0.262]],"ranks":[19,84,7],"outcome":"inflated","excess":22612078},{"id":"C-412040","kind":"outpatient","paid":1322422,"multiple":54.027,"lag":2,"prior":56,"days":21,"matched":0,"lines":1,"duration":1,"volume":63,"drivers":[["days_since_match",0.22],["paid_usd",0.039]],"ranks":[70,237,290],"outcome":"baseline","excess":0},{"id":"C-418122","kind":"carrier","paid":128670,"multiple":1.035,"lag":1,"prior":31,"days":56,"matched":0,"lines":15,"duration":1,"volume":2735,"drivers":[["lines",0.132],["file_inpatient",0.022]],"ranks":[1513,1646,18],"outcome":"baseline","excess":0},{"id":"C-420695","kind":"outpatient","paid":615149,"multiple":0.587,"lag":3,"prior":1,"days":28,"matched":0,"lines":1,"duration":1,"volume":23,"drivers":[["history_count",0.605],["paid_usd",0.449]],"ranks":[1518,58,957],"outcome":"baseline","excess":0},{"id":"C-421578","kind":"inpatient","paid":11445957,"multiple":109.182,"lag":7,"prior":0,"days":366,"matched":0,"lines":7,"duration":9,"volume":0,"drivers":[["peer_multiple",0.921],["paid_usd",0.698]],"ranks":[71,228,2],"outcome":"baseline","excess":0},{"id":"C-424479","kind":"outpatient","paid":159501,"multiple":1.628,"lag":4,"prior":402,"days":7,"matched":0,"lines":1,"duration":1,"volume":472,"drivers":[["peer_multiple",1.011],["days_since_match",0.249]],"ranks":[742,75,769],"outcome":"baseline","excess":0},{"id":"C-428835","kind":"outpatient","paid":146076,"multiple":1.491,"lag":21,"prior":196,"days":7,"matched":1,"lines":1,"duration":1,"volume":227,"drivers":[["matched_before",6.791],["processing_lag",1.567]],"ranks":[6,6,44],"outcome":"duplicate","excess":146076},{"id":"C-429259","kind":"inpatient","paid":168959,"multiple":1.045,"lag":7,"prior":7,"days":35,"matched":0,"lines":7,"duration":1,"volume":20,"drivers":[["lines",0.349],["provider_volume",0.116]],"ranks":[1531,1145,78],"outcome":"baseline","excess":0},{"id":"C-434043","kind":"outpatient","paid":6678,"multiple":0.273,"lag":5,"prior":5,"days":21,"matched":0,"lines":1,"duration":1,"volume":13,"drivers":[["days_since_match",1.003],["paid_usd",0.575]],"ranks":[1542,52,1297],"outcome":"baseline","excess":0},{"id":"C-434808","kind":"inpatient","paid":1717223,"multiple":1.154,"lag":6,"prior":0,"days":366,"matched":0,"lines":3,"duration":1,"volume":0,"drivers":[["paid_usd",0.328],["history_count",0.13]],"ranks":[1543,1197,89],"outcome":"baseline","excess":0},{"id":"C-435061","kind":"outpatient","paid":11332016,"multiple":124.444,"lag":2,"prior":1,"days":7,"matched":0,"lines":1,"duration":1,"volume":574,"drivers":[["paid_usd",0.648],["peer_multiple",0.3]],"ranks":[20,78,13],"outcome":"baseline","excess":0},{"id":"C-436666","kind":"outpatient","paid":175225,"multiple":1.789,"lag":1,"prior":184,"days":7,"matched":0,"lines":1,"duration":1,"volume":246,"drivers":[["peer_multiple",1.299],["days_since_match",0.327]],"ranks":[761,41,988],"outcome":"baseline","excess":0},{"id":"C-454444","kind":"inpatient","paid":4552950,"multiple":43.43,"lag":1,"prior":12,"days":28,"matched":0,"lines":6,"duration":4,"volume":13,"drivers":[["paid_usd",1.077],["peer_multiple",0.388]],"ranks":[72,60,4],"outcome":"baseline","excess":0},{"id":"C-454484","kind":"outpatient","paid":1452243,"multiple":59.331,"lag":4,"prior":27,"days":28,"matched":0,"lines":1,"duration":1,"volume":806,"drivers":[["peer_multiple",0.303],["file_inpatient",0.038]],"ranks":[73,305,99],"outcome":"baseline","excess":0},{"id":"C-460139","kind":"inpatient","paid":1333342,"multiple":12.719,"lag":6,"prior":0,"days":366,"matched":0,"lines":2,"duration":1,"volume":1,"drivers":[["peer_multiple",0.37],["provider_volume",0.224]],"ranks":[74,574,50],"outcome":"baseline","excess":0},{"id":"C-461744","kind":"carrier","paid":134768,"multiple":1.084,"lag":6,"prior":2,"days":119,"matched":0,"lines":18,"duration":1,"volume":1136,"drivers":[["lines",0.172],["history_count",0.149]],"ranks":[1573,1650,97],"outcome":"baseline","excess":0},{"id":"C-466939","kind":"outpatient","paid":22663,"multiple":0.926,"lag":5,"prior":18,"days":7,"matched":0,"lines":1,"duration":1,"volume":124,"drivers":[["paid_usd",0.739],["days_since_match",0.692]],"ranks":[810,98,1633],"outcome":"baseline","excess":0},{"id":"C-469132","kind":"outpatient","paid":404714,"multiple":16.534,"lag":7,"prior":10,"days":14,"matched":0,"lines":1,"duration":1,"volume":139,"drivers":[["days_since_match",0.528],["paid_usd",0.46]],"ranks":[21,115,695],"outcome":"baseline","excess":0},{"id":"C-471447","kind":"outpatient","paid":1372812,"multiple":56.086,"lag":2,"prior":3,"days":28,"matched":0,"lines":1,"duration":1,"volume":11,"drivers":[["provider_volume",0.068],["history_count",0.063]],"ranks":[75,400,299],"outcome":"baseline","excess":0},{"id":"C-476162","kind":"outpatient","paid":936960,"multiple":38.279,"lag":2,"prior":24,"days":28,"matched":0,"lines":1,"duration":1,"volume":207,"drivers":[["peer_multiple",0.053],["file_inpatient",0.041]],"ranks":[76,303,431],"outcome":"baseline","excess":0},{"id":"C-476555","kind":"outpatient","paid":1325852,"multiple":54.167,"lag":1,"prior":29,"days":56,"matched":0,"lines":1,"duration":1,"volume":56,"drivers":[["peer_multiple",0.451],["file_inpatient",0.038]],"ranks":[77,284,261],"outcome":"baseline","excess":0},{"id":"C-479000","kind":"carrier","paid":30124,"multiple":1.124,"lag":7,"prior":22,"days":119,"matched":0,"lines":3,"duration":1,"volume":3808,"drivers":[["paid_usd",0.125],["lines",0.111]],"ranks":[1595,1637,27],"outcome":"baseline","excess":0},{"id":"C-479893","kind":"outpatient","paid":127786,"multiple":2.477,"lag":4,"prior":26,"days":91,"matched":0,"lines":1,"duration":1,"volume":179,"drivers":[["peer_multiple",3.878],["file_inpatient",0.118]],"ranks":[823,15,1149],"outcome":"baseline","excess":0},{"id":"C-481561","kind":"dme","paid":1300,"multiple":1.89,"lag":1,"prior":5,"days":366,"matched":0,"lines":3,"duration":1,"volume":9,"drivers":[["peer_multiple",2.083],["paid_usd",0.174]],"ranks":[1599,38,93],"outcome":"baseline","excess":0},{"id":"C-484218","kind":"carrier","paid":242088,"multiple":2.166,"lag":4,"prior":3,"days":366,"matched":0,"lines":18,"duration":1,"volume":38,"drivers":[["peer_multiple",3.235],["paid_usd",0.373]],"ranks":[831,18,277],"outcome":"inflated","excess":114705},{"id":"C-484732","kind":"dme","paid":1744,"multiple":2.535,"lag":5,"prior":4,"days":366,"matched":0,"lines":2,"duration":1,"volume":4,"drivers":[["peer_multiple",3.472],["provider_volume",0.156]],"ranks":[832,16,108],"outcome":"baseline","excess":0},{"id":"C-489229","kind":"inpatient","paid":73968,"multiple":0.706,"lag":4,"prior":56,"days":14,"matched":0,"lines":1,"duration":1,"volume":240,"drivers":[["days_since_match",0.653],["file_outpatient",0.081]],"ranks":[841,848,87],"outcome":"baseline","excess":0},{"id":"C-494632","kind":"outpatient","paid":78907,"multiple":0.889,"lag":2,"prior":1,"days":21,"matched":0,"lines":4,"duration":1,"volume":13,"drivers":[["days_since_match",0.936],["history_count",0.593]],"ranks":[1619,45,911],"outcome":"repeat","excess":78907},{"id":"C-495089","kind":"dme","paid":1396,"multiple":1.994,"lag":7,"prior":3,"days":366,"matched":0,"lines":4,"duration":1,"volume":3,"drivers":[["peer_multiple",2.331],["provider_volume",0.156]],"ranks":[1620,29,72],"outcome":"baseline","excess":0},{"id":"C-497780","kind":"outpatient","paid":328777,"multiple":3.357,"lag":5,"prior":1,"days":7,"matched":0,"lines":1,"duration":2,"volume":2,"drivers":[["peer_multiple",3.359],["paid_usd",0.777]],"ranks":[78,11,337],"outcome":"inflated","excess":198159},{"id":"C-498426","kind":"carrier","paid":125261,"multiple":1.981,"lag":7,"prior":3,"days":7,"matched":0,"lines":2,"duration":1,"volume":2735,"drivers":[["peer_multiple",2.083],["days_since_match",0.362]],"ranks":[859,25,20],"outcome":"baseline","excess":0},{"id":"C-499874","kind":"inpatient","paid":280070,"multiple":21.293,"lag":4,"prior":0,"days":366,"matched":0,"lines":1,"duration":3,"volume":102,"drivers":[["paid_usd",0.214],["peer_multiple",0.205]],"ranks":[79,1125,16],"outcome":"baseline","excess":0},{"id":"C-502854","kind":"inpatient","paid":9848,"multiple":0.749,"lag":7,"prior":0,"days":366,"matched":0,"lines":1,"duration":7,"volume":1,"drivers":[["paid_usd",0.581],["history_count",0.212]],"ranks":[1632,657,48],"outcome":"baseline","excess":0},{"id":"C-502857","kind":"inpatient","paid":30449,"multiple":2.315,"lag":2,"prior":2,"days":14,"matched":0,"lines":1,"duration":1,"volume":8,"drivers":[["peer_multiple",1.383],["days_since_match",0.43]],"ranks":[80,90,148],"outcome":"baseline","excess":0},{"id":"C-503601","kind":"outpatient","paid":2990447,"multiple":32.84,"lag":7,"prior":0,"days":366,"matched":0,"lines":6,"duration":1,"volume":573,"drivers":[["paid_usd",1.041],["peer_multiple",0.87]],"ranks":[81,36,17],"outcome":"baseline","excess":0},{"id":"C-507527","kind":"outpatient","paid":1144919,"multiple":46.775,"lag":6,"prior":28,"days":28,"matched":0,"lines":1,"duration":1,"volume":37,"drivers":[["peer_multiple",0.054],["file_inpatient",0.039]],"ranks":[82,330,341],"outcome":"baseline","excess":0},{"id":"C-509537","kind":"carrier","paid":10187,"multiple":0.38,"lag":1,"prior":1,"days":14,"matched":0,"lines":2,"duration":1,"volume":11,"drivers":[["days_since_match",0.975],["paid_usd",0.633]],"ranks":[874,28,188],"outcome":"baseline","excess":0},{"id":"C-509713","kind":"outpatient","paid":167974,"multiple":1.715,"lag":5,"prior":177,"days":7,"matched":0,"lines":1,"duration":1,"volume":253,"drivers":[["peer_multiple",1.213],["days_since_match",0.262]],"ranks":[875,67,1270],"outcome":"baseline","excess":0},{"id":"C-518260","kind":"outpatient","paid":144231,"multiple":1.473,"lag":27,"prior":79,"days":7,"matched":1,"lines":1,"duration":1,"volume":92,"drivers":[["matched_before",6.794],["processing_lag",1.57]],"ranks":[7,5,29],"outcome":"duplicate","excess":144231}]}]},"robustness":{"capacity":25,"rate":0.021,"forward_seed":842,"forward":{"start":"2023-01-06","end":"2023-03-03","weeks":9,"claims":15817,"excess_cents":57929576,"positives":332,"methods":{"rules":{"reviews":225,"hits":92,"false_positives":133,"precision":0.408889,"recall":0.277108,"captured_cents":20407234,"excess_share":0.352277,"by_scheme":{"duplicate":83,"repeat":3,"inflated":6,"unobservable":0}},"xgboost":{"reviews":225,"hits":149,"false_positives":76,"precision":0.662222,"recall":0.448795,"captured_cents":24952369,"excess_share":0.430736,"by_scheme":{"duplicate":83,"repeat":4,"inflated":62,"unobservable":0}},"isolation":{"reviews":225,"hits":38,"false_positives":187,"precision":0.168889,"recall":0.114458,"captured_cents":7008456,"excess_share":0.120982,"by_scheme":{"duplicate":32,"repeat":1,"inflated":4,"unobservable":1}},"estimated_dollars":{"reviews":225,"hits":100,"false_positives":125,"precision":0.444444,"recall":0.301205,"captured_cents":36656623,"excess_share":0.632779,"by_scheme":{"duplicate":52,"repeat":6,"inflated":42,"unobservable":0}}}},"replicates":{"842":{"rules":{"hits":526,"captured_cents":147947306,"precision":0.404615,"recall":0.288535},"xgboost":{"hits":835,"captured_cents":147594436,"precision":0.642308,"recall":0.458036},"isolation":{"hits":267,"captured_cents":135078174,"precision":0.205385,"recall":0.146462}},"843":{"rules":{"hits":512,"captured_cents":106191564,"precision":0.393846,"recall":0.280856},"xgboost":{"hits":852,"captured_cents":160140586,"precision":0.655385,"recall":0.467361},"isolation":{"hits":123,"captured_cents":100779170,"precision":0.094615,"recall":0.067471}},"844":{"rules":{"hits":540,"captured_cents":125859241,"precision":0.415385,"recall":0.296215},"xgboost":{"hits":837,"captured_cents":167357816,"precision":0.643846,"recall":0.459133},"isolation":{"hits":229,"captured_cents":101755997,"precision":0.176154,"recall":0.125617}},"845":{"rules":{"hits":523,"captured_cents":119910082,"precision":0.402308,"recall":0.28689},"xgboost":{"hits":834,"captured_cents":188600224,"precision":0.641538,"recall":0.457488},"isolation":{"hits":348,"captured_cents":157522080,"precision":0.267692,"recall":0.190894}},"846":{"rules":{"hits":518,"captured_cents":105352148,"precision":0.398462,"recall":0.284147},"xgboost":{"hits":841,"captured_cents":155672780,"precision":0.646923,"recall":0.461327},"isolation":{"hits":212,"captured_cents":97682452,"precision":0.163077,"recall":0.116292}}}}}
+    </script>
+    <script>
+      "use strict";
+const $ = (id) => document.getElementById(id);
+const { cms, examples, provider, robustness } = JSON.parse(
+  $("data").textContent,
+);
+const year = cms.test,
+  order = ["rules", "xgboost", "isolation"],
+  caps = Object.keys(year.methods.rules.budgets).map(Number);
+const names = {
+  rules: "Rules",
+  xgboost: "XGBoost",
+  isolation: "Isolation Forest",
+  estimated_dollars: "Expected excess",
+  volume: "Volume alone",
+};
+const colors = {
+  rules: "#a2631b",
+  xgboost: "#543757",
+  isolation: "#16786e",
+  volume: "#716779",
+  estimated_dollars: "#355b96",
+};
+const schemes = {
+  duplicate: "Duplicate billing",
+  inflated: "Inflated payment",
+  repeat: "Repeat service",
+  unobservable: "Unobservable service",
+  baseline: "No injected issue",
+};
+const types = {
+  carrier: "Carrier",
+  dme: "DME",
+  inpatient: "Inpatient",
+  outpatient: "Outpatient",
+};
+const features = {
+  paid_usd: "Payment amount",
+  peer_multiple: "Relative amount",
+  matched_before: "Prior exact match",
+  processing_lag: "Processing lag",
+  days_since_match: "Recency",
+  history_count: "Prior similar claims",
+  provider_volume: "Provider volume",
+  service_days: "Service duration",
+  lines: "Line count",
+  file_carrier: "Carrier indicator",
+  file_outpatient: "Outpatient indicator",
+  file_inpatient: "Inpatient indicator",
+  file_dme: "DME indicator",
+};
+const num = (x) => x.toLocaleString("en-US");
+const pct = (x) => (100 * x).toFixed(1) + "%";
+const money = (c, precise = false) =>
+  (c / 100).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: precise ? 2 : 0,
+    minimumFractionDigits: precise ? 2 : 0,
+  });
+const fmtShort = (v, currency) =>
+  (v < 0 ? "−" : "") +
+  (currency ? "$" : "") +
+  Math.abs(v).toLocaleString("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 2,
+  });
+const option = (value, label) => `<option value="${value}">${label}</option>`;
+const dot = (m) => `<i class="dot" style="--color:${colors[m]}"></i>`;
+const tag = (m) => `<span class="key">${dot(m)}${names[m]}</span>`;
+const table = (cols, body) =>
+  `<table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+const td = (values) => values.map((s) => `<td>${s}</td>`).join("");
+let method = "xgboost",
+  k = 25,
+  cost = 85,
+  recovery = 0.35,
+  page = 0,
+  selected = null,
+  queue = [];
+const decisions = new Map();
+const result = (m, n = k) => year.methods[m].budgets[n];
+const net = (d) =>
+  Math.round(d.captured_cents * recovery) - d.reviews * cost * 100;
+const windows = examples.windows;
+$("week").innerHTML = windows.map((w, i) => option(i, w.week)).join("");
+$("rankMethod").innerHTML = order.map((m) => option(m, names[m])).join("");
+$("legend").innerHTML = order.map(tag).join("");
+$("capacity").max = caps.length - 1;
+function changePage(id) {
+  document.querySelectorAll("main>section").forEach((el) => {
+    el.hidden = el.id !== id;
+  });
+  document
+    .querySelectorAll("nav button")
+    .forEach((el) => el.setAttribute("aria-pressed", el.dataset.page === id));
+  if (id === "cases") setupQueue();
+}
+document
+  .querySelectorAll("nav button")
+  .forEach((el) => (el.onclick = () => changePage(el.dataset.page)));
+$("openCases").onclick = () => {
+  changePage("cases");
+  $("cases").scrollIntoView({ block: "start" });
+};
+function renderChart() {
+  const metric = $("measure").value;
+  const value = (d) =>
+    metric === "net"
+      ? net(d) / 100
+      : metric === "captured_cents"
+        ? d.captured_cents / 100
+        : d[metric];
+  const label = (v) =>
+    metric === "precision"
+      ? Math.round(v * 100) + "%"
+      : metric === "hits"
+        ? num(Math.round(v))
+        : fmtShort(v, true);
+  const series = order.map((m) => caps.map((n) => value(result(m, n))));
+  const bounds = series.flat();
+  const unit = metric === "hits" ? 200 : 250000;
+  const min = Math.floor(Math.min(0, ...bounds) / unit) * unit;
+  const max =
+    metric === "precision"
+      ? 1
+      : Math.ceil(Math.max(0, ...bounds) / unit) * unit;
+  const span = max - min || unit;
+  const x = (n) => 80 + ((n - 5) * 498) / 95,
+    y = (v) => 207 - ((v - min) * 184) / span;
+  let svg = `<svg viewBox="0 0 608 245" role="img" aria-label="${$("measure").selectedOptions[0].textContent} at different weekly capacities. Results for the selected point are in the comparison table.">`;
+  for (let i = 0; i <= 4; i++) {
+    const v = min + (span * i) / 4;
+    svg += `<line x1="80" x2="579" y1="${y(v)}" y2="${y(v)}" stroke="#e7dedf"/><text x="69" y="${y(v) + 5}" text-anchor="end" fill="#655964" font-size="14">${label(v)}</text>`;
+  }
+  svg += `<line x1="${x(k)}" x2="${x(k)}" y1="10" y2="207" stroke="#9e9196" stroke-dasharray="4 4" />`;
+  if (min < 0 && max > 0)
+    svg += `<path d="M80 ${y(0)}H578" stroke="#877685" />`;
+  order.forEach((m, i) => {
+    svg += `<polyline points="${caps.map((n, j) => x(n) + "," + y(series[i][j])).join(" ")}" fill="none" stroke="${colors[m]}" stroke-width="${m === method ? 3.8 : 2.5}" stroke-linejoin="round" stroke-dasharray="${["6 3", "none", "2 3"][i]}"/>`;
+    caps.forEach((n, j) => {
+      svg += `<circle cx="${x(n)}" cy="${y(series[i][j])}" r="${n === k ? 5.5 : 2.7}" fill="${colors[m]}" stroke="white" stroke-width="1.25"/>`;
+    });
+  });
+  caps.forEach((n, i) => {
+    if ([5, 15, 25, 40, 60, 75, 100].includes(n))
+      svg += `<text x="${x(n)}" y="232" fill="#655964" font-size="14" text-anchor="middle">${n}</text>`;
+    const l = i ? (x(caps[i - 1]) + x(n)) / 2 : x(n) - 8,
+      r = i === caps.length - 1 ? x(n) + 10 : (x(n) + x(caps[i + 1])) / 2;
+    svg += `<rect fill="none" pointer-events="all" data-cap="${i}" x="${l}" y="6" width="${r - l}" height="232"><title>${n} reviews per week · ${order.map((m, j) => names[m] + " " + label(series[j][i])).join(" / ")}</title></rect>`;
+  });
+  $("chart").innerHTML = svg + "</svg>";
+}
+$("chart").onclick = (e) => {
+  const p = e.target.closest("[data-cap]");
+  if (p) {
+    $("capacity").value = p.dataset.cap;
+    update();
+  }
+};
+function update() {
+  k = caps[Number($("capacity").value)];
+  cost = Number($("cost").value);
+  recovery = Number($("recovery").value) / 100;
+  $("capLabel").value = k;
+  $("costLabel").value = "$" + cost;
+  $("rateLabel").value = Math.round(recovery * 100) + "%";
+  $("capacity").setAttribute("aria-valuetext", k + " claims per week");
+  $("cost").setAttribute("aria-valuetext", "$" + cost);
+  $("recovery").setAttribute("aria-valuetext", pct(recovery));
+  const d = result(method);
+  $("summary").innerHTML = [
+    [
+      names[method] + " · Issues found",
+      num(d.hits),
+      num(d.reviews) + " claims reviewed",
+    ],
+    [
+      "Precision",
+      pct(d.precision),
+      num(d.false_positives) + " false positives",
+    ],
+    [
+      "Excess identified",
+      money(d.captured_cents),
+      pct(d.excess_share) + " of simulated excess",
+    ],
+    [
+      "Estimated net value",
+      money(net(d)),
+      money(d.reviews * cost * 100) + " review cost",
+    ],
+  ]
+    .map(
+      ([a, b, c]) =>
+        `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`,
+    )
+    .join("");
+  $("methodLabel").textContent = names[method] + " · Recall";
+  $("schemes").innerHTML = Object.entries(year.by_scheme)
+    .map(([name, total]) => {
+      const hits = d.by_scheme[name];
+      return `<div class="segment"><div class="row"><span>${schemes[name]}</span><b>${hits} / ${total}</b></div><div class="track"><i style="--color:${colors[method]};width:${(100 * hits) / total}%"></i></div></div>`;
+    })
+    .join("");
+  $("population").textContent =
+    `${num(year.claims)} claims · ${num(year.positives)} injected issues · ${num(d.reviews)} reviews per method. Select a method to inspect it above.`;
+  $("comparison").innerHTML = table(
+    [
+      "Method",
+      "Issues found",
+      "False positives",
+      "Precision",
+      "Recall",
+      "Excess identified",
+      "Est. net value",
+    ],
+    order
+      .map((m) => {
+        const s = result(m);
+        return `<tr class="${m === method ? "chosen" : ""}" data-method="${m}">${td([`<button aria-pressed="${m === method}">${tag(m)}</button>`, num(s.hits), num(s.false_positives), pct(s.precision), pct(s.recall), money(s.captured_cents), money(net(s))])}</tr>`;
+      })
+      .join(""),
+  );
+  const delta = result("xgboost").hits - result("rules").hits,
+    diff = result("xgboost").captured_cents - result("rules").captured_cents;
+  $("implication").innerHTML =
+    `<b>At ${k} reviews per week</b>, XGBoost finds ${delta === 0 ? "as many issues as" : num(Math.abs(delta)) + (delta > 0 ? " more" : " fewer") + " issues than"} rules. It identifies ${money(Math.abs(diff))} ${diff >= 0 ? "more" : "less"} in simulated excess payments. ${net(d) < 0 ? "Under these assumptions the selected queue costs more to review than it returns." : ""}`;
+  renderChart();
+}
+$("comparison").onclick = (e) => {
+  const r = e.target.closest("[data-method]");
+  if (r) {
+    method = r.dataset.method;
+    update();
+    $("comparison")
+      .querySelector(".chosen button")
+      .focus({ preventScroll: true });
+  }
+};
+for (const id of ["capacity", "cost", "recovery"]) $(id).oninput = update;
+$("measure").onchange = renderChart;
+$("reset").onclick = () => {
+  method = "xgboost";
+  $("capacity").value = caps.indexOf(25);
+  $("cost").value = 85;
+  $("recovery").value = 35;
+  $("measure").value = "hits";
+  update();
+};
+$("export").onclick = () => {
+  const rows = [
+    [
+      "simulation_year",
+      "seed",
+      "reviews_per_week",
+      "cost_per_review_usd",
+      "assumed_recovery_fraction",
+      "method",
+      "reviews",
+      "issues_found",
+      "false_positives",
+      "precision",
+      "recall",
+      "simulated_excess_identified_usd",
+      "estimated_net_usd",
+    ],
+  ];
+  for (const m of order) {
+    const s = result(m);
+    rows.push([
+      2022,
+      cms.seed,
+      k,
+      cost,
+      recovery,
+      names[m],
+      s.reviews,
+      s.hits,
+      s.false_positives,
+      s.precision,
+      s.recall,
+      (s.captured_cents / 100).toFixed(2),
+      (net(s) / 100).toFixed(2),
+    ]);
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([rows.map((r) => r.join(",")).join("\r\n")], {
+      type: "text/csv;charset=utf-8",
+    }),
+  );
+  a.download = `simulated-claims-${k}-per-week.csv`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+};
+function setupQueue() {
+  $("rankMethod").value = method;
+  const window = windows[+$("week").value],
+    mi = order.indexOf(method);
+  queue = window.cases
+    .filter((c) => c.ranks[mi] <= k)
+    .sort((a, b) => a.ranks[mi] - b.ranks[mi]);
+  page = 0;
+  selected = queue[0];
+  $("caseContext").textContent =
+    `Top ${k} claims by ${names[method]} for the week of ${window.week}. Change review capacity in Claims simulation. Your decisions stay in memory until reload.`;
+  drawQueue();
+}
+function drawQueue() {
+  $("list").innerHTML = queue
+    .slice(page * 7, page * 7 + 7)
+    .map(
+      (c) =>
+        `<button data-case="${c.id}" aria-pressed="${selected === c}"><span>#${c.ranks[order.indexOf(method)]}</span><b>${c.id}</b><span>${types[c.kind]}</span><span>${money(c.paid)}</span></button>`,
+    )
+    .join("");
+  $("prev").disabled = page === 0;
+  $("next").disabled = (page + 1) * 7 >= queue.length;
+  $("progress").textContent = `${page + 1} / ${Math.ceil(queue.length / 7)}`;
+  showEvidence();
+}
+function showEvidence() {
+  const c = selected,
+    prior =
+      c.prior === 0
+        ? "None"
+        : c.days >= 366
+          ? "366+ days ago"
+          : c.days + " days ago";
+  const facts = [
+    ["Payment", money(c.paid, true)],
+    ["Vs. historical median", c.multiple.toFixed(2) + "×"],
+    ["Previous exact match", c.matched ? "Yes" : "No"],
+    ["Last similar claim", prior],
+    ["Processing lag", c.lag + " days"],
+    ["Service lines", num(c.lines)],
+  ];
+  $("detail").innerHTML =
+    `<div class="eyebrow">${types[c.kind]} · ${c.id}</div><h3>Would you investigate?</h3>
+ <div class="metrics">${facts.map(([a, b]) => `<div><span class="tiny">${a}</span><b>${b}</b></div>`).join("")}</div>
+ <p>${order.map((m, i) => names[m] + " #" + c.ranks[i]).join(" &nbsp;·&nbsp; ")}</p>
+ <p><b>XGBoost evidence</b><br>${c.drivers.map(([key, value]) => features[key] + " +" + value.toFixed(2)).join(" · ") || "No positive contributors"}</p>
+ <p class="tiny">Largest upward TreeSHAP contributions to the raw model score. An exact match includes dates, amount, provider, beneficiary, service group and line count. These signals require investigation.</p>
+ <div class="actions"><button class="solid" data-choice="Investigate">Investigate</button><button class="quiet" data-choice="Pass">Pass</button><button class="quiet" data-choice="Reveal">Reveal</button></div><div id="decision" role="status"></div>`;
+  displayDecision();
+}
+function displayDecision() {
+  const action = decisions.get(selected.id);
+  $("decision").innerHTML = action
+    ? `<p><b>${action === "Reveal" ? "Answer key" : "You chose " + action.toLowerCase()} · ${schemes[selected.outcome]}</b><br>Simulated excess of ${money(selected.excess, true)}. ${selected.outcome === "baseline" ? "The simulator left this record unchanged." : selected.outcome === "inflated" ? "Only the added amount counts as excess." : "The full simulated payment counts as excess."}</p>`
+    : "";
+}
+$("detail").onclick = (e) => {
+  const b = e.target.closest("[data-choice]");
+  if (b) {
+    decisions.set(selected.id, b.dataset.choice);
+    displayDecision();
+  }
+};
+$("list").onclick = (e) => {
+  const b = e.target.closest("[data-case]");
+  if (b) {
+    selected = queue.find((c) => c.id === b.dataset.case);
+    drawQueue();
+    $("list")
+      .querySelector('[aria-pressed="true"]')
+      .focus({ preventScroll: true });
+  }
+};
+$("prev").onclick = () => {
+  page--;
+  selected = queue[page * 7];
+  drawQueue();
+};
+$("next").onclick = () => {
+  page++;
+  selected = queue[page * 7];
+  drawQueue();
+};
+$("week").onchange = setupQueue;
+$("rankMethod").onchange = () => {
+  method = $("rankMethod").value;
+  update();
+  setupQueue();
+};
+function benchmark() {
+  const p = provider.test,
+    a = provider.audit;
+  $("providerStudy").innerHTML =
+    `<div class="eyebrow">Separate study · Kaggle</div><h2>Which providers would you review?</h2>
+ <p class="sub">The training files contain ${num(a.claims)} claims from ${num(a.providers)} providers. In the held-out group, ${p.flagged} of ${num(p.providers)} providers carried a potential fraud flag. Each method selects 100.</p>
+ <div class="scroll">${table(
+   ["Ranking", "Flags in top 100", "Precision", "Recall", "Average precision"],
+   ["xgboost", "isolation", "volume", "rules"]
+     .map((m) => {
+       const s = p.methods[m];
+       return `<tr>${td([tag(m), s.hits, pct(s.precision), pct(s.recall), s.ap.toFixed(3)])}</tr>`;
+     })
+     .join(""),
+ )}</div>
+ <p class="callout">XGBoost selects ${p.methods.xgboost.hits - p.methods.volume.hits} more flagged providers than ranking solely by claim volume. A potential fraud flag is a screening label. It cannot establish fraud by a provider or on an individual claim.</p>
+ <p class="sub">Each provider appears in one split only. This measures cross-sectional ranking using provider aggregates. The groups may share beneficiaries and physicians. No Kaggle labels enter the Medicare simulation.</p>`;
+  const f = robustness.forward;
+  $("forward").innerHTML =
+    `<div class="eyebrow">Exploratory follow-up · ${f.start} to ${f.end}</div><h2>When the objective changes</h2>
+ <p class="sub">In ${f.weeks} later processing weeks, ${num(f.claims)} claims included ${f.positives} simulated issues. Each method received 25 slots per week. The fourth method predicts the excess fraction and multiplies it by the payment amount.</p>
+ <div class="scroll">${table(
+   [
+     "Method",
+     "Issues found",
+     "Precision",
+     "Excess identified",
+     "Share of excess",
+   ],
+   [...order, "estimated_dollars"]
+     .map((m) => {
+       const s = f.methods[m];
+       return `<tr>${td([tag(m), s.hits, pct(s.precision), money(s.captured_cents), pct(s.excess_share)])}</tr>`;
+     })
+     .join(""),
+ )}</div>
+ <p class="callout">Ranking by expected dollars captures more simulated excess and finds fewer issues than classification. This short follow-up tests a hypothesis formed after reviewing the 2022 results. Real-world performance remains unknown.</p>`;
+  const largest = windows
+    .flatMap((w) => w.cases)
+    .find((c) => c.id === examples.largest_case);
+  $("replicates").innerHTML =
+    `<div class="eyebrow">2022 · 25 reviews per week</div><h2>Does the result repeat?</h2>
+ <p class="sub">Each run changes the injected cases, fitting seed and tie order. The source data and weekly review budget stay fixed.</p>
+ <div class="scroll">${table(
+   ["Seed", ...order.map((m) => names[m] + " · issues / excess")],
+   Object.entries(robustness.replicates)
+     .map(
+       ([seed, run]) =>
+         `<tr>${td([seed, ...order.map((m) => run[m].hits + " / " + money(run[m].captured_cents))])}</tr>`,
+     )
+     .join(""),
+ )}</div>
+ <p class="callout">In the original run, claim ${largest.id} had ${money(largest.excess)} of simulated excess. Rules ranked it #${largest.ranks[0]} and XGBoost ranked it #${largest.ranks[1]}. A single large case can change which method identifies the most dollars.</p><button id="trace" class="solid">Inspect this case →</button>`;
+  $("trace").onclick = () => {
+    const wi = windows.findIndex((w) => w.cases.includes(largest));
+    $("week").value = wi;
+    method = order[0];
+    $("capacity").value = caps.indexOf(25);
+    update();
+    changePage("cases");
+    selected = largest;
+    page = Math.max(0, Math.floor(queue.indexOf(largest) / 7));
+    drawQueue();
+    $("detail").scrollIntoView({ block: "nearest" });
+  };
+  $("design").innerHTML =
+    `<div class="eyebrow">Study design</div><h2>What the data supports</h2>
+ <p class="sub">CMS synthetic Medicare payments were collapsed to one record per claim. The study uses 2015–16 as a price reference, 2017–20 for training, 2021 for validation and 2022 for testing. Histories use earlier processing weeks only. Duplicate and repeat copies stay with their source partition.</p>
+ <p class="sub">The simulator assigns roughly ${pct(cms.rate)} of records a payment issue. Original CMS claims have no verified fraud outcome. Precision is the share of reviews with an injected issue. Recall is the share of injected issues found. All cases here use artificial identifiers. This report cannot validate savings or authorize a payment decision.</p>`;
+}
+// Only accept the public portfolio's supported capacities and chart measures.
+function loadPreview() {
+  const params = new URLSearchParams(window.location.search);
+  const chosen = caps.indexOf(Number(params.get("reviews")));
+  if (chosen >= 0) $("capacity").value = chosen;
+  const mode = params.get("measure");
+  if (["hits", "captured_cents"].includes(mode)) $("measure").value = mode;
+}
+benchmark();
+loadPreview();
+update();
+
+    </script>
+  </body>
+</html>

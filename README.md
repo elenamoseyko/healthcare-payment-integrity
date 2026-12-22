@@ -1,5 +1,7 @@
 # Healthcare Fraud & Payment Integrity AI
 
+[**Try the live demo**](https://elenamoseyko.github.io/healthcare-payment-integrity/) · [Study design](docs/methods.md) · [Applied AI Lab](https://elenamoseyko.github.io/#payment-integrity)
+
 **A claims team can review 25 payments a week. Should it prioritize the number of problems found or the dollars at risk?**
 
 I built a retrospective simulation using CMS synthetic Medicare claims to test that decision. Every method works through the same weekly batches with the same staffing limit. The output is a queue for human investigation. All payment issues and excess amounts are simulated.
@@ -20,15 +22,17 @@ On 86,820 claims in the 2022 test simulation, 1,823 contained an injected issue.
 
 Across [five simulation seeds](reports/robustness.json), XGBoost found 297–340 more issues than rules and identified more excess dollars in four runs. No actual savings or fraud rate can be inferred.
 
-## Explore the offline review
+## Explore the demo
 
-From the repository root, use Python 3.12. This step needs only the standard library and the committed results.
+[Open the interactive simulation](https://elenamoseyko.github.io/healthcare-payment-integrity/) or open `docs/index.html` locally. The dashboard runs entirely in your browser. No server, account or API key is needed.
+
+To generate a fresh standalone copy from the committed results, run the following from the repository root with Python 3.12. This step uses only the standard library.
 
 ```bash
 python -m integrity.review
 ```
 
-Open **Payment-Integrity-Review.html** in a browser. No server, account or API key is needed.
+Open **Payment-Integrity-Review.html** in a browser.
 
 1. In **Claims simulation**, change review capacity from 25 to 10 or 50. Switch the chart from issues found to excess identified. Select a method in the comparison table. Adjust recovery and cost assumptions or export the comparison as CSV.
 2. In **Claim review**, inspect the claim evidence, rank under each method and largest positive XGBoost feature contributions. Decide whether to investigate, then reveal the simulated outcome.
@@ -70,3 +74,8 @@ python -m integrity --track cms --seed 91 --rate 0.01 --out .cache/alternative
 ```
 
 See [study design, sources and limitations](docs/methods.md), [weekly capacity results](reports/cms.json), [provider results](reports/provider.json), and [forward evaluation and replication](reports/robustness.json). The review never sends claims or decisions to an external service.
+
+
+## Update the published demo
+
+GitHub Pages serves `docs/` from the main branch. After changing the review template, styling, scripts or benchmark outputs, rebuild the page with `python -m integrity.review --output docs/index.html`. Run the tests before committing it. The [portfolio preview](https://elenamoseyko.github.io/#payment-integrity) passes weekly capacity and chart measure into the demo, for example [50 reviews per week by excess identified](https://elenamoseyko.github.io/healthcare-payment-integrity/?reviews=50&measure=captured_cents).

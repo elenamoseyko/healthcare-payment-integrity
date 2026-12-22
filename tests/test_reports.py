@@ -86,6 +86,16 @@ class SavedResults(unittest.TestCase):
             self.assertEqual(v["reviews"], 9 * result["capacity"])
         self.assertNotIn("estimated_dollars", load("cms")["test"]["methods"])
 
+    def test_public_demo_matches_sources(self):
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertEqual(page, build(FILES))
+        self.assertNotIn("Private review", page)
+        self.assertIn("Synthetic Medicare claims", page)
+        self.assertIn("https://elenamoseyko.github.io/#payment-integrity", page)
+        self.assertIn(
+            "https://github.com/elenamoseyko/healthcare-payment-integrity", page
+        )
+
     def test_offline_bundle(self):
         html = build(FILES)
         for leftover in [

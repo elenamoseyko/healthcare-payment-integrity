@@ -1,0 +1,177 @@
+{
+  "capacity": 25,
+  "rate": 0.021,
+  "forward_seed": 842,
+  "forward": {
+    "start": "2023-01-06",
+    "end": "2023-03-03",
+    "weeks": 9,
+    "claims": 15817,
+    "excess_cents": 57929576,
+    "positives": 332,
+    "methods": {
+      "rules": {
+        "reviews": 225,
+        "hits": 92,
+        "false_positives": 133,
+        "precision": 0.408889,
+        "recall": 0.277108,
+        "captured_cents": 20407234,
+        "excess_share": 0.352277,
+        "by_scheme": {
+          "duplicate": 83,
+          "repeat": 3,
+          "inflated": 6,
+          "unobservable": 0
+        }
+      },
+      "xgboost": {
+        "reviews": 225,
+        "hits": 149,
+        "false_positives": 76,
+        "precision": 0.662222,
+        "recall": 0.448795,
+        "captured_cents": 24952369,
+        "excess_share": 0.430736,
+        "by_scheme": {
+          "duplicate": 83,
+          "repeat": 4,
+          "inflated": 62,
+          "unobservable": 0
+        }
+      },
+      "isolation": {
+        "reviews": 225,
+        "hits": 38,
+        "false_positives": 187,
+        "precision": 0.168889,
+        "recall": 0.114458,
+        "captured_cents": 7008456,
+        "excess_share": 0.120982,
+        "by_scheme": {
+          "duplicate": 32,
+          "repeat": 1,
+          "inflated": 4,
+          "unobservable": 1
+        }
+      },
+      "estimated_dollars": {
+        "reviews": 225,
+        "hits": 100,
+        "false_positives": 125,
+        "precision": 0.444444,
+        "recall": 0.301205,
+        "captured_cents": 36656623,
+        "excess_share": 0.632779,
+        "by_scheme": {
+          "duplicate": 52,
+          "repeat": 6,
+          "inflated": 42,
+          "unobservable": 0
+        }
+      }
+    }
+  },
+  "replicates": {
+    "842": {
+      "rules": {
+        "hits": 526,
+        "captured_cents": 147947306,
+        "precision": 0.404615,
+        "recall": 0.288535
+      },
+      "xgboost": {
+        "hits": 835,
+        "captured_cents": 147594436,
+        "precision": 0.642308,
+        "recall": 0.458036
+      },
+      "isolation": {
+        "hits": 267,
+        "captured_cents": 135078174,
+        "precision": 0.205385,
+        "recall": 0.146462
+      }
+    },
+    "843": {
+      "rules": {
+        "hits": 512,
+        "captured_cents": 106191564,
+        "precision": 0.393846,
+        "recall": 0.280856
+      },
+      "xgboost": {
+        "hits": 852,
+        "captured_cents": 160140586,
+        "precision": 0.655385,
+        "recall": 0.467361
+      },
+      "isolation": {
+        "hits": 123,
+        "captured_cents": 100779170,
+        "precision": 0.094615,
+        "recall": 0.067471
+      }
+    },
+    "844": {
+      "rules": {
+        "hits": 540,
+        "captured_cents": 125859241,
+        "precision": 0.415385,
+        "recall": 0.296215
+      },
+      "xgboost": {
+        "hits": 837,
+        "captured_cents": 167357816,
+        "precision": 0.643846,
+        "recall": 0.459133
+      },
+      "isolation": {
+        "hits": 229,
+        "captured_cents": 101755997,
+        "precision": 0.176154,
+        "recall": 0.125617
+      }
+    },
+    "845": {
+      "rules": {
+        "hits": 523,
+        "captured_cents": 119910082,
+        "precision": 0.402308,
+        "recall": 0.28689
+      },
+      "xgboost": {
+        "hits": 834,
+        "captured_cents": 188600224,
+        "precision": 0.641538,
+        "recall": 0.457488
+      },
+      "isolation": {
+        "hits": 348,
+        "captured_cents": 157522080,
+        "precision": 0.267692,
+        "recall": 0.190894
+      }
+    },
+    "846": {
+      "rules": {
+        "hits": 518,
+        "captured_cents": 105352148,
+        "precision": 0.398462,
+        "recall": 0.284147
+      },
+      "xgboost": {
+        "hits": 841,
+        "captured_cents": 155672780,
+        "precision": 0.646923,
+        "recall": 0.461327
+      },
+      "isolation": {
+        "hits": 212,
+        "captured_cents": 97682452,
+        "precision": 0.163077,
+        "recall": 0.116292
+      }
+    }
+  }
+}

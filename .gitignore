@@ -1,0 +1,14 @@
+.cache/
+data/
+__pycache__/
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.py[cod]
+*.zip
+*.csv.gz
+*.parquet
+*.part
+.env*
+.DS_Store
+Payment-Integrity-Review.html

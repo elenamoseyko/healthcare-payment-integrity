@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 364" role="img" aria-labelledby="t desc">
+<title id="t">Simulated issues found and excess payment identified</title>
+<desc id="desc">Each method selects 25 claims in each of 52 processing weeks. Bars represent the shares of all injected issues and all simulated excess identified. Values are in the accompanying table.</desc>
+<rect width="1080" height="364" fill="#f8f4f0" rx="17"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#493449">
+<text x="40" y="42" font-size="14" font-weight="bold" letter-spacing="2">CMS SIMULATION   /   2022 TEST YEAR</text>
+<text x="40" y="86" font-size="34" font-family="Georgia, serif">1,300 reviews per method</text>
+<text x="1040" y="82" text-anchor="end" font-size="17">86,820 claims  &#183;  1,823 injected issues</text>
+<path d="M40 110H1040" stroke="#d8cbcc"/>
+<g font-size="16" font-weight="bold"><text x="40" y="143">Ranking method</text><text x="244" y="143">Share of issues found</text><text x="666" y="143">Share of excess identified</text></g>
+<text x="40" y="188" font-size="18">XGBoost</text>
+<rect x="244" y="174" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="244" y="174" width="97.56" height="18" rx="4" fill="#543757"/>
+<text x="474" y="188" font-size="16">45.8% &#183; 835</text>
+<rect x="666" y="174" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="666" y="174" width="87.43" height="18" rx="4" fill="#543757"/>
+<text x="896" y="188" font-size="16">41.0% &#183; $1,475,944</text>
+<text x="40" y="236" font-size="18">Rules</text>
+<rect x="244" y="222" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="244" y="222" width="61.46" height="18" rx="4" fill="#a2631b"/>
+<text x="474" y="236" font-size="16">28.9% &#183; 526</text>
+<rect x="666" y="222" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="666" y="222" width="87.64" height="18" rx="4" fill="#a2631b"/>
+<text x="896" y="236" font-size="16">41.1% &#183; $1,479,473</text>
+<text x="40" y="284" font-size="18">Isolation Forest</text>
+<rect x="244" y="270" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="244" y="270" width="31.20" height="18" rx="4" fill="#16786e"/>
+<text x="474" y="284" font-size="16">14.6% &#183; 267</text>
+<rect x="666" y="270" width="213" height="18" rx="4" fill="#e7dfdf"/>
+<rect x="666" y="270" width="80.02" height="18" rx="4" fill="#16786e"/>
+<text x="896" y="284" font-size="16">37.6% &#183; $1,350,782</text>
+<text x="40" y="335" font-size="15" fill="#635762">Each bar runs from 0 to 100%. Excess is the simulated amount above the baseline payment. No dollars were recovered.</text></g></svg>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Payment Integrity | Elena Moseyko</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <i>E<span>M</span></i> Elena Moseyko
+        </div>
+        <div class="flag">Private review <b>·</b> Synthetic claims</div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >This offline report needs JavaScript to show the interactive results.
+        The same figures are in the repository README.</noscript
+      >
+      <div class="intro">
+        <div>
+          <div class="eyebrow">
+            Healthcare analytics &nbsp; / &nbsp; Applied AI Lab
+          </div>
+          <h1>Payment integrity</h1>
+        </div>
+        <p>
+          Which claims should reviewers investigate first? Compare how many
+          issues each method finds and how much excess payment it identifies.
+        </p>
+      </div>
+      <nav aria-label="Review sections">
+        <button aria-pressed="true" data-page="simulation">
+          Claims simulation
+        </button>
+        <button aria-pressed="false" data-page="cases">Claim review</button>
+        <button aria-pressed="false" data-page="provider">
+          Provider benchmark
+        </button>
+        <button aria-pressed="false" data-page="validation">Validation</button>
+      </nav>
+      <section id="simulation">
+        <div class="controls">
+          <label
+            >Reviews per week <output id="capLabel" for="capacity"></output>
+            <input
+              id="capacity"
+              type="range"
+              min="0"
+              max="10"
+              step="1"
+              value="4"
+            />
+          </label>
+          <label
+            >Cost per review <output id="costLabel" for="cost"></output>
+            <input
+              id="cost"
+              type="range"
+              min="0"
+              max="500"
+              step="5"
+              value="85"
+            />
+          </label>
+          <label
+            >Recovery assumption <output id="rateLabel" for="recovery"></output>
+            <input
+              id="recovery"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value="35"
+            />
+          </label>
+          <div class="actions">
+            <button class="quiet" id="reset">Reset</button>
+            <button class="solid" id="export">Export CSV ↓</button>
+          </div>
+        </div>
+        <div id="summary" class="summary" aria-live="polite"></div>
+        <div class="columns">
+          <article class="panel">
+            <div class="row">
+              <div>
+                <div class="eyebrow">2022 test year</div>
+                <h2>Review capacity</h2>
+              </div>
+              <label class="small"
+                >Measure<select id="measure">
+                  <option value="hits">Issues found</option>
+                  <option value="precision">Precision</option>
+                  <option value="captured_cents">Excess identified</option>
+                  <option value="net">Estimated net value</option>
+                </select></label
+              >
+            </div>
+            <div id="legend" class="legend"></div>
+            <div id="chart"></div>
+            <p class="tiny">
+              Weekly review slots · 52 processing weeks. Choose a point to
+              change capacity.
+            </p>
+          </article>
+          <article class="panel">
+            <div class="eyebrow" id="methodLabel"></div>
+            <h2>Issues found by type</h2>
+            <div id="schemes"></div>
+            <p class="tiny">
+              The last group simulates services that never occurred. Their
+              claims contain no added billing clues.
+            </p>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="row">
+            <h2>Compare investigation queues</h2>
+            <button class="quiet" id="openCases">Inspect claims →</button>
+          </div>
+          <p class="sub" id="population"></p>
+          <div id="comparison" class="scroll"></div>
+          <p id="implication" class="callout"></p>
+          <p class="tiny">
+            Estimated net value = identified excess × assumed recovery rate −
+            review costs. The model assumes perfect verification. Fixed
+            implementation costs, appeals and timing are excluded. All amounts
+            are simulated.
+          </p>
+        </article>
+      </section>
+      <section id="cases" hidden>
+        <article class="panel">
+          <div class="row">
+            <div>
+              <div class="eyebrow">Retrospective exercise</div>
+              <h2>Investigation queue</h2>
+            </div>
+            <div class="actions">
+              <label>Processing week<select id="week"></select></label
+              ><label>Ranking method<select id="rankMethod"></select></label>
+            </div>
+          </div>
+          <p class="sub" id="caseContext"></p>
+          <div class="stack">
+            <div>
+              <div id="list"></div>
+              <div class="pager">
+                <button class="quiet" id="prev">← Previous</button
+                ><span id="progress"></span
+                ><button class="quiet" id="next">Next →</button>
+              </div>
+            </div>
+            <div id="detail"></div>
+          </div>
+        </article>
+      </section>
+      <section id="provider" hidden>
+        <article class="panel" id="providerStudy"></article>
+      </section>
+      <section id="validation" hidden>
+        <article class="panel" id="forward"></article>
+        <article class="panel" id="replicates"></article>
+        <article class="panel" id="design"></article>
+      </section>
+      <footer>
+        Elena Moseyko &nbsp; / &nbsp; Healthcare Fraud &amp; Payment Integrity
+        AI
+        <span>Offline analysis · Human review only · No payment actions</span>
+      </footer>
+    </main>
+    <script type="application/json" id="data">
+      <!-- PAYLOAD -->
+    </script>
+    <script>
+      /* APP */
+    </script>
+  </body>
+</html>

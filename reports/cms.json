@@ -1,0 +1,1142 @@
+{
+  "seed": 842,
+  "rate": 0.021,
+  "sha256": {
+    "beneficiary.zip": "e2bb1f5558af3f1e4d7c9d89efae223c8fb9a8a266d748c4973c96b866214b57",
+    "carrier.zip": "4e41fc54f41c344ee9d24f87d1620ddddb527f1995bdaa18483e84e253722e01",
+    "dme.csv": "9e9ecbb8fb46e3d7135c9862d918cc24757056b4f8dc5326b3b106ce9635e42c",
+    "inpatient.csv": "4085f4ee4519c9dcee8c124d127f9feb7062053a103a94f72d7a576a4b3031e6",
+    "outpatient.zip": "0fa59462eaecd20dd083df1570a196c6a9dcc131035de928fe994f47c917ef56"
+  },
+  "audit": {
+    "enrolled_people": 10000,
+    "enrollment_by_year": {
+      "2015": 5975,
+      "2016": 6288,
+      "2017": 6613,
+      "2018": 7002,
+      "2019": 7446,
+      "2020": 7837,
+      "2021": 8246,
+      "2022": 8671,
+      "2023": 9179,
+      "2024": 9660,
+      "2025": 10000
+    },
+    "files": {
+      "carrier": {
+        "lines": 1121004,
+        "claims": 90705,
+        "paid": 86955,
+        "multi_start": 0,
+        "paid_cents": 12715814215
+      },
+      "inpatient": {
+        "lines": 58066,
+        "claims": 20867,
+        "paid": 20867,
+        "multi_start": 0,
+        "paid_cents": 14104661408
+      },
+      "outpatient": {
+        "lines": 575092,
+        "claims": 402653,
+        "paid": 402653,
+        "multi_start": 0,
+        "paid_cents": 73087156185
+      },
+      "dme": {
+        "lines": 103828,
+        "claims": 37782,
+        "paid": 18977,
+        "multi_start": 24,
+        "paid_cents": 19949014
+      }
+    },
+    "unmatched_service_years": 0,
+    "people_with_paid_claims": 8708
+  },
+  "reference": 89549,
+  "train": {
+    "claims": 249863,
+    "positives": 5247
+  },
+  "excluded_partial_2023": 15651,
+  "features": [
+    "paid_usd",
+    "peer_multiple",
+    "lines",
+    "service_days",
+    "processing_lag",
+    "matched_before",
+    "history_count",
+    "days_since_match",
+    "provider_volume",
+    "file_carrier",
+    "file_dme",
+    "file_inpatient",
+    "file_outpatient"
+  ],
+  "validation": {
+    "claims": 92072,
+    "weeks": 53,
+    "positives": 1934,
+    "by_scheme": {
+      "duplicate": 483,
+      "repeat": 484,
+      "inflated": 677,
+      "unobservable": 290
+    },
+    "excess_cents": 311606843,
+    "methods": {
+      "rules": {
+        "ap": 0.303847,
+        "budgets": {
+          "5": {
+            "reviews": 265,
+            "hits": 248,
+            "false_positives": 17,
+            "precision": 0.935849,
+            "recall": 0.128232,
+            "captured_cents": 38284008,
+            "excess_share": 0.12286,
+            "by_scheme": {
+              "duplicate": 248,
+              "repeat": 0,
+              "inflated": 0,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 530,
+            "hits": 433,
+            "false_positives": 97,
+            "precision": 0.816981,
+            "recall": 0.223888,
+            "captured_cents": 72574663,
+            "excess_share": 0.232905,
+            "by_scheme": {
+              "duplicate": 424,
+              "repeat": 4,
+              "inflated": 5,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 795,
+            "hits": 507,
+            "false_positives": 288,
+            "precision": 0.637736,
+            "recall": 0.262151,
+            "captured_cents": 87409234,
+            "excess_share": 0.280511,
+            "by_scheme": {
+              "duplicate": 475,
+              "repeat": 8,
+              "inflated": 24,
+              "unobservable": 0
+            }
+          },
+          "20": {
+            "reviews": 1060,
+            "hits": 546,
+            "false_positives": 514,
+            "precision": 0.515094,
+            "recall": 0.282316,
+            "captured_cents": 98173291,
+            "excess_share": 0.315055,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 13,
+              "inflated": 50,
+              "unobservable": 0
+            }
+          },
+          "25": {
+            "reviews": 1325,
+            "hits": 564,
+            "false_positives": 761,
+            "precision": 0.42566,
+            "recall": 0.291624,
+            "captured_cents": 110947116,
+            "excess_share": 0.356048,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 15,
+              "inflated": 66,
+              "unobservable": 0
+            }
+          },
+          "30": {
+            "reviews": 1590,
+            "hits": 580,
+            "false_positives": 1010,
+            "precision": 0.36478,
+            "recall": 0.299897,
+            "captured_cents": 120018861,
+            "excess_share": 0.385161,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 16,
+              "inflated": 81,
+              "unobservable": 0
+            }
+          },
+          "40": {
+            "reviews": 2120,
+            "hits": 622,
+            "false_positives": 1498,
+            "precision": 0.293396,
+            "recall": 0.321613,
+            "captured_cents": 129936596,
+            "excess_share": 0.416989,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 16,
+              "inflated": 121,
+              "unobservable": 2
+            }
+          },
+          "50": {
+            "reviews": 2650,
+            "hits": 669,
+            "false_positives": 1981,
+            "precision": 0.252453,
+            "recall": 0.345915,
+            "captured_cents": 141304928,
+            "excess_share": 0.453472,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 17,
+              "inflated": 166,
+              "unobservable": 3
+            }
+          },
+          "60": {
+            "reviews": 3180,
+            "hits": 707,
+            "false_positives": 2473,
+            "precision": 0.222327,
+            "recall": 0.365564,
+            "captured_cents": 153837818,
+            "excess_share": 0.493692,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 19,
+              "inflated": 202,
+              "unobservable": 3
+            }
+          },
+          "75": {
+            "reviews": 3975,
+            "hits": 748,
+            "false_positives": 3227,
+            "precision": 0.188176,
+            "recall": 0.386763,
+            "captured_cents": 175174616,
+            "excess_share": 0.562165,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 24,
+              "inflated": 236,
+              "unobservable": 5
+            }
+          },
+          "100": {
+            "reviews": 5300,
+            "hits": 771,
+            "false_positives": 4529,
+            "precision": 0.145472,
+            "recall": 0.398656,
+            "captured_cents": 178429354,
+            "excess_share": 0.572611,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 29,
+              "inflated": 248,
+              "unobservable": 11
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "ap": 0.521793,
+        "budgets": {
+          "5": {
+            "reviews": 265,
+            "hits": 263,
+            "false_positives": 2,
+            "precision": 0.992453,
+            "recall": 0.135988,
+            "captured_cents": 37350771,
+            "excess_share": 0.119865,
+            "by_scheme": {
+              "duplicate": 248,
+              "repeat": 0,
+              "inflated": 15,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 530,
+            "hits": 510,
+            "false_positives": 20,
+            "precision": 0.962264,
+            "recall": 0.263702,
+            "captured_cents": 81825257,
+            "excess_share": 0.262591,
+            "by_scheme": {
+              "duplicate": 424,
+              "repeat": 0,
+              "inflated": 86,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 795,
+            "hits": 713,
+            "false_positives": 82,
+            "precision": 0.896855,
+            "recall": 0.368666,
+            "captured_cents": 121071254,
+            "excess_share": 0.388538,
+            "by_scheme": {
+              "duplicate": 475,
+              "repeat": 1,
+              "inflated": 237,
+              "unobservable": 0
+            }
+          },
+          "20": {
+            "reviews": 1060,
+            "hits": 833,
+            "false_positives": 227,
+            "precision": 0.785849,
+            "recall": 0.430714,
+            "captured_cents": 153153671,
+            "excess_share": 0.491496,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 11,
+              "inflated": 339,
+              "unobservable": 0
+            }
+          },
+          "25": {
+            "reviews": 1325,
+            "hits": 887,
+            "false_positives": 438,
+            "precision": 0.669434,
+            "recall": 0.458635,
+            "captured_cents": 166569436,
+            "excess_share": 0.53455,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 14,
+              "inflated": 389,
+              "unobservable": 1
+            }
+          },
+          "30": {
+            "reviews": 1590,
+            "hits": 919,
+            "false_positives": 671,
+            "precision": 0.577987,
+            "recall": 0.475181,
+            "captured_cents": 172693319,
+            "excess_share": 0.554203,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 22,
+              "inflated": 413,
+              "unobservable": 1
+            }
+          },
+          "40": {
+            "reviews": 2120,
+            "hits": 948,
+            "false_positives": 1172,
+            "precision": 0.44717,
+            "recall": 0.490176,
+            "captured_cents": 176525788,
+            "excess_share": 0.566502,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 37,
+              "inflated": 426,
+              "unobservable": 2
+            }
+          },
+          "50": {
+            "reviews": 2650,
+            "hits": 977,
+            "false_positives": 1673,
+            "precision": 0.368679,
+            "recall": 0.505171,
+            "captured_cents": 182820995,
+            "excess_share": 0.586704,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 50,
+              "inflated": 440,
+              "unobservable": 4
+            }
+          },
+          "60": {
+            "reviews": 3180,
+            "hits": 1008,
+            "false_positives": 2172,
+            "precision": 0.316981,
+            "recall": 0.5212,
+            "captured_cents": 188372950,
+            "excess_share": 0.604521,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 65,
+              "inflated": 453,
+              "unobservable": 7
+            }
+          },
+          "75": {
+            "reviews": 3975,
+            "hits": 1044,
+            "false_positives": 2931,
+            "precision": 0.262642,
+            "recall": 0.539814,
+            "captured_cents": 196048065,
+            "excess_share": 0.629152,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 83,
+              "inflated": 469,
+              "unobservable": 9
+            }
+          },
+          "100": {
+            "reviews": 5300,
+            "hits": 1096,
+            "false_positives": 4204,
+            "precision": 0.206792,
+            "recall": 0.566701,
+            "captured_cents": 199397431,
+            "excess_share": 0.639901,
+            "by_scheme": {
+              "duplicate": 483,
+              "repeat": 112,
+              "inflated": 489,
+              "unobservable": 12
+            }
+          }
+        }
+      },
+      "isolation": {
+        "ap": 0.078837,
+        "budgets": {
+          "5": {
+            "reviews": 265,
+            "hits": 52,
+            "false_positives": 213,
+            "precision": 0.196226,
+            "recall": 0.026887,
+            "captured_cents": 39363405,
+            "excess_share": 0.126324,
+            "by_scheme": {
+              "duplicate": 49,
+              "repeat": 0,
+              "inflated": 3,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 530,
+            "hits": 104,
+            "false_positives": 426,
+            "precision": 0.196226,
+            "recall": 0.053775,
+            "captured_cents": 58717595,
+            "excess_share": 0.188435,
+            "by_scheme": {
+              "duplicate": 96,
+              "repeat": 1,
+              "inflated": 7,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 795,
+            "hits": 171,
+            "false_positives": 624,
+            "precision": 0.215094,
+            "recall": 0.088418,
+            "captured_cents": 75225623,
+            "excess_share": 0.241412,
+            "by_scheme": {
+              "duplicate": 156,
+              "repeat": 3,
+              "inflated": 12,
+              "unobservable": 0
+            }
+          },
+          "20": {
+            "reviews": 1060,
+            "hits": 230,
+            "false_positives": 830,
+            "precision": 0.216981,
+            "recall": 0.118925,
+            "captured_cents": 84123849,
+            "excess_share": 0.269968,
+            "by_scheme": {
+              "duplicate": 212,
+              "repeat": 4,
+              "inflated": 13,
+              "unobservable": 1
+            }
+          },
+          "25": {
+            "reviews": 1325,
+            "hits": 270,
+            "false_positives": 1055,
+            "precision": 0.203774,
+            "recall": 0.139607,
+            "captured_cents": 92414061,
+            "excess_share": 0.296573,
+            "by_scheme": {
+              "duplicate": 243,
+              "repeat": 5,
+              "inflated": 20,
+              "unobservable": 2
+            }
+          },
+          "30": {
+            "reviews": 1590,
+            "hits": 316,
+            "false_positives": 1274,
+            "precision": 0.198742,
+            "recall": 0.163392,
+            "captured_cents": 112945185,
+            "excess_share": 0.362461,
+            "by_scheme": {
+              "duplicate": 284,
+              "repeat": 6,
+              "inflated": 24,
+              "unobservable": 2
+            }
+          },
+          "40": {
+            "reviews": 2120,
+            "hits": 382,
+            "false_positives": 1738,
+            "precision": 0.180189,
+            "recall": 0.197518,
+            "captured_cents": 119193874,
+            "excess_share": 0.382514,
+            "by_scheme": {
+              "duplicate": 342,
+              "repeat": 9,
+              "inflated": 29,
+              "unobservable": 2
+            }
+          },
+          "50": {
+            "reviews": 2650,
+            "hits": 450,
+            "false_positives": 2200,
+            "precision": 0.169811,
+            "recall": 0.232678,
+            "captured_cents": 132542782,
+            "excess_share": 0.425353,
+            "by_scheme": {
+              "duplicate": 393,
+              "repeat": 14,
+              "inflated": 38,
+              "unobservable": 5
+            }
+          },
+          "60": {
+            "reviews": 3180,
+            "hits": 479,
+            "false_positives": 2701,
+            "precision": 0.150629,
+            "recall": 0.247673,
+            "captured_cents": 137808156,
+            "excess_share": 0.44225,
+            "by_scheme": {
+              "duplicate": 413,
+              "repeat": 15,
+              "inflated": 45,
+              "unobservable": 6
+            }
+          },
+          "75": {
+            "reviews": 3975,
+            "hits": 528,
+            "false_positives": 3447,
+            "precision": 0.13283,
+            "recall": 0.273009,
+            "captured_cents": 146826520,
+            "excess_share": 0.471192,
+            "by_scheme": {
+              "duplicate": 433,
+              "repeat": 25,
+              "inflated": 61,
+              "unobservable": 9
+            }
+          },
+          "100": {
+            "reviews": 5300,
+            "hits": 582,
+            "false_positives": 4718,
+            "precision": 0.109811,
+            "recall": 0.300931,
+            "captured_cents": 149801807,
+            "excess_share": 0.48074,
+            "by_scheme": {
+              "duplicate": 459,
+              "repeat": 37,
+              "inflated": 75,
+              "unobservable": 11
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "mean_extra_hits_per_week": 6.094,
+      "percentile95": [
+        5.453,
+        6.755
+      ]
+    }
+  },
+  "test": {
+    "claims": 86820,
+    "weeks": 52,
+    "positives": 1823,
+    "by_scheme": {
+      "duplicate": 456,
+      "repeat": 456,
+      "inflated": 638,
+      "unobservable": 273
+    },
+    "excess_cents": 359577707,
+    "methods": {
+      "rules": {
+        "ap": 0.301451,
+        "budgets": {
+          "5": {
+            "reviews": 260,
+            "hits": 248,
+            "false_positives": 12,
+            "precision": 0.953846,
+            "recall": 0.136039,
+            "captured_cents": 41312635,
+            "excess_share": 0.114892,
+            "by_scheme": {
+              "duplicate": 246,
+              "repeat": 0,
+              "inflated": 2,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 520,
+            "hits": 420,
+            "false_positives": 100,
+            "precision": 0.807692,
+            "recall": 0.230389,
+            "captured_cents": 70468418,
+            "excess_share": 0.195975,
+            "by_scheme": {
+              "duplicate": 411,
+              "repeat": 1,
+              "inflated": 8,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 780,
+            "hits": 482,
+            "false_positives": 298,
+            "precision": 0.617949,
+            "recall": 0.264399,
+            "captured_cents": 95546559,
+            "excess_share": 0.265719,
+            "by_scheme": {
+              "duplicate": 446,
+              "repeat": 7,
+              "inflated": 29,
+              "unobservable": 0
+            }
+          },
+          "20": {
+            "reviews": 1040,
+            "hits": 509,
+            "false_positives": 531,
+            "precision": 0.489423,
+            "recall": 0.27921,
+            "captured_cents": 136994417,
+            "excess_share": 0.380987,
+            "by_scheme": {
+              "duplicate": 455,
+              "repeat": 10,
+              "inflated": 44,
+              "unobservable": 0
+            }
+          },
+          "25": {
+            "reviews": 1300,
+            "hits": 526,
+            "false_positives": 774,
+            "precision": 0.404615,
+            "recall": 0.288535,
+            "captured_cents": 147947306,
+            "excess_share": 0.411447,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 12,
+              "inflated": 58,
+              "unobservable": 0
+            }
+          },
+          "30": {
+            "reviews": 1560,
+            "hits": 546,
+            "false_positives": 1014,
+            "precision": 0.35,
+            "recall": 0.299506,
+            "captured_cents": 153373018,
+            "excess_share": 0.426537,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 13,
+              "inflated": 77,
+              "unobservable": 0
+            }
+          },
+          "40": {
+            "reviews": 2080,
+            "hits": 580,
+            "false_positives": 1500,
+            "precision": 0.278846,
+            "recall": 0.318157,
+            "captured_cents": 169085817,
+            "excess_share": 0.470234,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 13,
+              "inflated": 110,
+              "unobservable": 1
+            }
+          },
+          "50": {
+            "reviews": 2600,
+            "hits": 610,
+            "false_positives": 1990,
+            "precision": 0.234615,
+            "recall": 0.334613,
+            "captured_cents": 184518711,
+            "excess_share": 0.513154,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 15,
+              "inflated": 137,
+              "unobservable": 2
+            }
+          },
+          "60": {
+            "reviews": 3120,
+            "hits": 649,
+            "false_positives": 2471,
+            "precision": 0.208013,
+            "recall": 0.356007,
+            "captured_cents": 203128416,
+            "excess_share": 0.564908,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 19,
+              "inflated": 171,
+              "unobservable": 3
+            }
+          },
+          "75": {
+            "reviews": 3900,
+            "hits": 701,
+            "false_positives": 3199,
+            "precision": 0.179744,
+            "recall": 0.384531,
+            "captured_cents": 215327128,
+            "excess_share": 0.598833,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 26,
+              "inflated": 214,
+              "unobservable": 5
+            }
+          },
+          "100": {
+            "reviews": 5200,
+            "hits": 733,
+            "false_positives": 4467,
+            "precision": 0.140962,
+            "recall": 0.402084,
+            "captured_cents": 219747539,
+            "excess_share": 0.611127,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 35,
+              "inflated": 234,
+              "unobservable": 8
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "ap": 0.535336,
+        "budgets": {
+          "5": {
+            "reviews": 260,
+            "hits": 260,
+            "false_positives": 0,
+            "precision": 1.0,
+            "recall": 0.142622,
+            "captured_cents": 39041521,
+            "excess_share": 0.108576,
+            "by_scheme": {
+              "duplicate": 246,
+              "repeat": 0,
+              "inflated": 14,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 520,
+            "hits": 507,
+            "false_positives": 13,
+            "precision": 0.975,
+            "recall": 0.278113,
+            "captured_cents": 84704748,
+            "excess_share": 0.235567,
+            "by_scheme": {
+              "duplicate": 411,
+              "repeat": 0,
+              "inflated": 96,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 780,
+            "hits": 690,
+            "false_positives": 90,
+            "precision": 0.884615,
+            "recall": 0.378497,
+            "captured_cents": 119945946,
+            "excess_share": 0.333574,
+            "by_scheme": {
+              "duplicate": 446,
+              "repeat": 4,
+              "inflated": 240,
+              "unobservable": 0
+            }
+          },
+          "20": {
+            "reviews": 1040,
+            "hits": 784,
+            "false_positives": 256,
+            "precision": 0.753846,
+            "recall": 0.43006,
+            "captured_cents": 134958679,
+            "excess_share": 0.375325,
+            "by_scheme": {
+              "duplicate": 455,
+              "repeat": 7,
+              "inflated": 322,
+              "unobservable": 0
+            }
+          },
+          "25": {
+            "reviews": 1300,
+            "hits": 835,
+            "false_positives": 465,
+            "precision": 0.642308,
+            "recall": 0.458036,
+            "captured_cents": 147594436,
+            "excess_share": 0.410466,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 19,
+              "inflated": 358,
+              "unobservable": 2
+            }
+          },
+          "30": {
+            "reviews": 1560,
+            "hits": 869,
+            "false_positives": 691,
+            "precision": 0.557051,
+            "recall": 0.476687,
+            "captured_cents": 159699478,
+            "excess_share": 0.444131,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 31,
+              "inflated": 379,
+              "unobservable": 3
+            }
+          },
+          "40": {
+            "reviews": 2080,
+            "hits": 943,
+            "false_positives": 1137,
+            "precision": 0.453365,
+            "recall": 0.517279,
+            "captured_cents": 194854569,
+            "excess_share": 0.541898,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 67,
+              "inflated": 416,
+              "unobservable": 4
+            }
+          },
+          "50": {
+            "reviews": 2600,
+            "hits": 993,
+            "false_positives": 1607,
+            "precision": 0.381923,
+            "recall": 0.544707,
+            "captured_cents": 202051319,
+            "excess_share": 0.561913,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 94,
+              "inflated": 438,
+              "unobservable": 5
+            }
+          },
+          "60": {
+            "reviews": 3120,
+            "hits": 1024,
+            "false_positives": 2096,
+            "precision": 0.328205,
+            "recall": 0.561711,
+            "captured_cents": 207621922,
+            "excess_share": 0.577405,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 112,
+              "inflated": 451,
+              "unobservable": 5
+            }
+          },
+          "75": {
+            "reviews": 3900,
+            "hits": 1053,
+            "false_positives": 2847,
+            "precision": 0.27,
+            "recall": 0.577619,
+            "captured_cents": 211281245,
+            "excess_share": 0.587582,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 135,
+              "inflated": 455,
+              "unobservable": 7
+            }
+          },
+          "100": {
+            "reviews": 5200,
+            "hits": 1107,
+            "false_positives": 4093,
+            "precision": 0.212885,
+            "recall": 0.607241,
+            "captured_cents": 252904363,
+            "excess_share": 0.703337,
+            "by_scheme": {
+              "duplicate": 456,
+              "repeat": 170,
+              "inflated": 470,
+              "unobservable": 11
+            }
+          }
+        }
+      },
+      "isolation": {
+        "ap": 0.080395,
+        "budgets": {
+          "5": {
+            "reviews": 260,
+            "hits": 38,
+            "false_positives": 222,
+            "precision": 0.146154,
+            "recall": 0.020845,
+            "captured_cents": 42125326,
+            "excess_share": 0.117152,
+            "by_scheme": {
+              "duplicate": 31,
+              "repeat": 0,
+              "inflated": 7,
+              "unobservable": 0
+            }
+          },
+          "10": {
+            "reviews": 520,
+            "hits": 112,
+            "false_positives": 408,
+            "precision": 0.215385,
+            "recall": 0.061437,
+            "captured_cents": 98473729,
+            "excess_share": 0.273859,
+            "by_scheme": {
+              "duplicate": 96,
+              "repeat": 0,
+              "inflated": 16,
+              "unobservable": 0
+            }
+          },
+          "15": {
+            "reviews": 780,
+            "hits": 172,
+            "false_positives": 608,
+            "precision": 0.220513,
+            "recall": 0.09435,
+            "captured_cents": 115154449,
+            "excess_share": 0.320249,
+            "by_scheme": {
+              "duplicate": 151,
+              "repeat": 1,
+              "inflated": 19,
+              "unobservable": 1
+            }
+          },
+          "20": {
+            "reviews": 1040,
+            "hits": 225,
+            "false_positives": 815,
+            "precision": 0.216346,
+            "recall": 0.123423,
+            "captured_cents": 124598836,
+            "excess_share": 0.346514,
+            "by_scheme": {
+              "duplicate": 194,
+              "repeat": 4,
+              "inflated": 24,
+              "unobservable": 3
+            }
+          },
+          "25": {
+            "reviews": 1300,
+            "hits": 267,
+            "false_positives": 1033,
+            "precision": 0.205385,
+            "recall": 0.146462,
+            "captured_cents": 135078174,
+            "excess_share": 0.375658,
+            "by_scheme": {
+              "duplicate": 232,
+              "repeat": 5,
+              "inflated": 26,
+              "unobservable": 4
+            }
+          },
+          "30": {
+            "reviews": 1560,
+            "hits": 311,
+            "false_positives": 1249,
+            "precision": 0.199359,
+            "recall": 0.170598,
+            "captured_cents": 140106499,
+            "excess_share": 0.389642,
+            "by_scheme": {
+              "duplicate": 268,
+              "repeat": 8,
+              "inflated": 31,
+              "unobservable": 4
+            }
+          },
+          "40": {
+            "reviews": 2080,
+            "hits": 368,
+            "false_positives": 1712,
+            "precision": 0.176923,
+            "recall": 0.201865,
+            "captured_cents": 156943729,
+            "excess_share": 0.436467,
+            "by_scheme": {
+              "duplicate": 314,
+              "repeat": 10,
+              "inflated": 40,
+              "unobservable": 4
+            }
+          },
+          "50": {
+            "reviews": 2600,
+            "hits": 422,
+            "false_positives": 2178,
+            "precision": 0.162308,
+            "recall": 0.231487,
+            "captured_cents": 167002742,
+            "excess_share": 0.464441,
+            "by_scheme": {
+              "duplicate": 355,
+              "repeat": 13,
+              "inflated": 50,
+              "unobservable": 4
+            }
+          },
+          "60": {
+            "reviews": 3120,
+            "hits": 462,
+            "false_positives": 2658,
+            "precision": 0.148077,
+            "recall": 0.253428,
+            "captured_cents": 177708035,
+            "excess_share": 0.494213,
+            "by_scheme": {
+              "duplicate": 385,
+              "repeat": 14,
+              "inflated": 57,
+              "unobservable": 6
+            }
+          },
+          "75": {
+            "reviews": 3900,
+            "hits": 510,
+            "false_positives": 3390,
+            "precision": 0.130769,
+            "recall": 0.279759,
+            "captured_cents": 185876036,
+            "excess_share": 0.516929,
+            "by_scheme": {
+              "duplicate": 412,
+              "repeat": 17,
+              "inflated": 74,
+              "unobservable": 7
+            }
+          },
+          "100": {
+            "reviews": 5200,
+            "hits": 556,
+            "false_positives": 4644,
+            "precision": 0.106923,
+            "recall": 0.304992,
+            "captured_cents": 190555089,
+            "excess_share": 0.529941,
+            "by_scheme": {
+              "duplicate": 430,
+              "repeat": 27,
+              "inflated": 91,
+              "unobservable": 8
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "mean_extra_hits_per_week": 5.942,
+      "percentile95": [
+        5.346,
+        6.538
+      ]
+    }
+  }
+}
